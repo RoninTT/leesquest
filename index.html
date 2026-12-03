@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LeesQuest</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&family=Anton&family=Special+Elite&family=Fredoka:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&family=Anton&family=Special+Elite&family=Fredoka:wght@600&family=Lilita+One&family=Bungee&family=Orbitron:wght@700&family=VT323&display=swap" rel="stylesheet">
 <style>
 /* VOICE: speels, stoer, nooit kinderachtig; rustig genoeg voor een kind met TOS
    IDEA: een game-hub met missies, elke missie = één leesmethode
@@ -84,6 +84,77 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 .err{color:var(--bad);font-weight:600}
 @keyframes flick{0%,100%{opacity:1}45%{opacity:.25}50%{opacity:1}}
 .flick{animation:flick 2.6s infinite}
+/* minigames */
+#fxl{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.pop{position:fixed;transform:translate(-50%,0);font:800 26px/1 var(--tf),Lexend,sans-serif;color:#fff;text-shadow:0 3px 0 #000,0 0 14px var(--acc);white-space:nowrap;animation:pop 1.25s ease-out forwards}
+.pop.bad{color:#ffd0c0;text-shadow:0 3px 0 #000}
+@keyframes pop{0%{transform:translate(-50%,0) scale(.5);opacity:0}18%{transform:translate(-50%,-14px) scale(1.15);opacity:1}100%{transform:translate(-50%,-80px) scale(1);opacity:0}}
+.part{position:fixed;width:10px;height:10px;border-radius:2px;transform:translate(-50%,-50%);animation:part .95s cubic-bezier(.2,.8,.3,1) forwards}
+.p-cash{width:18px;height:10px}.p-gems{width:12px;height:12px;rotate:45deg;box-shadow:0 0 8px #b9f6ff}.p-candy,.p-loot,.p-lights{border-radius:50%;width:13px;height:13px}.p-lights{box-shadow:0 0 12px currentColor}.p-confetti{width:8px;height:14px}
+@keyframes part{to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--r));opacity:0}}
+.banner{position:fixed;left:0;right:0;top:38%;display:grid;place-items:center;animation:ban 2.3s ease forwards}
+.banner span{display:block;width:100%;text-align:center;padding:18px 10px;font:clamp(34px,7vw,72px)/1 var(--tf),Lexend,sans-serif;color:#fff;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--acc) 85%,#000) 15%,color-mix(in srgb,var(--acc) 85%,#000) 85%,transparent);text-shadow:0 4px 0 #0008;transform:skewY(-3deg)}
+@keyframes ban{0%{opacity:0;transform:scaleY(.2)}12%{opacity:1;transform:scaleY(1)}80%{opacity:1}100%{opacity:0}}
+.stage{position:relative;border-radius:20px;overflow:hidden;padding:18px 14px;margin-top:10px;text-align:center;isolation:isolate}
+.targets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px;position:relative;z-index:2}
+.tgt{position:relative;min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:14px;border:3px solid transparent;background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink);font-size:calc(30px*var(--sz));font-weight:700;letter-spacing:var(--ls);transition:transform .15s}
+.tgt:hover:not(:disabled){transform:translateY(-3px)}
+.tgt.pic{font-size:56px}
+.tgt .lb{position:relative;z-index:1;display:inline-block;padding:2px 12px;border-radius:10px}
+.tgt.ok{outline:5px solid var(--good);outline-offset:2px;box-shadow:0 0 30px var(--good)!important}
+.tgt.no{animation:shake .35s}
+.actor{position:absolute;left:50%;bottom:12px;z-index:3;pointer-events:none}
+.actor svg{display:block;width:100%;height:auto;overflow:visible}
+.a-car{width:120px;margin-left:-60px;bottom:22px}.a-blocky{width:40px;margin-left:-20px;bottom:30px}.a-pick{width:70px;margin-left:-35px;bottom:10px}
+.a-glider{width:86px;margin-left:-43px;top:6px;bottom:auto}
+.a-beam{width:220px;height:220px;margin:-110px 0 0 -110px;top:50%;bottom:auto;border-radius:50%;background:radial-gradient(circle,rgb(255 240 200/.45),rgb(255 240 200/.12) 45%,transparent 68%);mix-blend-mode:screen;z-index:4}
+.st-race{background:linear-gradient(#150a24,#6d1a4f 55%,#ff6a3d);padding-bottom:120px}
+.st-race::after{content:'';position:absolute;left:0;right:0;bottom:0;height:86px;background:linear-gradient(transparent 46%,#ffb238 46% 50%,transparent 50%) 0 0/80px 100%,#0b0612;background-repeat:repeat-x;z-index:0}
+.st-race .tgt{background:#0b0612e6;border-color:var(--acc);border-radius:6px;color:#fff;box-shadow:0 0 18px color-mix(in srgb,var(--acc) 70%,transparent),inset 0 0 14px color-mix(in srgb,var(--acc) 35%,transparent)}
+.st-race .tgt::after{content:'';position:absolute;bottom:-34px;left:50%;width:6px;height:34px;margin-left:-3px;background:#333}
+.st-obby{background:linear-gradient(#2f7bff,#bfe8ff);padding-bottom:120px}
+.st-obby::after{content:'';position:absolute;left:0;right:0;bottom:0;height:30px;background:#1b2a4a;z-index:0}
+.st-obby .tgt{background:linear-gradient(#3ddc84 0 16%,#26a65b 16%);border-radius:6px;box-shadow:0 12px 0 #1d6b40}
+.st-obby .tgt:nth-child(3n+2){background:linear-gradient(#ff6b6b 0 16%,#e04848 16%);box-shadow:0 12px 0 #9c2f2f}.st-obby .tgt:nth-child(3n){background:linear-gradient(#ffd23f 0 16%,#e6b52a 16%);box-shadow:0 12px 0 #a07c18}
+.st-obby .lb,.st-storm .lb,.st-match .lb{background:#fffffff2;color:#141414}
+.st-mine{background:linear-gradient(#7ec8ff 0 22%,#5d9b3a 22% 27%,#7a5232 27% 55%,#4d4d4d 55%);padding-bottom:100px}
+.st-mine .tgt{background:#808080;border-radius:2px;box-shadow:inset -7px -7px 0 #5e5e5e,inset 7px 7px 0 #a3a3a3;color:#fff}
+.st-mine .tgt::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 18% 28%,#4fd1e8 0 5px,transparent 6px),radial-gradient(circle at 82% 72%,#4fd1e8 0 4px,transparent 5px),radial-gradient(circle at 74% 22%,#ffd23f 0 4px,transparent 5px)}
+.st-mine .lb{background:#000c;color:#fff}
+.st-mine .tgt.cracked::after{content:'';position:absolute;inset:0;background:linear-gradient(48deg,transparent 47%,#1a1a1a 48% 51%,transparent 52%),linear-gradient(-28deg,transparent 47%,#1a1a1a 48% 51%,transparent 52%),linear-gradient(100deg,transparent 47%,#1a1a1a 48% 50%,transparent 51%)}
+.st-match{background:radial-gradient(circle at 50% 0,#7a2ea0,#24093a)}
+.st-match .tgt{border-radius:34px;--cc:#ff4fa3;background:radial-gradient(circle at 26% 24%,#ffffffb0 0 10%,transparent 11%),radial-gradient(circle at 50% 120%,#0003,transparent 60%),var(--cc);box-shadow:0 8px 0 #0004}
+.st-match .tgt:nth-child(3n+2){--cc:#ffd23f}.st-match .tgt:nth-child(3n){--cc:#3dd6ff}
+.st-match .tgt.ok{animation:sweet .6s}@keyframes sweet{40%{transform:scale(1.18) rotate(-4deg)}70%{transform:scale(.95)}}
+.st-storm{background:linear-gradient(#3a8dff,#d6efff 52%,#2d8fd5 52%);padding-top:100px}
+.st-storm .tgt{background:radial-gradient(ellipse at 50% 108%,#e8cf8a 0 42%,#2f9e4c 43%);border-radius:50% 50% 16px 16px/36% 36% 16px 16px;box-shadow:0 8px 0 #1d6b35}
+.st-storm::before,.st-crew::before{content:'';position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0}
+.st-storm::before{background:radial-gradient(circle,transparent 40%,#b44dffd9 78%)}.st-storm.stormy::before{animation:flash 1.1s}
+.st-crew{background:radial-gradient(circle at 50% 30%,#1b2550,#050814)}
+.st-crew::before{background:#ff3355}.st-crew.alarm::before{animation:flash .9s}
+.st-crew .tgt{background:#0d1530;border:2px solid #39e6ff66;border-radius:16px;color:#eef3ff;padding:10px 6px}
+.st-crew .tgt.ok::after{content:'✓';position:absolute;top:6px;right:10px;color:var(--good);font-size:24px}
+.rb{width:48px;height:58px}
+.taskbar{display:flex;gap:10px;align-items:center;color:#eef3ff;font-weight:700;margin-bottom:12px;font-size:15px}.taskbar .bar{flex:1}.taskbar .bar i{background:#3ddc84;transition:width .6s}
+@keyframes flash{0%{opacity:0}25%{opacity:.75}100%{opacity:0}}
+.st-raven{background:radial-gradient(circle at 30% 20%,#5a3d27,#2b1d14)}
+.st-raven .tgt{background:#f6ecd6;color:#1d1410;border-radius:3px;rotate:-2deg;box-shadow:0 8px 16px #0009}.st-raven .tgt:nth-child(2n){rotate:2deg}
+.st-raven .tgt::before{content:'';position:absolute;top:-6px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#ff3b3b;box-shadow:0 2px 0 #0006}
+.st-raven .tgt.flickering{animation:flick .5s 3}
+.st-calm{padding:0}
+.stage.win .targets{animation:winp .5s}@keyframes winp{50%{filter:brightness(1.25)}}
+.slot.placed{animation:place .35s}@keyframes place{0%{transform:scale(1.5);opacity:.3}100%{transform:scale(1)}}
+body.game-mine .tile{border-radius:2px;background:#808080;box-shadow:inset -6px -6px 0 #5e5e5e,inset 6px 6px 0 #a3a3a3;color:#fff;text-shadow:0 2px 0 #000}
+body.game-obby .tile{border-radius:6px;background:#2f7bff;box-shadow:0 6px 0 #1b4fb0;color:#fff}
+body.game-match .tile{border-radius:50%;background:radial-gradient(circle at 28% 26%,#ffffffa0 0 12%,transparent 13%),#ff4fa3;color:#2a0f3d}body.game-match .tile:nth-child(3n+2){background-color:#ffd23f}body.game-match .tile:nth-child(3n){background-color:#3dd6ff}
+body.game-race .tile{border-radius:4px;background:#0b0612;border:2px solid var(--acc);box-shadow:0 0 12px color-mix(in srgb,var(--acc) 60%,transparent);color:#fff}
+body.game-storm .tile{border-radius:6px;background:#a8743f;box-shadow:inset 0 -7px 0 #7b5228;color:#fff;text-shadow:0 2px 0 #0008}
+body.game-crew .tile{background:#0d1530;border:2px solid #39e6ff;color:#eef3ff}
+body.game-race .chip{border-radius:2px;background:#000c;border-left:4px solid var(--acc);transform:skewX(-8deg)}
+body.game-race .card,body.game-race .hero,body.game-race .ex{border-radius:6px}
+body.game-race h1{font-style:italic}
+body.game-race .main{border-radius:4px;background:linear-gradient(90deg,var(--acc),#ff6a3d)}
+@media(prefers-reduced-motion:reduce){.pop,.banner,.part,.slot.placed,.stage.win .targets,.st-match .tgt.ok,.tgt.no{animation-duration:.01s}}
 @media(max-width:700px){.hero{grid-template-columns:1fr}.heroTxt{padding:4px 18px 20px}.scene{min-height:170px}.read{font-size:calc(42px*var(--sz))}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){.flick,.no{animation:none}}
@@ -92,7 +163,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 </head>
 <body>
 <main class="wrap" id="app"><p>LeesQuest wordt geladen…</p></main>
-<div id="modal"></div>
+<div id="modal"></div><div id="fxl" aria-hidden="true"></div>
 <script>
 {
 /* ---------- INHOUD ---------- */
@@ -139,21 +210,55 @@ const METHODS=[
 ];
 const MID=Object.fromEntries(METHODS.map(m=>[m.id,m]));
 const THEMES=[
- {id:'neon',name:'Neon Stad',tag:'Open stad, neonlicht en snelle wagens: werk je omhoog door de wijken.',colors:{bg:'#160b2e',panel:'#26144a',ink:'#fdf6ff',muted:'#c7b3ec',acc:'#ff3e9a',acc2:'#29e0e6'},titleFont:'Anton',xpName:'Reputatie',coinName:'Cash',missionWord:'missie',
-  ranks:['Nieuwkomer','Koerier','Straatkenner','Wijkbaas','Stadslegende','Neon-icoon'],
-  places:{fonics:'De Garage',beeld:'Flitspaal',picto:'Billboard-straat',rijm:'Radio Neon',bouw:'Bouwplaats',greep:'De Haven',duo:'Dakterras'}},
- {id:'raven',name:'Raadsel van Ravenhoek',tag:'Jaren 80, fietsen, walkie-talkies en een geheim lab in het bos.',colors:{bg:'#0c0a0d',panel:'#1f1519',ink:'#f6ece6',muted:'#c4aea4',acc:'#ff3b3b',acc2:'#ffc53d'},titleFont:'Special Elite',xpName:'Bewijs',coinName:'Munten',missionWord:'zaak',
+ {id:'neon',game:'race',name:'Neon Kust',tag:'Zonsondergang, palmbomen en snelle wagens. Open-wereld missies door een kuststad.',colors:{bg:'#0b0612',panel:'#1a0f26',ink:'#fff4fb',muted:'#cfa9c9',acc:'#ff2e88',acc2:'#ffb238'},titleFont:'Anton',xpName:'Reputatie',coinName:'Cash',missionWord:'missie',
+  ranks:['Nieuwkomer','Koerier','Straatkenner','Wijkbaas','Kustlegende','Icoon van de stad'],
+  places:{fonics:'De Garage',beeld:'Flitspaal',picto:'Billboard Boulevard',rijm:'Radio Neon',bouw:'Bouwplaats',greep:'De Haven',duo:'Penthouse'}},
+ {id:'blok',game:'obby',name:'Blokkenrace',tag:'Spring van platform naar platform in een blokkenwereld. Haal elke checkpoint.',colors:{bg:'#0f1626',panel:'#1b2640',ink:'#f2f6ff',muted:'#a9b8d8',acc:'#ff4d4d',acc2:'#3ddc84'},titleFont:'Lilita One',xpName:'Bux-punten',coinName:'Blokjes',missionWord:'obby',
+  ranks:['Gast','Springer','Parkour-pro','Obby-baas','Topbouwer','Legende'],
+  places:{fonics:'Obby 1',beeld:'Snelheidsbaan',picto:'Plaatjestoren',rijm:'Rijmtrampoline',bouw:'Bouwstudio',greep:'Lavaparcours',duo:'Verhalenserver'}},
+ {id:'mijn',game:'mine',name:'Mijnwerk',tag:'Hak blokken, vind diamanten en bouw je eigen wereld, blok voor blok.',colors:{bg:'#17110c',panel:'#2a1f17',ink:'#f6efe4',muted:'#c4b39b',acc:'#62d84e',acc2:'#4fd1e8'},titleFont:'VT323',xpName:'XP',coinName:'Diamanten',missionWord:'expeditie',
+  ranks:['Nieuweling','Houthakker','Steenhakker','IJzersmid','Diamantjager','Meesterbouwer'],
+  places:{fonics:'De mijnschacht',beeld:'Grotflits',picto:'Kaartentafel',rijm:'Echo-grot',bouw:'Werkbank',greep:'Diepe mijn',duo:'Kampvuur'}},
+ {id:'snoep',game:'match',name:'Snoepstorm',tag:'Match het juiste snoepje en maak de zoetste combo’s.',colors:{bg:'#24093a',panel:'#3b1557',ink:'#fff6fb',muted:'#e4bce9',acc:'#ff4fa3',acc2:'#ffd23f'},titleFont:'Lilita One',xpName:'Punten',coinName:'Snoepjes',missionWord:'level',
+  ranks:['Snoeper','Matcher','Combomaker','Suikerkoning','Snoepster','Zoetste speler'],
+  places:{fonics:'Lollywoud',beeld:'Kauwgomflits',picto:'Chocoladefabriek',rijm:'Dropdal',bouw:'Taartenbakkerij',greep:'Zuurstokkenrivier',duo:'Snoepkasteel'}},
+ {id:'storm',game:'storm',name:'Stormeiland',tag:'Zweef naar het eiland, bouw je fort en blijf de storm voor.',colors:{bg:'#0c1636',panel:'#172a5c',ink:'#f4f8ff',muted:'#a9bce8',acc:'#b44dff',acc2:'#ffd23f'},titleFont:'Bungee',xpName:'XP',coinName:'Munten',missionWord:'ronde',
+  ranks:['Landing','Verkenner','Bouwer','Sluipschutter','Kampioen','#1 Overlever'],
+  places:{fonics:'Loot-dorp',beeld:'Snelle stad',picto:'Uitzichttoren',rijm:'Echo-meer',bouw:'Fortbouw',greep:'Stormpad',duo:'Eindcirkel'}},
+ {id:'crew',game:'crew',name:'Ruimteschip Saboteur',tag:'Doe je taken aan boord en ontmasker de saboteur.',colors:{bg:'#050814',panel:'#111a33',ink:'#eef3ff',muted:'#9fb0d8',acc:'#ff3355',acc2:'#39e6ff'},titleFont:'Orbitron',xpName:'XP',coinName:'Credits',missionWord:'taak',
+  ranks:['Rekruut','Monteur','Navigator','Officier','Kapitein','Admiraal'],
+  places:{fonics:'Machinekamer',beeld:'Scanner',picto:'Navigatie',rijm:'Communicatie',bouw:'Bedrading',greep:'Reactor',duo:'Kantine'}},
+ {id:'raven',game:'raven',name:'Raadsel van Ravenhoek',tag:'Jaren 80, fietsen, walkie-talkies en een geheim lab in het bos.',colors:{bg:'#0c0a0d',panel:'#1f1519',ink:'#f6ece6',muted:'#c4aea4',acc:'#ff3b3b',acc2:'#ffc53d'},titleFont:'Special Elite',xpName:'Bewijs',coinName:'Munten',missionWord:'zaak',
   ranks:['Fietser','Speurder','Seinmeester','Codekraker','Poortwachter','Held van Ravenhoek'],
   places:{fonics:'De kelder',beeld:'Knipperlichten',picto:'Het prikbord',rijm:'Walkie-talkie',bouw:'De schuur',greep:'Het lab',duo:'De boomhut'}},
- {id:'rustig',name:'Rustig',tag:'Weinig prikkels en zachte kleuren, voor als het even te veel is.',colors:{bg:'#f2f5f1',panel:'#ffffff',ink:'#1d2a24',muted:'#56645d',acc:'#2f6f8f',acc2:'#e0a43a'},titleFont:'Fredoka',xpName:'XP',coinName:'Munten',missionWord:'missie',
+ {id:'rustig',game:'calm',name:'Rustig',tag:'Weinig prikkels en zachte kleuren, voor als het even te veel is.',colors:{bg:'#f2f5f1',panel:'#ffffff',ink:'#1d2a24',muted:'#56645d',acc:'#2f6f8f',acc2:'#e0a43a'},titleFont:'Fredoka',xpName:'XP',coinName:'Munten',missionWord:'missie',
   ranks:['Starter','Lezer','Doorzetter','Kenner','Kampioen','Meester'],places:{}}
 ];
+const GAMES={
+ race:{actor:'car',move:'drive',ok:['Missie geslaagd!','+$250','Strak gereden!','Op tijd geleverd!'],no:'Verkeerde afslag!',okFx:'cash',noFx:'spin',win:'MISSIE GESLAAGD'},
+ obby:{actor:'blocky',move:'jump',ok:['Checkpoint!','Perfecte sprong!','Level up!'],no:'Oeps, respawn!',okFx:'confetti',noFx:'fall',win:'OBBY VOLTOOID'},
+ mine:{actor:'pick',move:'swing',ok:['Diamant gevonden!','Mooi gehakt!','Zeldzaam blok!'],no:'Alleen steen…',okFx:'gems',noFx:'crack',win:'EXPEDITIE GELUKT'},
+ match:{actor:'',move:'none',ok:['Zoet!','Heerlijk!','Combo!','Suikerzoet!'],no:'Geen match',okFx:'candy',noFx:'wobble',win:'SUIKERZOET!'},
+ storm:{actor:'glider',move:'drop',ok:['Loot!','Veilig geland!','Epische buit!'],no:'De storm komt dichterbij!',okFx:'loot',noFx:'storm',win:'#1 OVERLEVER'},
+ crew:{actor:'',move:'none',ok:['Taak voltooid!','Goed gestemd!','Systeem hersteld!'],no:'Dat was niet de saboteur…',okFx:'task',noFx:'alarm',win:'SCHIP GERED'},
+ raven:{actor:'beam',move:'beam',ok:['Bewijs gevonden!','Spoor klopt!'],no:'Geen spoor…',okFx:'lights',noFx:'flicker',win:'ZAAK OPGELOST'},
+ calm:{actor:'',move:'none',ok:['Goed zo!','Mooi!','Knap gedaan!'],no:'Bijna!',okFx:'soft',noFx:'wobble',win:'Goed gedaan!'}
+};
+const VB={car:'0 0 120 50',blocky:'0 0 40 60',pick:'0 0 60 60',glider:'0 0 80 70',robot:'0 0 50 60'};
+const ACTIN={
+ car:`<path d="M6 34 Q8 23 28 21 L44 11 Q60 6 82 10 L100 20 Q116 22 116 34 Z" fill="var(--acc)"/><path d="M48 14 L58 11 L76 12 L88 20 L44 21 Z" fill="#0b0b14" opacity=".9"/><path d="M10 27 H112" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><rect x="4" y="31" width="112" height="7" rx="3" fill="#111"/><circle cx="31" cy="38" r="9" fill="#111" stroke="#d8d8d8" stroke-width="3"/><circle cx="92" cy="38" r="9" fill="#111" stroke="#d8d8d8" stroke-width="3"/><rect x="106" y="24" width="10" height="4" rx="2" fill="#fff6a8"/>`,
+ blocky:`<rect x="10" y="0" width="20" height="18" rx="2" fill="#e8b98e"/><rect x="14" y="7" width="3" height="4" fill="#111"/><rect x="23" y="7" width="3" height="4" fill="#111"/><rect x="6" y="18" width="28" height="22" rx="2" fill="#ff7a2f"/><rect x="0" y="18" width="6" height="20" fill="#ff7a2f"/><rect x="34" y="18" width="6" height="20" fill="#ff7a2f"/><rect x="8" y="40" width="11" height="20" fill="#3b4a6b"/><rect x="21" y="40" width="11" height="20" fill="#3b4a6b"/>`,
+ pick:`<g transform="rotate(35 30 36)"><rect x="27" y="14" width="6" height="44" fill="#8a5a2b"/><path d="M6 20 Q30 2 54 20 L50 24 Q30 11 10 24 Z" fill="#4fd1e8"/></g>`,
+ glider:`<path d="M4 24 Q40 -6 76 24 Q40 12 4 24Z" fill="var(--acc)"/><line x1="10" y1="22" x2="36" y2="50" stroke="#ddd"/><line x1="70" y1="22" x2="44" y2="50" stroke="#ddd"/><rect x="34" y="46" width="12" height="16" rx="3" fill="#ffd23f"/><circle cx="40" cy="42" r="6" fill="#e8b98e"/>`
+};
+const robot=c=>`<rect x="23.5" y="0" width="3" height="10" fill="#9aa6c4"/><circle cx="25" cy="2" r="3" fill="${c}"/><circle cx="25" cy="22" r="14" fill="${c}"/><rect x="14" y="17" width="22" height="9" rx="4" fill="#0b1020"/><circle cx="20" cy="21.5" r="2.2" fill="#39e6ff"/><circle cx="30" cy="21.5" r="2.2" fill="#39e6ff"/><rect x="11" y="34" width="28" height="20" rx="6" fill="${c}"/><rect x="13" y="54" width="9" height="6" fill="#333"/><rect x="28" y="54" width="9" height="6" fill="#333"/>`;
+const svgA=(n,a='')=>`<svg viewBox="${VB[n]}" ${a}>${n==='robot'?robot('#39e6ff'):ACTIN[n]}</svg>`;
 const RANK_XP=[0,100,300,700,1200,2000];
 const BADGES={eerste:'Eerste missie',perfect:'Foutloze missie',alles:'Alle methoden geprobeerd',niveau:'Niveau omhoog',streak3:'3 dagen op rij',xp500:'500 XP'};
 const GR=['sch','aa','ee','oo','uu','oe','eu','ui','ei','ij','ou','au','ie','ch','ng'];
 const SND={b:'buh',d:'duh',k:'kuh',c:'kuh',p:'puh',t:'tuh',j:'juh',w:'wuh',h:'huh',g:'guh',ch:'guh',m:'muh',n:'nuh',s:'suh',f:'fuh',v:'vuh',z:'zuh',l:'luh',r:'ruh',ng:'ung',sch:'schuh',x:'kus',a:'ah',e:'eh',i:'ih',o:'oh',u:'uh',aa:'aa',ee:'ee',oo:'oo',uu:'uu',oe:'oe',eu:'eu',ui:'ui',ei:'ei',ij:'ei',ou:'ou',au:'au',ie:'ie'};
 const snd=x=>(S.settings.snd&&S.settings.snd[x])||SND[x]||x;
-const EXAMPLE={name:'Mijn Thema',colors:{bg:'#0b2230',panel:'#123447',ink:'#eefaff',muted:'#9cc4d6',acc:'#ff7a2f',acc2:'#3cf0ff'},titleFont:'Anton',xpName:'Punten',coinName:'Munten',missionWord:'level',ranks:['Rookie','Pro','Expert','Master','Legend','GOAT'],places:{fonics:'Level 1',beeld:'Level 2'}};
+const EXAMPLE={name:'Mijn Thema',game:'race',colors:{bg:'#0b2230',panel:'#123447',ink:'#eefaff',muted:'#9cc4d6',acc:'#ff7a2f',acc2:'#3cf0ff'},titleFont:'Anton',xpName:'Punten',coinName:'Munten',missionWord:'level',ranks:['Rookie','Pro','Expert','Master','Legend','GOAT'],places:{fonics:'Level 1',beeld:'Level 2'}};
 
 /* ---------- OPSLAG ---------- */
 const LS='leesquest.v1';
@@ -214,26 +319,52 @@ function applyTheme(){const t=T(),r=document.documentElement.style;
  for(const[k,v]of Object.entries(t.colors))r.setProperty('--'+k,v);
  r.setProperty('--tf',`'${t.titleFont||'Lexend'}'`);
  r.setProperty('--sz',S.settings.size);r.setProperty('--ls',S.settings.spacing?'.08em':'0');
- document.querySelector('meta[name=viewport]');}
-function scene(t,k=''){const c=t.colors,u=t.id+k;
+ document.body.className='game-'+(t.game||'calm');}
+function scene(t,k=''){const c=t.colors,u=t.id+k,W='<svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">';
  if(t.id==='neon'){const B=[[0,95,60],[64,60,48],[116,120,70],[190,75,46],[240,140,62],[306,88,50],[600,110,56],[660,150,70],[734,85,66]];
-  const win=B.map(([x,h,w],i)=>{let s='';for(let yy=210-h+12;yy<200;yy+=16)for(let xx=x+8;xx<x+w-10;xx+=14)if((xx+yy+i)%3)s+=`<rect x="${xx}" y="${yy}" width="6" height="8" fill="#29e0e6" opacity=".55"/>`;return s}).join('');
-  const palm=x=>`<path d="M${x} 210 q6 -50 -2 -95" stroke="#12062a" stroke-width="7" fill="none"/>${[[-40,-6],[38,-4],[-30,18],[32,20],[0,-26]].map(([dx,dy])=>`<path d="M${x-2} 115 q${dx/2} ${dy-14} ${dx} ${dy+8}" stroke="#12062a" stroke-width="7" fill="none" stroke-linecap="round"/>`).join('')}`;
-  return `<svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="s${u}" x2="0" y2="1"><stop offset="0" stop-color="#2b0f5c"/><stop offset=".65" stop-color="#c2307a"/><stop offset="1" stop-color="#ff8a4c"/></linearGradient><linearGradient id="n${u}" x2="0" y2="1"><stop offset="0" stop-color="#ffe45c"/><stop offset="1" stop-color="#ff3e9a"/></linearGradient></defs>
-  <rect width="800" height="260" fill="url(#s${u})"/><circle cx="470" cy="150" r="95" fill="url(#n${u})"/>${[0,1,2,3,4].map(i=>`<rect x="360" y="${150+i*13}" width="220" height="${2+i*2}" fill="#c2307a"/>`).join('')}
-  ${B.map(([x,h,w])=>`<rect x="${x}" y="${210-h}" width="${w}" height="${h}" fill="#1a0838"/><rect x="${x}" y="${210-h}" width="${w}" height="3" fill="#ff3e9a" opacity=".8"/>`).join('')}${win}${palm(390)}${palm(560)}
-  <rect y="210" width="800" height="50" fill="#0e0520"/><line x1="0" y1="236" x2="800" y2="236" stroke="#29e0e6" stroke-width="4" stroke-dasharray="40 26"/></svg>`}
+  const win=B.map(([x,h,w],i)=>{let s='';for(let yy=210-h+12;yy<200;yy+=16)for(let xx=x+8;xx<x+w-10;xx+=14)if((xx+yy+i)%3)s+=`<rect x="${xx}" y="${yy}" width="6" height="8" fill="#ffb238" opacity=".5"/>`;return s}).join('');
+  const palm=(x,s=1)=>`<g transform="translate(${x} 0) scale(${s} 1)"><path d="M0 210 q8 -60 -4 -110" stroke="#0b0612" stroke-width="8" fill="none"/>${[[-48,-4],[44,-2],[-36,20],[38,22],[4,-30],[-20,-24]].map(([dx,dy])=>`<path d="M-4 100 q${dx/2} ${dy-16} ${dx} ${dy+10}" stroke="#0b0612" stroke-width="8" fill="none" stroke-linecap="round"/>`).join('')}</g>`;
+  return `${W}<defs><linearGradient id="s${u}" x2="0" y2="1"><stop offset="0" stop-color="#1a0b2e"/><stop offset=".55" stop-color="#b8216e"/><stop offset=".85" stop-color="#ff6a3d"/><stop offset="1" stop-color="#ffb238"/></linearGradient><linearGradient id="n${u}" x2="0" y2="1"><stop offset="0" stop-color="#fff1a8"/><stop offset="1" stop-color="#ff7a3d"/></linearGradient></defs>
+  <rect width="800" height="260" fill="url(#s${u})"/><circle cx="470" cy="170" r="105" fill="url(#n${u})" opacity=".95"/>
+  ${B.map(([x,h,w])=>`<rect x="${x}" y="${210-h}" width="${w}" height="${h}" fill="#140a1f"/><rect x="${x}" y="${210-h}" width="${w}" height="2" fill="#ff2e88"/>`).join('')}${win}${palm(380)}${palm(575,-1)}
+  <rect y="210" width="800" height="50" fill="#0b0612"/><line x1="0" y1="240" x2="800" y2="240" stroke="#ffb238" stroke-width="3" stroke-dasharray="46 30"/>
+  <svg x="250" y="176" width="150" height="62" viewBox="${VB.car}">${ACTIN.car}</svg><rect x="250" y="236" width="150" height="6" fill="#ff2e88" opacity=".35"/></svg>`}
+ if(t.id==='blok'){const P=[[30,205,130],[200,170,90],[330,195,80],[450,135,110],[610,170,90],[725,110,70]];
+  return `${W}<defs><linearGradient id="b${u}" x2="0" y2="1"><stop offset="0" stop-color="#2f7bff"/><stop offset="1" stop-color="#bfe8ff"/></linearGradient></defs><rect width="800" height="260" fill="url(#b${u})"/>
+  ${[[90,40,90],[520,30,120],[300,70,70]].map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="22" fill="#fff" opacity=".85"/><rect x="${x+20}" y="${y-14}" width="${w-40}" height="14" fill="#fff" opacity=".85"/>`).join('')}
+  ${P.map(([x,y,w],i)=>`<rect x="${x}" y="${y}" width="${w}" height="20" fill="${['#3ddc84','#ff4d4d','#ffd23f','#3ddc84','#4fa8ff','#3ddc84'][i]}"/><rect x="${x}" y="${y+20}" width="${w}" height="14" fill="#000" opacity=".25"/>`).join('')}
+  <svg x="480" y="74" width="40" height="60" viewBox="${VB.blocky}">${ACTIN.blocky}</svg>
+  <rect x="756" y="50" width="4" height="60" fill="#eee"/>${[0,1,2,3].map(i=>`<rect x="${760+(i%2)*12}" y="${50+Math.floor(i/2)*10}" width="12" height="10" fill="${(i+Math.floor(i/2))%2?'#111':'#fff'}"/>`).join('')}
+  <rect y="238" width="800" height="22" fill="#1b2a4a"/></svg>`}
+ if(t.id==='mijn'){let px='';for(let x=0;x<800;x+=20)for(let y=170;y<260;y+=20){const r=(x*7+y*13)%11;px+=`<rect x="${x}" y="${y}" width="20" height="20" fill="${y<180?'#5d9b3a':y<220?(r<4?'#6b4628':'#7a5232'):(r===0?'#4fd1e8':r===1?'#ffd23f':r<5?'#5e5e5e':'#6f6f6f')}"/>`}
+  const tree=x=>`<rect x="${x+20}" y="110" width="20" height="60" fill="#6b4423"/>${[[0,70],[20,70],[40,70],[0,90],[20,90],[40,90],[20,50]].map(([dx,dy])=>`<rect x="${x+dx}" y="${dy}" width="20" height="20" fill="${(dx+dy)%40?'#2f7d32':'#3a8f3d'}"/>`).join('')}`;
+  return `${W}<rect width="800" height="260" fill="#7ec8ff"/><rect x="620" y="30" width="60" height="60" fill="#ffe066"/>${[[120,40],[360,60]].map(([x,y])=>`<rect x="${x}" y="${y}" width="100" height="20" fill="#fff" opacity=".9"/>`).join('')}${px}${tree(80)}${tree(500)}
+  <svg x="300" y="96" width="74" height="74" viewBox="${VB.pick}">${ACTIN.pick}</svg></svg>`}
+ if(t.id==='snoep'){let cs='';const col=['#ff4fa3','#ffd23f','#3dd6ff','#8dff5c','#ff7a2f'];for(let i=0;i<11;i++)for(let j=0;j<4;j++){const x=40+i*72,y=60+j*52,cc=col[(i*3+j*2)%5];
+   cs+=(i+j)%4===0?`<polygon points="${x-30},${y-10} ${x-18},${y} ${x-30},${y+10}" fill="${cc}"/><polygon points="${x+30},${y-10} ${x+18},${y} ${x+30},${y+10}" fill="${cc}"/><circle cx="${x}" cy="${y}" r="18" fill="${cc}"/><circle cx="${x-6}" cy="${y-6}" r="5" fill="#fff" opacity=".6"/>`
+   :`<circle cx="${x}" cy="${y}" r="20" fill="${cc}"/><circle cx="${x-7}" cy="${y-7}" r="6" fill="#fff" opacity=".55"/>`}
+  return `${W}<defs><radialGradient id="c${u}"><stop offset="0" stop-color="#7a2ea0"/><stop offset="1" stop-color="#24093a"/></radialGradient></defs><rect width="800" height="260" fill="url(#c${u})"/>${cs}<polygon class="flick" points="620,20 628,40 650,42 632,54 638,76 620,62 602,76 608,54 590,42 612,40" fill="#fff6a8"/></svg>`}
+ if(t.id==='storm')return `${W}<defs><linearGradient id="t${u}" x2="0" y2="1"><stop offset="0" stop-color="#3a8dff"/><stop offset="1" stop-color="#cfeaff"/></linearGradient></defs><rect width="800" height="260" fill="url(#t${u})"/>
+  <rect y="190" width="800" height="70" fill="#2d8fd5"/><ellipse cx="330" cy="205" rx="300" ry="38" fill="#e8cf8a"/><ellipse cx="330" cy="196" rx="250" ry="28" fill="#3aa856"/>
+  ${[[220,150],[262,150],[262,108],[304,150]].map(([x,y])=>`<rect x="${x}" y="${y}" width="40" height="40" fill="#a8743f" stroke="#7b5228" stroke-width="4"/>`).join('')}<rect x="420" y="170" width="44" height="26" rx="4" fill="#4fa8ff"/><rect x="420" y="170" width="44" height="8" fill="#ffd23f"/>
+  <path d="M600 0 Q560 130 610 260 H800 V0Z" fill="#b44dff" opacity=".55"/><path d="M690 30 l-20 50 h18 l-24 60" stroke="#fff" stroke-width="4" fill="none"/>
+  <svg x="120" y="20" width="90" height="80" viewBox="${VB.glider}">${ACTIN.glider}</svg></svg>`;
+ if(t.id==='crew'){let st='';for(let i=0;i<70;i++)st+=`<circle cx="${(i*137)%800}" cy="${(i*61)%260}" r="${i%5?1:2}" fill="#fff" opacity="${.3+(i%4)/6}"/>`;
+  return `${W}<rect width="800" height="260" fill="#050814"/>${st}<path d="M60 150 Q80 90 200 84 H600 Q720 90 760 150 Q720 210 600 216 H200 Q80 210 60 150Z" fill="#1b2550" stroke="#39e6ff" stroke-opacity=".4" stroke-width="3"/>
+  ${[180,260,340,520,600].map(x=>`<circle cx="${x}" cy="118" r="10" fill="#39e6ff" opacity=".7"/>`).join('')}
+  ${[['#ff3355',300],['#39e6ff',380],['#ffd23f',460]].map(([cc,x])=>`<svg x="${x}" y="136" width="50" height="60" viewBox="0 0 50 60">${robot(cc)}</svg>`).join('')}
+  <rect x="512" y="126" width="34" height="26" rx="8" fill="#fff"/><text x="529" y="146" text-anchor="middle" font-size="20" font-weight="700" fill="#050814">?</text></svg>`}
  if(t.id==='raven'){const pine=(x,s)=>`<polygon points="${x},${200-90*s} ${x-32*s},${210} ${x+32*s},${210}" fill="#050405"/>`;
   const bulbs=[...Array(14)].map((_,i)=>{const x=30+i*56,y=28+Math.sin(i*.9)*10+18;return `<circle class="flick" style="animation-delay:${(i*.37)%2.6}s" cx="${x}" cy="${y}" r="7" fill="${['#ff3b3b','#ffc53d','#3dd6ff','#8dff5c'][i%4]}"/>`}).join('');
-  return `<svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="r${u}" x2="0" y2="1"><stop offset="0" stop-color="#0c0a0d"/><stop offset=".7" stop-color="#2a0c10"/><stop offset="1" stop-color="#6b1018"/></linearGradient></defs>
+  return `${W}<defs><linearGradient id="r${u}" x2="0" y2="1"><stop offset="0" stop-color="#0c0a0d"/><stop offset=".7" stop-color="#2a0c10"/><stop offset="1" stop-color="#6b1018"/></linearGradient></defs>
   <rect width="800" height="260" fill="url(#r${u})"/><circle cx="640" cy="80" r="34" fill="#f6ece6" opacity=".85"/>
   <path d="M120 190 l40 -40 l-12 0 l30 -38 l-14 0 l26 -36" stroke="#ff3b3b" stroke-width="3" fill="none" opacity=".75"/>
   <path d="M0 40 Q 200 80 400 46 T 800 44" stroke="#2b2226" stroke-width="2" fill="none"/>${bulbs}
   ${[40,95,150,470,520,590,700,760].map((x,i)=>pine(x,.8+((i*7)%5)/10)).join('')}
   <rect x="270" y="140" width="140" height="70" fill="#110b0d"/><polygon points="260,140 340,96 420,140" fill="#110b0d"/><rect class="flick" x="320" y="160" width="22" height="22" fill="#ffc53d"/>
   <rect y="210" width="800" height="50" fill="#070506"/></svg>`}
- if(t.id==='rustig')return `<svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="260" fill="#dcebe3"/><circle cx="600" cy="80" r="42" fill="#f3cf7a"/><ellipse cx="200" cy="70" rx="60" ry="16" fill="#fff" opacity=".8"/><path d="M0 190 Q 200 120 420 180 T 800 160 V260 H0Z" fill="#a9ccb8"/><path d="M0 220 Q 260 170 520 215 T 800 205 V260 H0Z" fill="#7fae95"/></svg>`;
- return `<svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="260" fill="${c.panel}"/><circle cx="560" cy="120" r="80" fill="${c.acc}"/><path d="M0 200 Q 200 130 420 190 T 800 170 V260 H0Z" fill="${c.acc2}" opacity=".7"/><path d="M0 230 Q 260 190 520 225 T 800 215 V260 H0Z" fill="${c.bg}"/></svg>`}
+ if(t.id==='rustig')return `${W}<rect width="800" height="260" fill="#dcebe3"/><circle cx="600" cy="80" r="42" fill="#f3cf7a"/><ellipse cx="200" cy="70" rx="60" ry="16" fill="#fff" opacity=".8"/><path d="M0 190 Q 200 120 420 180 T 800 160 V260 H0Z" fill="#a9ccb8"/><path d="M0 220 Q 260 170 520 215 T 800 205 V260 H0Z" fill="#7fae95"/></svg>`;
+ return `${W}<rect width="800" height="260" fill="${c.panel}"/><circle cx="560" cy="120" r="80" fill="${c.acc}"/><path d="M0 200 Q 200 130 420 190 T 800 170 V260 H0Z" fill="${c.acc2}" opacity=".7"/><path d="M0 230 Q 260 190 520 225 T 800 215 V260 H0Z" fill="${c.bg}"/></svg>`}
 
 /* ---------- STATUS ---------- */
 const rankIdx=()=>{let i=0;RANK_XP.forEach((x,j)=>{if(S.xp>=x)i=j});return i};
@@ -258,7 +389,7 @@ function home(){applyTheme();const t=T(),L=LV(),ri=rankIdx(),nxt=RANK_XP[ri+1];
    <div><span class="badge m">Methode: ${m.method}</span><span class="badge">Niveau: ${lock?'vanaf '+LEVELS[m.from-1].avi:L.avi}</span></div>
    <p class="muted" style="margin:0;font-size:15px">${m.what}</p>${st?`<p style="margin:0;font-size:14px">${pct(st.first,st.tries)}% in één keer goed</p>`:''}
    <button class="main go" data-m="${m.id}" ${lock?'disabled':''}>${lock?'Nog op slot':'Start'}</button></article>`}).join('')}</div>
- ${S.badges.length?`<h2>Badges</h2><div class="chips">${S.badges.map(b=>`<span class="chip">🏅 ${BADGES[b]}</span>`).join('')}</div>`:''}`;
+ ${S.badges.length?`<h2>Badges</h2><div class="chips">${S.badges.map(b=>`<span class="chip">★ ${BADGES[b]}</span>`).join('')}</div>`:''}`;
  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>start(b.dataset.m));
  document.getElementById('bT').onclick=themePanel;document.getElementById('bP').onclick=pinScreen;}
 
@@ -290,26 +421,61 @@ function done(res,shown){M.res[M.i]=res;const gain=res==='first'?10:res==='secon
  const st=S.stats[M.m.id]||(S.stats[M.m.id]={tries:0,first:0,second:0,fail:0,last:null});st.tries++;st[res]++;st.last=today();
  const ls=S.levelStats[M.level]||(S.levelStats[M.level]={tries:0,first:0,recent:[]});ls.tries++;if(res==='first')ls.first++;ls.recent=ls.recent.concat(res==='first'?1:0).slice(-20);
  S.xp+=gain;S.coins+=res==='first'?3:1;save();
- const msg=res==='fail'?`Het goede antwoord was: <b>${esc(shown)}</b>. Volgende keer lukt het!`:`${PRAISE[Math.floor(Math.random()*PRAISE.length)]} +${gain} ${esc(T().xpName)}`;
+ const msg=res==='fail'?`Het goede antwoord was: <b>${esc(shown)}</b>. Volgende keer lukt het!`:`${esc(rnd(GM().ok))} +${gain} ${esc(T().xpName)}`;
  fbEl().innerHTML=`<p style="margin:0 0 10px">${msg}</p><button class="main" id="nx">${M.i<M.items.length-1?'Volgende →':'Klaar!'}</button>`;
  const nx=document.getElementById('nx');nx.focus();nx.onclick=()=>{M.i++;M.i<M.items.length?item():result()}}
-function choose(box,opts,correct,label,hint,shown,cls='opt'){let tries=0;
- box.innerHTML=`<div class="opts">${opts.map((o,i)=>`<button class="${cls}" data-i="${i}">${label(o)}</button>`).join('')}</div>`;
- const bs=[...box.querySelectorAll('button')];
- bs.forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.i];
-  if(o===correct){b.classList.add('ok');bs.forEach(x=>x.disabled=true);done(tries===0?'first':'second',shown)}
-  else{b.classList.add('no');b.disabled=true;tries++;
+/* ---------- MINIGAMES ---------- */
+const RM=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}})();
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const GM=()=>GAMES[T().game]||GAMES.calm;
+const fxl=()=>document.getElementById('fxl');
+function pop(x,y,text,bad){x=Math.max(130,Math.min(innerWidth-130,x));const d=document.createElement('div');d.className='pop'+(bad?' bad':'');d.textContent=text;d.style.left=x+'px';d.style.top=y+'px';fxl().appendChild(d);setTimeout(()=>d.remove(),1300)}
+const FXC={cash:['#3ddc84','#b6ff9a','#ffd23f'],confetti:['#ff4d4d','#3ddc84','#ffd23f','#4fa8ff','#fff'],gems:['#4fd1e8','#b9f6ff','#7ae7ff'],candy:['#ff4fa3','#ffd23f','#3dd6ff','#8dff5c','#ff7a2f'],loot:['#ffd23f','#ffb238','#fff1a8'],lights:['#ff3b3b','#ffc53d','#3dd6ff','#8dff5c'],task:['#3ddc84','#39e6ff'],soft:['#2f6f8f','#e0a43a']};
+function burst(x,y,kind,n=18){if(RM)return;const cs=FXC[kind]||FXC.soft;
+ for(let i=0;i<n;i++){const d=document.createElement('div');d.className='part p-'+kind;const a=Math.random()*Math.PI*2,r=60+Math.random()*110;
+  d.style.cssText=`left:${x}px;top:${y}px;background:${cs[i%cs.length]};--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r-40}px;--r:${Math.random()*540-270}deg`;
+  fxl().appendChild(d);setTimeout(()=>d.remove(),1000)}}
+function banner(text){const d=document.createElement('div');d.className='banner';d.innerHTML=`<span>${esc(text)}</span>`;fxl().appendChild(d);setTimeout(()=>d.remove(),2300)}
+const mid=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2,r]};
+function moveActor(a,b,mode){if(!a||RM||mode==='none'||!a.animate)return Promise.resolve();
+ const br=b.getBoundingClientRect(),ar=a.getBoundingClientRect(),dx=br.left+br.width/2-(ar.left+ar.width/2),cy=br.top+br.height/2-(ar.top+ar.height/2);let k,d=650;
+ if(mode==='drive'){const f=dx<0?-1:1;k=[{transform:`translate(0,0) scaleX(${f})`},{transform:`translate(${dx*.15}px,-4px) scaleX(${f})`,offset:.2},{transform:`translate(${dx}px,0) scaleX(${f})`}];d=600}
+ else if(mode==='jump'){const dy=br.top+10-ar.bottom;k=[{transform:'translate(0,0)'},{transform:`translate(${dx/2}px,${Math.min(dy,0)-80}px)`,offset:.5},{transform:`translate(${dx}px,${dy}px)`}]}
+ else if(mode==='swing'){k=[{transform:'translate(0,0) rotate(0)'},{transform:`translate(${dx}px,${cy}px) rotate(0)`,offset:.5},{transform:`translate(${dx}px,${cy}px) rotate(-60deg)`,offset:.75},{transform:`translate(${dx}px,${cy}px) rotate(25deg)`}];d=850}
+ else if(mode==='drop'){const dy=br.top-ar.bottom+16;k=[{transform:'translate(0,0) rotate(0)'},{transform:`translate(${dx*.5}px,${dy*.5}px) rotate(-10deg)`},{transform:`translate(${dx}px,${dy}px) rotate(0)`}];d=900}
+ else if(mode==='beam'){k=[{transform:'translate(0,0)'},{transform:`translate(${dx}px,${cy}px)`}];d=500}
+ return a.animate(k,{duration:d,easing:'cubic-bezier(.3,.7,.3,1)',fill:'forwards'}).finished.catch(()=>{})}
+const resetActor=a=>{if(a&&a.getAnimations)a.getAnimations().forEach(x=>x.cancel())};
+function okFx(G,b,stage){const[x,y,r]=mid(b);burst(x,y,G.okFx);pop(x,r.top,rnd(G.ok));
+ if(G.okFx==='task'){const i=stage.querySelector('.taskbar i');if(i)i.style.width=pct(M.i+1,M.items.length)+'%'}
+ stage.classList.remove('win');void stage.offsetWidth;stage.classList.add('win');const a=stage.querySelector('.a-pick,.a-beam');if(a&&!RM)setTimeout(()=>a.style.transition='opacity .4s',0),setTimeout(()=>a.style.opacity='0',350)}
+function noFx(G,b,stage,a){const[x,,r]=mid(b);pop(x,r.top,G.no,true);if(RM)return;
+ if(G.noFx==='spin'&&a)a.animate([{transform:'rotate(0)'},{transform:'rotate(360deg)'}],{duration:600,composite:'add'});
+ if(G.noFx==='fall'){b.animate([{transform:'none',opacity:1},{transform:'translateY(46px) rotate(7deg)',opacity:.35}],{duration:600,fill:'forwards'});if(a)a.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(320px)',opacity:0}],{duration:650,fill:'forwards',composite:'add'})}
+ if(G.noFx==='crack')b.classList.add('cracked');
+ if(G.noFx==='flicker')b.classList.add('flickering');
+ if(G.noFx==='storm'||G.noFx==='alarm'){const c=G.noFx==='storm'?'stormy':'alarm';stage.classList.remove(c);void stage.offsetWidth;stage.classList.add(c)}}
+function choose(box,opts,correct,label,hint,shown,cls='opt'){let tries=0,busy=false;const g=T().game||'calm',G=GM(),isPic=cls.includes('pic');
+ const deco=i=>g==='crew'?`<svg class="rb" viewBox="0 0 50 60" aria-hidden="true">${robot(['#ff3355','#39e6ff','#ffd23f','#8dff5c'][i%4])}</svg>`:'';
+ box.innerHTML=`<div class="stage st-${g}">${g==='crew'?`<div class="taskbar">Taken <div class="bar"><i style="width:${pct(M.i,M.items.length)}%"></i></div></div>`:''}
+  <div class="targets">${opts.map((o,i)=>`<button class="tgt ${isPic?'pic':''}" data-i="${i}">${deco(i)}<span class="lb">${label(o)}</span></button>`).join('')}</div>
+  ${G.actor?`<div class="actor a-${G.actor}" aria-hidden="true">${G.actor==='beam'?'':svgA(G.actor)}</div>`:''}</div>`;
+ const stage=box.querySelector('.stage'),bs=[...stage.querySelectorAll('.tgt')],actor=stage.querySelector('.actor');
+ bs.forEach(b=>b.onclick=async()=>{if(busy||b.disabled)return;busy=true;const o=opts[+b.dataset.i];
+  await moveActor(actor,b,G.move);
+  if(o===correct){b.classList.add('ok');bs.forEach(x=>x.disabled=true);okFx(G,b,stage);await wait(RM?150:700);done(tries===0?'first':'second',shown)}
+  else{b.classList.add('no');b.disabled=true;tries++;noFx(G,b,stage,actor);await wait(RM?150:800);resetActor(actor);
    if(tries>=2){bs.forEach(x=>{x.disabled=true;if(opts[+x.dataset.i]===correct)x.classList.add('ok')});done('fail',shown)}
-   else{fbEl().innerHTML='Bijna! Probeer het nog een keer.';hint&&hint()}}})}
-function build(ex,units,extra,onDone,shown){let pos=0,err=0;
+   else{fbEl().innerHTML='Bijna! Probeer het nog een keer.';hint&&hint()}busy=false}})}
+function build(ex,units,extra,onDone,shown){let pos=0,err=0;const G=GM();
  const tiles=shuffle(units.map((u,i)=>({u,k:'u'+i})).concat(extra.map((u,i)=>({u,k:'x'+i}))));
  ex.insertAdjacentHTML('beforeend',`<div class="slots">${units.map(()=>'<span class="slot"></span>').join('')}</div><div class="tiles">${tiles.map((t,i)=>`<button class="tile" data-i="${i}">${esc(t.u)}</button>`).join('')}</div>`);
  const slots=ex.querySelectorAll('.slot');
  ex.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const t=tiles[+b.dataset.i];
-  if(t.u===units[pos]){slots[pos].textContent=t.u;b.disabled=true;b.classList.add('lit');pos++;
-   if(pos===units.length){ex.querySelectorAll('.tile').forEach(x=>x.disabled=true);onDone(err===0?'first':err<=2?'second':'fail')}}
-  else{err++;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');fbEl().innerHTML=err>=3?`Tip: het volgende stukje is <b>${esc(units[pos])}</b>`:'Nog niet. Luister nog eens.';say(snd(units[pos]),.8)}})}
-
+  if(t.u===units[pos]){const s=slots[pos];s.textContent=t.u;s.classList.add('placed');b.disabled=true;b.classList.add('lit');const[x,y]=mid(s);burst(x,y,G.okFx,6);pos++;
+   if(pos===units.length){ex.querySelectorAll('.tile').forEach(x=>x.disabled=true);const[cx,cy,r]=mid(ex.querySelector('.slots'));burst(cx,cy,G.okFx,26);pop(cx,r.top,rnd(G.ok));setTimeout(()=>onDone(err===0?'first':err<=2?'second':'fail'),RM?100:500)}}
+  else{err++;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');const[x,,r]=mid(b);pop(x,r.top,G.no,true);fbEl().innerHTML=err>=3?`Tip: het volgende stukje is <b>${esc(units[pos])}</b>`:'Nog niet. Luister nog eens.';say(snd(units[pos]),.8)}})}
 const R={
  fonics(it,ex){const g=graph(it.w),lit=new Set();
   ex.innerHTML=`<p class="ins">Tik op elk blokje en zeg de klank hardop. Plak ze daarna samen.</p>
@@ -369,19 +535,19 @@ function result(){const n=M.items.length,first=M.res.filter(r=>r==='first').leng
  const ls=S.levelStats[S.level]||{first:0,recent:[]};let up=false;
  if(S.level<4&&ls.first>=25&&ls.recent.length>=10&&ls.recent.reduce((a,b)=>a+b,0)/ls.recent.length>=.75){S.level++;up=true;if(award('niveau'))nb.push('niveau')}
  save();const L=LV();
- app.innerHTML=`<section class="hero"><div class="scene">${scene(T(),'r')}</div><div class="heroTxt"><h1>${first===n?'Perfect!':'Missie voltooid!'}</h1>
+ app.innerHTML=`<section class="hero"><div class="scene">${scene(T(),'r')}</div><div class="heroTxt"><h1>${esc(GM().win)}${first===n?' – perfect!':''}</h1>
   <p style="font-size:22px;margin:0">${first} van de ${n} in één keer goed</p><p class="lvl">+${M.xp} ${esc(T().xpName)}</p>
   <p class="muted">Methode: ${M.m.method} · Niveau ${M.level} (${LEVELS[M.level-1].avi})</p>
   ${up?`<p style="font-size:20px"><b>Niveau omhoog!</b> Je leest nu op ${L.avi} (${L.age}).</p>`:''}
-  ${nb.map(b=>`<p class="chip" style="display:inline-block">🏅 Nieuwe badge: ${BADGES[b]}</p>`).join(' ')}
+  ${nb.map(b=>`<p class="chip" style="display:inline-block">★ Nieuwe badge: ${BADGES[b]}</p>`).join(' ')}
   <div class="row" style="justify-content:flex-start;margin-top:12px"><button class="main" id="again">Nog een keer</button><button class="ghost" id="hm">Terug naar het overzicht</button></div></div></section>`;
- const id=M.m.id;document.getElementById('again').onclick=()=>start(id);document.getElementById('hm').onclick=home}
+ banner(GM().win);const id=M.m.id;document.getElementById('again').onclick=()=>start(id);document.getElementById('hm').onclick=home}
 
 /* ---------- THEMAPANEEL ---------- */
 function themePanel(){const all=THEMES.concat(S.custom);
  modal.innerHTML=`<div class="modal" role="dialog" aria-label="Thema kiezen"><div><h2 style="margin-top:0">Kies een thema</h2>
   <div class="set">${all.map(t=>`<button class="tcard ${t.id===S.theme?'sel':''}" data-t="${esc(t.id)}"><span class="mini">${scene(t,'m')}</span><span><b>${esc(t.name)}</b><br><span class="muted" style="font-size:14px">${esc(t.tag||'Eigen thema')}</span></span></button>`).join('')}</div>
-  <h2>Eigen thema laden</h2><p class="muted" style="font-size:15px">Plak themacode (JSON) of kies een .json-bestand. Kleuren als #hex. Lettertypes: Lexend, Anton, Special Elite, Fredoka.</p>
+  <h2>Eigen thema laden</h2><p class="muted" style="font-size:15px">Plak themacode (JSON) of kies een .json-bestand. Kleuren als #hex. Lettertypes: Lexend, Anton, Special Elite, Fredoka, Lilita One, Bungee, Orbitron, VT323. Minigame ("game"): race, obby, mine, match, storm, crew, raven of calm.</p>
   <textarea id="tj" spellcheck="false" placeholder='{"name":"Mijn Thema", ...}'></textarea>
   <div class="row" style="justify-content:flex-start;margin-top:8px"><button class="main" id="ld">Thema laden</button><label class="ghost" style="padding:10px 14px;border-radius:14px;border:2px solid var(--muted);cursor:pointer">Bestand kiezen<input type="file" id="tf" accept=".json,application/json" hidden></label><button class="ghost" id="ex">Voorbeeld invullen</button>${S.custom.some(t=>t.id===S.theme)?'<button class="ghost" id="dl">Dit eigen thema verwijderen</button>':''}</div>
   <p id="te" class="err"></p><div class="row" style="justify-content:flex-end"><button class="ghost" id="cl">Sluiten</button></div></div></div>`;
@@ -401,7 +567,7 @@ function cleanTheme(o){if(!o||typeof o!=='object')throw new Error('geen geldige 
  const name=s(o.name,'Eigen thema');const places={};
  if(o.places&&typeof o.places==='object')for(const m of METHODS)if(o.places[m.id])places[m.id]=s(o.places[m.id],'');
  return{id:'c-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),name,tag:s(o.tag,'Eigen thema',80),colors:out,
-  titleFont:['Lexend','Anton','Special Elite','Fredoka'].includes(o.titleFont)?o.titleFont:'Lexend',
+  titleFont:['Lexend','Anton','Special Elite','Fredoka','Lilita One','Bungee','Orbitron','VT323'].includes(o.titleFont)?o.titleFont:'Lexend',game:Object.keys(GAMES).includes(o.game)?o.game:'calm',
   xpName:s(o.xpName,'XP',16),coinName:s(o.coinName,'Munten',16),missionWord:s(o.missionWord,'missie',16),
   ranks:Array.isArray(o.ranks)?o.ranks.slice(0,6).map(r=>s(r,'Rang',24)):THEMES[2].ranks,places,custom:true}}
 

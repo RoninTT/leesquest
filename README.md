@@ -17,7 +17,7 @@ Open `index.html` in **Microsoft Edge** en kies bij Ouders → Stem een stem als
   - Multisensorisch, volgens Orton-Gillingham (Bouwlab)
   - Lettergrepen (Klapcode), vanaf AVI E3
   - Herhaald lezen / duolezen (Luister & lees)
-- **Thema's**: Neon Stad, Raadsel van Ravenhoek, Rustig. Je kunt ook een eigen thema laden als JSON.
+- **Thema's met minigames**: Neon Kust (racen), Blokkenrace (obby), Mijnwerk (hakken), Snoepstorm (matchen), Stormeiland (zweven en looten), Ruimteschip Saboteur (stemmen), Raadsel van Ravenhoek (zaklamp) en Rustig. Elke vraag is een minigame met animaties. Je kunt ook een eigen thema laden als JSON.
 - **Ouderdashboard** met pincode. Je ziet de voortgang per methode en per niveau, krijgt inzichten en kunt instellingen aanpassen, zoals de stem, de klankenkaart, de lettergrootte en de flitstijd.
 
 ## Let op
