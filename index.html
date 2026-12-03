@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LeesQuest</title>
+<script src="config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&family=Anton&family=Special+Elite&family=Fredoka:wght@600&family=Lilita+One&family=Bungee&family=Orbitron:wght@700&family=VT323&display=swap" rel="stylesheet">
 <style>
@@ -155,6 +156,28 @@ body.game-race .card,body.game-race .hero,body.game-race .ex{border-radius:6px}
 body.game-race h1{font-style:italic}
 body.game-race .main{border-radius:4px;background:linear-gradient(90deg,var(--acc),#ff6a3d)}
 @media(prefers-reduced-motion:reduce){.pop,.banner,.part,.slot.placed,.stage.win .targets,.st-match .tgt.ok,.tgt.no{animation-duration:.01s}}
+/* nieuwe methodes, feestthema's, rapport */
+.morf{display:flex;justify-content:center;align-items:center;gap:12px;font-size:calc(40px*var(--sz));font-weight:700;letter-spacing:var(--ls);margin:6px 0 4px}
+.mp{padding:6px 16px;border-radius:12px;background:color-mix(in srgb,var(--ink) 10%,transparent)}.mp.q{border:3px dashed var(--acc2);min-width:2.5em}.plus{color:var(--acc2)}
+.mcard{position:relative;width:180px;height:180px;margin:0 auto;display:grid;place-items:center}
+.mcard .me{position:absolute;font-size:150px;opacity:.55;line-height:1}.mcard .mg{position:relative;font-size:120px;font-weight:800;color:var(--ink);text-shadow:0 0 12px var(--bg),0 0 4px var(--bg);letter-spacing:0}
+canvas.pad{display:block;width:100%;height:190px;touch-action:none;border-radius:14px;border:2px dashed var(--muted);background:color-mix(in srgb,var(--ink) 5%,transparent);cursor:crosshair}
+.text.furi{line-height:2.7}.text ruby rt{font-size:.48em;color:var(--acc2);letter-spacing:.04em;font-weight:600}.text.nohelp rt{visibility:hidden}
+.ev{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap;background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.ev-goed,.sc3{background:#2fcf7a;color:#05210f}.ev-groeit,.sc2{background:#ffd23f;color:#2a2000}.ev-lastig{background:#ff8a5c;color:#2a0d00}.sc1{background:color-mix(in srgb,var(--ink) 18%,transparent)}
+.card a,.panel a{color:var(--acc2)}
+.a-gift{width:58px;margin-left:-29px;top:6px;bottom:auto}.a-snowball{width:40px;margin-left:-20px;bottom:20px}
+.st-chimney{background:linear-gradient(#120a1f,#3a1d4f);padding-top:96px}
+.st-chimney .tgt{background:#2a1638;border-top:12px solid #8a2b2b;border-radius:4px 4px 12px 12px;color:#fff7ec;margin-top:30px}
+.st-chimney .tgt::before{content:'';position:absolute;top:-46px;right:16%;width:30px;height:36px;background:#6b2e24;box-shadow:-4px -6px 0 -0px #7d382c}
+.st-chimney .lb,.st-snow .lb{background:#ffffffee;color:#1a1020}
+.st-snow{background:linear-gradient(#06121b,#1d3b52 72%,#e9f6ff 72%);padding-bottom:110px}
+.st-snow .tgt{background:#12303e;border:3px solid #f5c84c;border-radius:16px;color:#f3fbff;box-shadow:0 0 18px #f5c84c55;margin-top:10px}
+.st-snow .tgt::before{content:'';position:absolute;left:6px;right:6px;top:-12px;height:18px;border-radius:12px;background:#fff}
+.tgt.splatted::after{content:'';position:absolute;inset:8%;background:radial-gradient(circle,#fff 0 26%,transparent 27%),radial-gradient(circle at 22% 30%,#fff 0 11%,transparent 12%),radial-gradient(circle at 80% 72%,#fff 0 13%,transparent 14%),radial-gradient(circle at 75% 20%,#fff 0 8%,transparent 9%);opacity:.9}
+.p-pepernoot,.p-snow{border-radius:50%;width:12px;height:12px}
+body.game-chimney .tile{background:#d6223b;color:#fff;box-shadow:inset 0 -6px 0 #9c1426;border-radius:6px}
+body.game-snow .tile{background:#e9f6ff;color:#0a1b26;border-radius:18px;box-shadow:inset 0 -6px 0 #bcd7e6}
 @media(max-width:700px){.hero{grid-template-columns:1fr}.heroTxt{padding:4px 18px 20px}.scene{min-height:170px}.read{font-size:calc(42px*var(--sz))}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){.flick,.no{animation:none}}
@@ -208,6 +231,14 @@ const METHODS=[
  {id:'greep',name:'Klapcode',method:'Lettergreepmethode',what:'Lange woorden hak je in stukken (klappen) en die zet je in de goede volgorde.',why:'Lange woorden worden minder eng als je ze in brokjes leest.',from:3,n:5},
  {id:'duo',name:'Luister & lees',method:'Herhaald lezen / duolezen',what:'Eerst luisteren terwijl de woorden oplichten, dan meelezen, dan zelf lezen. Daarna één vraag.',why:'Eerst een voorbeeld horen en dan herhalen bouwt vloeiend lezen en begrip op, zonder tijdsdruk.',from:1,n:2}
 ];
+METHODS.push(
+ {id:'morfo',name:'Woordbouwer',method:'Morfologie / woorddelen (Chinese radicalen-aanpak)',what:'Lange woorden bestaan uit betekenisdelen: voet + bal = voetbal. Je zoekt het stukje dat erbij hoort en ontdekt wat het woord betekent.',why:'In China leren kinderen tekens via hun betekenisdelen (radicalen). Uit onderzoek blijkt dat woorddelen-onderwijs vooral helpt bij kinderen met taal- en spraakproblemen.',from:2,n:5},
+ {id:'mnemo',name:'Letterbeeld',method:'Beeld-ezelsbruggetjes (ingebedde plaatjes)',what:'Elke klank zit verstopt in een plaatje, zoals de s in een slang. Daarna zoek je een ander woord met dezelfde beginklank.',why:'Uit studies blijkt dat letters met een plaatje erin sneller blijven hangen. Dat lijkt op hoe Chinese tekens vaak met beelden worden aangeleerd.',from:1,n:5},
+ {id:'schrijf',name:'Schrijfstudio',method:'Schrijven en natekenen (Chinese/Japanse aanpak)',what:'Je trekt het woord eerst over en schrijft het daarna uit je hoofd. Dan lees je welk woord je hebt geschreven.',why:'In China en Japan schrijven kinderen elk nieuw teken een paar keer. Met de hand schrijven helpt letters en woorden beter te herkennen.',from:1,n:4},
+ {id:'furi',name:'Hulplezen',method:'Ondersteund lezen (Japans furigana-principe)',what:'Boven moeilijke woorden staat eerst een hulpje: de klanken en een plaatje. Daarna lees je dezelfde zin zonder hulp.',why:'Japanse kinderboeken zetten leeshulp boven moeilijke tekens. Die hulp wordt steeds kleiner, tot je het zelf kunt.',from:1,n:2}
+);
+const MORF=[['voet','bal','⚽','Een bal die je met je voet trapt.'],['boom','hut','🛖','Een hut die in een boom zit.'],['zak','lamp','🔦','Een lamp die in je zak past.'],['ijs','beer','🐻‍❄️','Een beer die op het ijs woont.'],['regen','boog','🌈','Een boog in de lucht na de regen.'],['sneeuw','pop','⛄','Een pop gemaakt van sneeuw.'],['tand','borstel','🪥','Een borstel voor je tanden.'],['brand','weer','🚒','Mensen die een brand blussen.'],['school','tas','🎒','Een tas voor school.'],['ruimte','schip','🚀','Een schip dat door de ruimte vliegt.'],['kerst','boom','🎄','Een boom die je met kerst versiert.'],['zon','bloem','🌻','Een bloem die op de zon lijkt.']];
+const MNEMO=[['s','slang','🐍','sok','🧦'],['m','maan','🌙','muis','🐭'],['b','bal','⚽','bus','🚌'],['k','kat','🐱','kip','🐔'],['v','vis','🐟','voet','🦶'],['z','zon','☀️','zeep','🧼'],['p','pet','🧢','pen','🖊️'],['d','doos','📦','deur','🚪'],['r','raket','🚀','robot','🤖'],['l','lamp','💡','leeuw','🦁'],['h','hoed','🎩','huis','🏠'],['g','geit','🐐','gitaar','🎸'],['t','tent','⛺','tijger','🐯'],['n','net','🥅','neus','👃'],['w','wolk','☁️','water','💧'],['f','fiets','🚲','fles','🍾'],['j','jas','🧥','jojo','🪀'],['sch','schip','🚢','school','🏫']];
 const MID=Object.fromEntries(METHODS.map(m=>[m.id,m]));
 const THEMES=[
  {id:'neon',game:'race',name:'Neon Kust',tag:'Zonsondergang, palmbomen en snelle wagens. Open-wereld missies door een kuststad.',colors:{bg:'#0b0612',panel:'#1a0f26',ink:'#fff4fb',muted:'#cfa9c9',acc:'#ff2e88',acc2:'#ffb238'},titleFont:'Anton',xpName:'Reputatie',coinName:'Cash',missionWord:'missie',
@@ -266,7 +297,7 @@ const def=()=>({profile:null,theme:'neon',custom:[],level:1,xp:0,coins:0,streak:
  settings:{pin:null,rate:.85,size:1,spacing:true,flash:1500,off:[],snd:{},engine:'auto',cvoice:'rounded',voiceName:''}});
 let S=def();
 try{const j=JSON.parse(localStorage.getItem(LS)||'null');if(j)S=Object.assign(def(),j,{settings:Object.assign(def().settings,j.settings||{})})}catch(e){}
-const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}if(typeof kidPush==='function')kidPush()};
 
 /* ---------- HULP ---------- */
 const app=document.getElementById('app'),modal=document.getElementById('modal');
@@ -354,6 +385,18 @@ function scene(t,k=''){const c=t.colors,u=t.id+k,W='<svg viewBox="0 0 800 260" p
   ${[180,260,340,520,600].map(x=>`<circle cx="${x}" cy="118" r="10" fill="#39e6ff" opacity=".7"/>`).join('')}
   ${[['#ff3355',300],['#39e6ff',380],['#ffd23f',460]].map(([cc,x])=>`<svg x="${x}" y="136" width="50" height="60" viewBox="0 0 50 60">${robot(cc)}</svg>`).join('')}
   <rect x="512" y="126" width="34" height="26" rx="8" fill="#fff"/><text x="529" y="146" text-anchor="middle" font-size="20" font-weight="700" fill="#050814">?</text></svg>`}
+ if(t.id==='sint'){let st='';for(let i=0;i<40;i++)st+=`<circle cx="${(i*173)%800}" cy="${(i*47)%120}" r="${i%4?1:2}" fill="#fff" opacity=".7"/>`;
+  const roofs=[0,1,2,3,4,5,6].map(i=>{const x=i*118-20,h=120+(i%3)*18;return `<polygon points="${x},260 ${x},${h+40} ${x+59},${h} ${x+118},${h+40} ${x+118},260" fill="${i%2?'#2a1638':'#21112e'}"/><rect x="${x+78}" y="${h-6}" width="18" height="34" fill="#6b2e24"/><rect x="${x+74}" y="${h-10}" width="26" height="7" fill="#7d382c"/><rect x="${x+30}" y="${h+64}" width="22" height="26" fill="#f2c14e" opacity="${i%3?.85:.4}"/>`}).join('');
+  const gifts=[[210,24,44],[430,54,36],[620,14,32]].map(([x,y,w])=>`<svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="${VB.gift}">${ACTIN.gift}</svg>`).join('');
+  return `${W}<defs><linearGradient id="k${u}" x2="0" y2="1"><stop offset="0" stop-color="#120a1f"/><stop offset="1" stop-color="#3a1d4f"/></linearGradient></defs><rect width="800" height="260" fill="url(#k${u})"/>${st}<circle cx="720" cy="52" r="30" fill="#fff3d6"/><circle cx="708" cy="44" r="30" fill="#120a1f" opacity=".0"/>${gifts}${roofs}
+  ${[110,330,560].map(x=>`<path d="M${x} 104 q-10 -14 2 -26 q12 -12 0 -26" stroke="#d9c3a5" stroke-width="5" fill="none" opacity=".35"/>`).join('')}</svg>`}
+ if(t.id==='kerst'){let fl='';for(let i=0;i<60;i++)fl+=`<circle cx="${(i*131)%800}" cy="${(i*71)%240}" r="${1+i%3}" fill="#fff" opacity=".8"/>`;
+  const tree=`<polygon points="560,40 500,120 620,120" fill="#1f7a4a"/><polygon points="560,80 480,170 640,170" fill="#1a6b40"/><polygon points="560,125 460,220 660,220" fill="#155c37"/><rect x="548" y="220" width="24" height="22" fill="#6b4423"/><polygon points="560,22 566,36 581,37 569,46 573,61 560,52 547,61 551,46 539,37 554,36" fill="#f5c84c"/>`;
+  const lights=[[530,100],[590,108],[510,150],[560,160],[610,150],[490,200],[540,206],[590,204],[630,196]].map(([x,y],i)=>`<circle class="flick" style="animation-delay:${i*.3}s" cx="${x}" cy="${y}" r="6" fill="${['#e23b3b','#f5c84c','#4fc3ff'][i%3]}"/>`).join('');
+  return `${W}<defs><linearGradient id="x${u}" x2="0" y2="1"><stop offset="0" stop-color="#06121b"/><stop offset="1" stop-color="#1d3b52"/></linearGradient></defs><rect width="800" height="260" fill="url(#x${u})"/>${fl}
+  <rect x="60" y="130" width="150" height="100" fill="#2a1d1a"/><polygon points="50,132 135,70 220,132" fill="#e9f6ff"/><rect x="90" y="160" width="30" height="30" fill="#f5c84c"/><rect x="150" y="160" width="30" height="30" fill="#f5c84c"/>
+  <ellipse cx="400" cy="262" rx="520" ry="46" fill="#e9f6ff"/>${tree}${lights}
+  <circle cx="330" cy="208" r="26" fill="#fff"/><circle cx="330" cy="166" r="18" fill="#fff"/><circle cx="324" cy="162" r="2.5" fill="#111"/><circle cx="336" cy="162" r="2.5" fill="#111"/><polygon points="330,168 344,171 330,173" fill="#ff7a2f"/><rect x="314" y="180" width="32" height="6" fill="#e23b3b"/></svg>`}
  if(t.id==='raven'){const pine=(x,s)=>`<polygon points="${x},${200-90*s} ${x-32*s},${210} ${x+32*s},${210}" fill="#050405"/>`;
   const bulbs=[...Array(14)].map((_,i)=>{const x=30+i*56,y=28+Math.sin(i*.9)*10+18;return `<circle class="flick" style="animation-delay:${(i*.37)%2.6}s" cx="${x}" cy="${y}" r="7" fill="${['#ff3b3b','#ffc53d','#3dd6ff','#8dff5c'][i%4]}"/>`}).join('');
   return `${W}<defs><linearGradient id="r${u}" x2="0" y2="1"><stop offset="0" stop-color="#0c0a0d"/><stop offset=".7" stop-color="#2a0c10"/><stop offset="1" stop-color="#6b1018"/></linearGradient></defs>
@@ -376,7 +419,7 @@ function home(){applyTheme();const t=T(),L=LV(),ri=rankIdx(),nxt=RANK_XP[ri+1];
  const ls=S.levelStats[S.level]||{first:0};
  app.innerHTML=`<header class="top"><span class="logo">LeesQuest</span>
   <div class="chips"><span class="chip">${S.xp} ${esc(t.xpName)}</span><span class="chip">${S.coins} ${esc(t.coinName)}</span><span class="chip">${S.streak.count} dag(en) op rij</span></div>
-  <div class="row"><button class="ghost" id="bT">Thema</button><button class="ghost" id="bP">Ouders</button></div></header>
+  <div class="row"><button class="ghost" id="bT">Thema</button><button class="ghost" id="bP">Ouders</button>${KID?'<button class="ghost" id="bO">Uitloggen</button>':''}</div></header>
  <section class="hero"><div class="scene">${scene(t)}</div><div class="heroTxt">
   <h1>Hoi ${esc(S.profile.name)}!</h1><p style="margin:0 0 6px">Rang: <b>${esc((t.ranks||[])[ri]||'Rang '+(ri+1))}</b>${nxt?` · nog ${nxt-S.xp} ${esc(t.xpName)} tot de volgende`:''}</p>
   <div class="bar"><i style="width:${prog}%"></i></div>
@@ -391,7 +434,7 @@ function home(){applyTheme();const t=T(),L=LV(),ri=rankIdx(),nxt=RANK_XP[ri+1];
    <button class="main go" data-m="${m.id}" ${lock?'disabled':''}>${lock?'Nog op slot':'Start'}</button></article>`}).join('')}</div>
  ${S.badges.length?`<h2>Badges</h2><div class="chips">${S.badges.map(b=>`<span class="chip">★ ${BADGES[b]}</span>`).join('')}</div>`:''}`;
  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>start(b.dataset.m));
- document.getElementById('bT').onclick=themePanel;document.getElementById('bP').onclick=pinScreen;}
+ document.getElementById('bT').onclick=themePanel;if(KID)document.getElementById('bO').onclick=()=>kidLogout();document.getElementById('bP').onclick=pinScreen;}
 
 function setup(){applyTheme();
  app.innerHTML=`<section class="hero"><div class="scene">${scene(T())}</div><div class="heroTxt"><h1>Welkom bij LeesQuest</h1>
@@ -404,7 +447,7 @@ function setup(){applyTheme();
 
 /* ---------- MISSIE ---------- */
 let M=null;
-function items(m,l){if(m.id==='rijm')return pick(RHYME[l],m.n);if(m.id==='greep')return pick(SYL[l>=4?4:3],m.n);if(m.id==='duo')return pick(TEXTS[l],m.n);return pick(words(l),m.n)}
+function items(m,l){if(m.id==='morfo')return pick(MORF,m.n);if(m.id==='mnemo')return pick(MNEMO,m.n);if(m.id==='furi')return pick(TEXTS[l],m.n);if(m.id==='rijm')return pick(RHYME[l],m.n);if(m.id==='greep')return pick(SYL[l>=4?4:3],m.n);if(m.id==='duo')return pick(TEXTS[l],m.n);return pick(words(l),m.n)}
 function start(id){const m=MID[id];M={m,items:items(m,S.level),i:0,res:[],xp:0,level:S.level};item()}
 function others(it,n){return pick(words(M.level).filter(x=>x.w!==it.w),n)}
 function item(){const t=T(),m=M.m,L=LEVELS[M.level-1];
@@ -418,7 +461,7 @@ function item(){const t=T(),m=M.m,L=LEVELS[M.level-1];
 const fbEl=()=>document.getElementById('fb');
 const PRAISE=['Top!','Strak gelezen!','Yes, goed!','Lekker bezig!','Knap!'];
 function done(res,shown){M.res[M.i]=res;const gain=res==='first'?10:res==='second'?5:2;M.xp+=gain;
- const st=S.stats[M.m.id]||(S.stats[M.m.id]={tries:0,first:0,second:0,fail:0,last:null});st.tries++;st[res]++;st.last=today();
+ const st=S.stats[M.m.id]||(S.stats[M.m.id]={tries:0,first:0,second:0,fail:0,last:null});st.tries++;st[res]++;st.last=today();st.hist=(st.hist||[]).concat(res==='first'?1:0).slice(-30);
  const ls=S.levelStats[M.level]||(S.levelStats[M.level]={tries:0,first:0,recent:[]});ls.tries++;if(res==='first')ls.first++;ls.recent=ls.recent.concat(res==='first'?1:0).slice(-20);
  S.xp+=gain;S.coins+=res==='first'?3:1;save();
  const msg=res==='fail'?`Het goede antwoord was: <b>${esc(shown)}</b>. Volgende keer lukt het!`:`${esc(rnd(GM().ok))} +${gain} ${esc(T().xpName)}`;
@@ -432,6 +475,24 @@ const GM=()=>GAMES[T().game]||GAMES.calm;
 const fxl=()=>document.getElementById('fxl');
 function pop(x,y,text,bad){x=Math.max(130,Math.min(innerWidth-130,x));const d=document.createElement('div');d.className='pop'+(bad?' bad':'');d.textContent=text;d.style.left=x+'px';d.style.top=y+'px';fxl().appendChild(d);setTimeout(()=>d.remove(),1300)}
 const FXC={cash:['#3ddc84','#b6ff9a','#ffd23f'],confetti:['#ff4d4d','#3ddc84','#ffd23f','#4fa8ff','#fff'],gems:['#4fd1e8','#b9f6ff','#7ae7ff'],candy:['#ff4fa3','#ffd23f','#3dd6ff','#8dff5c','#ff7a2f'],loot:['#ffd23f','#ffb238','#fff1a8'],lights:['#ff3b3b','#ffc53d','#3dd6ff','#8dff5c'],task:['#3ddc84','#39e6ff'],soft:['#2f6f8f','#e0a43a']};
+THEMES.splice(THEMES.length-2,0,
+ {id:'sint',game:'chimney',name:'Pakjesavond',tag:'Sinterklaas: pakjes over de daken, door de juiste schoorsteen.',colors:{bg:'#160c24',panel:'#26163a',ink:'#fff7ec',muted:'#d9c3a5',acc:'#d6223b',acc2:'#f2c14e'},titleFont:'Lilita One',xpName:'Pepernoten',coinName:'Chocoladeletters',missionWord:'pakje',
+  ranks:['Schoenzetter','Pepernotenvanger','Rijmpjesmaker','Pakjesbezorger','Daksurfer','Hulp van de Sint'],
+  places:{fonics:'Het Pakhuis',beeld:'De stoomboot',picto:'Het Grote Boek',rijm:'Surprise-rijmpjes',bouw:'Surprisewerkplaats',greep:'Over de daken',duo:'Bij de open haard',morfo:'Chocoladeletterfabriek',mnemo:'Letterbanket',schrijf:'Het verlanglijstje',furi:'Voorleesstoel'}},
+ {id:'kerst',game:'snow',name:'Kerstnacht',tag:'Sneeuwballen, lichtjes en cadeaus onder de boom.',colors:{bg:'#0a1b26',panel:'#12303e',ink:'#f3fbff',muted:'#a9c7d3',acc:'#e23b3b',acc2:'#f5c84c'},titleFont:'Fredoka',xpName:'Sterren',coinName:'Cadeaus',missionWord:'opdracht',
+  ranks:['Sneeuwvlok','Sneeuwpopbouwer','Lichtjesophanger','Sledehulp','Rendierrijder','Kerstheld'],
+  places:{fonics:'De werkplaats',beeld:'Lichtjesstraat',picto:'Onder de boom',rijm:'Kerstrijmpjes',bouw:'Sneeuwpop bouwen',greep:'De sleebaan',duo:'Bij het haardvuur',morfo:'Koekjesbakkerij',mnemo:'Ballenkist',schrijf:'Kerstkaart schrijven',furi:'Kerstverhaal'}}
+);
+Object.assign(GAMES,{
+ chimney:{actor:'gift',move:'drop',ok:['Pakje bezorgd!','Heerlijk avondje!','Precies erin!'],no:'Mis! Verkeerde schoorsteen',okFx:'pepernoot',noFx:'wobble',win:'PAKJESAVOND GERED'},
+ snow:{actor:'snowball',move:'throw',ok:['Raak!','Sneeuwtreffer!','Ho ho ho!'],no:'Mis gegooid!',okFx:'snow',noFx:'splat',win:'VROLIJK KERSTFEEST!'}
+});
+Object.assign(VB,{gift:'0 0 60 60',snowball:'0 0 40 40'});
+Object.assign(ACTIN,{
+ gift:`<rect x="6" y="20" width="48" height="36" rx="3" fill="var(--acc)"/><rect x="2" y="14" width="56" height="10" rx="2" fill="#b81a30"/><rect x="26" y="14" width="8" height="42" fill="#f2c14e"/><path d="M30 14 C18 0 8 8 16 14 M30 14 C42 0 52 8 44 14" stroke="#f2c14e" stroke-width="4" fill="none"/>`,
+ snowball:`<circle cx="20" cy="20" r="17" fill="#fff"/><circle cx="26" cy="26" r="14" fill="#dbe9f2" opacity=".7"/><circle cx="14" cy="13" r="5" fill="#fff"/>`
+});
+Object.assign(FXC,{pepernoot:['#9a5b2c','#c47a3c','#7a4421','#f2c14e'],snow:['#ffffff','#dff3ff','#bfe6ff']});
 function burst(x,y,kind,n=18){if(RM)return;const cs=FXC[kind]||FXC.soft;
  for(let i=0;i<n;i++){const d=document.createElement('div');d.className='part p-'+kind;const a=Math.random()*Math.PI*2,r=60+Math.random()*110;
   d.style.cssText=`left:${x}px;top:${y}px;background:${cs[i%cs.length]};--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r-40}px;--r:${Math.random()*540-270}deg`;
@@ -444,6 +505,7 @@ function moveActor(a,b,mode){if(!a||RM||mode==='none'||!a.animate)return Promise
  else if(mode==='jump'){const dy=br.top+10-ar.bottom;k=[{transform:'translate(0,0)'},{transform:`translate(${dx/2}px,${Math.min(dy,0)-80}px)`,offset:.5},{transform:`translate(${dx}px,${dy}px)`}]}
  else if(mode==='swing'){k=[{transform:'translate(0,0) rotate(0)'},{transform:`translate(${dx}px,${cy}px) rotate(0)`,offset:.5},{transform:`translate(${dx}px,${cy}px) rotate(-60deg)`,offset:.75},{transform:`translate(${dx}px,${cy}px) rotate(25deg)`}];d=850}
  else if(mode==='drop'){const dy=br.top-ar.bottom+16;k=[{transform:'translate(0,0) rotate(0)'},{transform:`translate(${dx*.5}px,${dy*.5}px) rotate(-10deg)`},{transform:`translate(${dx}px,${dy}px) rotate(0)`}];d=900}
+ else if(mode==='throw'){k=[{transform:'translate(0,0) scale(1)'},{transform:`translate(${dx/2}px,${Math.min(cy,0)-110}px) scale(.9)`,offset:.5},{transform:`translate(${dx}px,${cy}px) scale(.75)`}];d=700}
  else if(mode==='beam'){k=[{transform:'translate(0,0)'},{transform:`translate(${dx}px,${cy}px)`}];d=500}
  return a.animate(k,{duration:d,easing:'cubic-bezier(.3,.7,.3,1)',fill:'forwards'}).finished.catch(()=>{})}
 const resetActor=a=>{if(a&&a.getAnimations)a.getAnimations().forEach(x=>x.cancel())};
@@ -455,18 +517,19 @@ function noFx(G,b,stage,a){const[x,,r]=mid(b);pop(x,r.top,G.no,true);if(RM)retur
  if(G.noFx==='fall'){b.animate([{transform:'none',opacity:1},{transform:'translateY(46px) rotate(7deg)',opacity:.35}],{duration:600,fill:'forwards'});if(a)a.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(320px)',opacity:0}],{duration:650,fill:'forwards',composite:'add'})}
  if(G.noFx==='crack')b.classList.add('cracked');
  if(G.noFx==='flicker')b.classList.add('flickering');
+ if(G.noFx==='splat')b.classList.add('splatted');
  if(G.noFx==='storm'||G.noFx==='alarm'){const c=G.noFx==='storm'?'stormy':'alarm';stage.classList.remove(c);void stage.offsetWidth;stage.classList.add(c)}}
-function choose(box,opts,correct,label,hint,shown,cls='opt'){let tries=0,busy=false;const g=T().game||'calm',G=GM(),isPic=cls.includes('pic');
+function choose(box,opts,correct,label,hint,shown,cls='opt',after){let tries=0,busy=false;const g=T().game||'calm',G=GM(),isPic=cls.includes('pic');
  const deco=i=>g==='crew'?`<svg class="rb" viewBox="0 0 50 60" aria-hidden="true">${robot(['#ff3355','#39e6ff','#ffd23f','#8dff5c'][i%4])}</svg>`:'';
  box.innerHTML=`<div class="stage st-${g}">${g==='crew'?`<div class="taskbar">Taken <div class="bar"><i style="width:${pct(M.i,M.items.length)}%"></i></div></div>`:''}
   <div class="targets">${opts.map((o,i)=>`<button class="tgt ${isPic?'pic':''}" data-i="${i}">${deco(i)}<span class="lb">${label(o)}</span></button>`).join('')}</div>
   ${G.actor?`<div class="actor a-${G.actor}" aria-hidden="true">${G.actor==='beam'?'':svgA(G.actor)}</div>`:''}</div>`;
  const stage=box.querySelector('.stage'),bs=[...stage.querySelectorAll('.tgt')],actor=stage.querySelector('.actor');
  bs.forEach(b=>b.onclick=async()=>{if(busy||b.disabled)return;busy=true;const o=opts[+b.dataset.i];
-  await moveActor(actor,b,G.move);
-  if(o===correct){b.classList.add('ok');bs.forEach(x=>x.disabled=true);okFx(G,b,stage);await wait(RM?150:700);done(tries===0?'first':'second',shown)}
-  else{b.classList.add('no');b.disabled=true;tries++;noFx(G,b,stage,actor);await wait(RM?150:800);resetActor(actor);
-   if(tries>=2){bs.forEach(x=>{x.disabled=true;if(opts[+x.dataset.i]===correct)x.classList.add('ok')});done('fail',shown)}
+  await moveActor(actor,b,G.move);if(!stage.isConnected)return;
+  if(o===correct){b.classList.add('ok');bs.forEach(x=>x.disabled=true);okFx(G,b,stage);after&&after(true);await wait(RM?150:700);if(!stage.isConnected)return;done(tries===0?'first':'second',shown)}
+  else{b.classList.add('no');b.disabled=true;tries++;noFx(G,b,stage,actor);await wait(RM?150:800);if(!stage.isConnected)return;resetActor(actor);
+   if(tries>=2){bs.forEach(x=>{x.disabled=true;if(opts[+x.dataset.i]===correct)x.classList.add('ok')});after&&after(false);done('fail',shown)}
    else{fbEl().innerHTML='Bijna! Probeer het nog een keer.';hint&&hint()}busy=false}})}
 function build(ex,units,extra,onDone,shown){let pos=0,err=0;const G=GM();
  const tiles=shuffle(units.map((u,i)=>({u,k:'u'+i})).concat(extra.map((u,i)=>({u,k:'x'+i}))));
@@ -474,7 +537,7 @@ function build(ex,units,extra,onDone,shown){let pos=0,err=0;const G=GM();
  const slots=ex.querySelectorAll('.slot');
  ex.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const t=tiles[+b.dataset.i];
   if(t.u===units[pos]){const s=slots[pos];s.textContent=t.u;s.classList.add('placed');b.disabled=true;b.classList.add('lit');const[x,y]=mid(s);burst(x,y,G.okFx,6);pos++;
-   if(pos===units.length){ex.querySelectorAll('.tile').forEach(x=>x.disabled=true);const[cx,cy,r]=mid(ex.querySelector('.slots'));burst(cx,cy,G.okFx,26);pop(cx,r.top,rnd(G.ok));setTimeout(()=>onDone(err===0?'first':err<=2?'second':'fail'),RM?100:500)}}
+   if(pos===units.length){ex.querySelectorAll('.tile').forEach(x=>x.disabled=true);const[cx,cy,r]=mid(ex.querySelector('.slots'));burst(cx,cy,G.okFx,26);pop(cx,r.top,rnd(G.ok));setTimeout(()=>{if(ex.isConnected)onDone(err===0?'first':err<=2?'second':'fail')},RM?100:500)}}
   else{err++;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');const[x,,r]=mid(b);pop(x,r.top,G.no,true);fbEl().innerHTML=err>=3?`Tip: het volgende stukje is <b>${esc(units[pos])}</b>`:'Nog niet. Luister nog eens.';say(snd(units[pos]),.8)}})}
 const R={
  fonics(it,ex){const g=graph(it.w),lit=new Set();
@@ -525,6 +588,61 @@ const R={
 function variant(w){const v=['a','e','i','o','u'],c=[...w],ix=c.findIndex(x=>v.includes(x));
  if(ix<0)return w+'s';const alt=v.filter(x=>x!==c[ix]);c[ix]=alt[Math.floor(Math.random()*alt.length)];const r=c.join('');return r===w?w+'s':r}
 
+/* ---------- NIEUWE METHODES ---------- */
+const DICT=Object.fromEntries(Object.values(WORDS).flat().map(([r,e])=>[r.replace(/-/g,''),{syl:r.split('-'),e}]));
+function drawPad(c,guide,onInk){const ctx=c.getContext('2d'),dpr=window.devicePixelRatio||1,W=c.clientWidth||300,H=c.clientHeight||180;c.width=W*dpr;c.height=H*dpr;ctx.scale(dpr,dpr);
+ const cs=getComputedStyle(document.documentElement),ink=cs.getPropertyValue('--ink').trim()||'#fff',acc=cs.getPropertyValue('--acc2').trim()||'#29e0e6';
+ const bg=()=>{ctx.clearRect(0,0,W,H);if(guide){ctx.save();ctx.fillStyle=ink;ctx.globalAlpha=.2;const fs=Math.min(H*.62,W/(guide.length*.62));ctx.font=`600 ${fs}px Lexend, sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(guide,W/2,H/2+fs*.04);ctx.restore()}};
+ bg();let on=false,last=null,len=0;
+ c.onpointerdown=e=>{on=true;last=[e.offsetX,e.offsetY];try{c.setPointerCapture(e.pointerId)}catch(_){}};
+ c.onpointermove=e=>{if(!on)return;const p=[e.offsetX,e.offsetY];ctx.strokeStyle=acc;ctx.lineWidth=9;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(last[0],last[1]);ctx.lineTo(p[0],p[1]);ctx.stroke();len+=Math.hypot(p[0]-last[0],p[1]-last[1]);last=p;onInk&&onInk(len)};
+ c.onpointerup=c.onpointercancel=()=>{on=false};
+ return{clear(){bg();len=0;onInk&&onInk(0)}}}
+Object.assign(R,{
+ morfo(it,ex){const[a,b,e,why]=it,opts=shuffle([b,...pick(MORF.filter(x=>x[1]!==b).map(x=>x[1]),2)]);
+  ex.innerHTML=`<p class="ins">Welk stukje hoort erbij? Bouw het woord.</p><div class="pic" style="font-size:72px">${e}</div>
+   <div class="morf"><span class="mp">${esc(a)}</span><span class="plus">+</span><span class="mp q">?</span></div><div id="ch"></div><div id="mx"></div>`;
+  choose(ex.querySelector('#ch'),opts,b,o=>esc(o),()=>{fbEl().innerHTML=`Tip: kijk naar het plaatje. Wat is het: een ${esc(a)}…?`;say(a)},a+b,'opt',()=>{
+   ex.querySelector('.q').textContent=b;ex.querySelector('#mx').innerHTML=`<p class="read" style="margin:12px 0 4px">${esc(a)}<span style="color:var(--acc2)">${esc(b)}</span></p><p style="margin:0">${esc(why)}</p>`;say(a+b)})},
+ mnemo(it,ex){const[g,kw,ke,w2,e2]=it,oth=pick(MNEMO.filter(x=>x[0]!==g),2).map(x=>x[4]),opts=shuffle([e2,...oth]);
+  ex.innerHTML=`<p class="ins">Onthoud de klank met het plaatje.</p><div class="mcard" aria-hidden="true"><span class="me">${ke}</span><span class="mg">${esc(g)}</span></div>
+   <p class="read" style="font-size:34px;margin:4px 0">${esc(g)} – ${esc(kw)}</p><div class="row"><button class="ghost" id="hk">Hoor de klank</button></div>
+   <p class="ins" style="margin-top:14px">Welk plaatje begint óók met <b>${esc(g)}</b>?</p><div id="ch"></div>`;
+  const hear=()=>sayList([snd(g),kw],null,null,.8);ex.querySelector('#hk').onclick=hear;hear();
+  choose(ex.querySelector('#ch'),opts,e2,o=>o,()=>{say(snd(g),.8);fbEl().innerHTML='Luister nog eens naar de klank. Zeg de woorden zachtjes hardop.'},`${w2} ${e2}`,'opt pic',()=>say(w2))},
+ schrijf(it,ex){const opts=shuffle([it.w,variant(it.w),others(it,1)[0].w]);
+  ex.innerHTML=`<div class="steps"><b data-s="1">1 Overtrekken</b><b data-s="2">2 Uit je hoofd</b><b data-s="3">3 Vergelijken</b><b data-s="4">4 Lezen</b></div>
+   <div class="pic" style="font-size:56px">${it.e}</div><p class="ins" id="si"></p><div id="model" class="read" style="min-height:0"></div>
+   <canvas class="pad" id="pad" aria-label="Schrijfvlak"></canvas><div class="row" id="ctl" style="margin-top:10px"></div><div id="ch"></div>`;
+  const si=ex.querySelector('#si'),ctl=ex.querySelector('#ctl'),c=ex.querySelector('#pad'),model=ex.querySelector('#model');
+  const step=n=>ex.querySelectorAll('.steps b').forEach(b=>b.classList.toggle('on',+b.dataset.s===n));
+  const s1=()=>{step(1);si.textContent='Trek het woord over met je vinger of muis. Zeg de klanken zachtjes mee.';say(it.w);
+   ctl.innerHTML='<button class="ghost" id="cl">Opnieuw</button><button class="main" id="go" disabled>Klaar met overtrekken</button>';
+   const go=ctl.querySelector('#go'),p=drawPad(c,it.w,l=>{go.disabled=l<60*it.w.length/3});ctl.querySelector('#cl').onclick=()=>p.clear();go.onclick=s2};
+  const s2=()=>{step(2);si.textContent='Schrijf het woord nu uit je hoofd. Het voorbeeld is weg.';
+   ctl.innerHTML='<button class="ghost" id="cl">Opnieuw</button><button class="ghost" id="pk">Even spieken</button><button class="main" id="go" disabled>Klaar</button>';
+   const go=ctl.querySelector('#go'),p=drawPad(c,'',l=>{go.disabled=l<40*it.w.length/3});ctl.querySelector('#cl').onclick=()=>p.clear();
+   ctl.querySelector('#pk').onclick=()=>{model.textContent=it.w;setTimeout(()=>{model.textContent=''},1500)};go.onclick=s3};
+  const s3=()=>{step(3);model.textContent=it.w;si.textContent='Vergelijk: lijkt jouw woord op het voorbeeld? Kijk naar elke letter.';
+   ctl.innerHTML='<button class="main" id="go">Verder</button>';ctl.querySelector('#go').onclick=s4};
+  const s4=()=>{step(4);model.textContent='';c.style.display='none';ctl.innerHTML='';si.innerHTML='<b>Welk woord heb je geschreven?</b>';
+   choose(ex.querySelector('#ch'),opts,it.w,o=>esc(o),()=>{fbEl().innerHTML='Kijk goed naar elke letter.'},it.w,'opt',()=>say(it.w))};
+  s1()},
+ furi(it,ex){const ws=it.t.split(/\s+/);
+  const help=w=>{const k=w.toLowerCase().replace(/[^\p{L}]/gu,''),d=DICT[k];if(d)return(d.syl.length>1?d.syl.join('·'):graph(k).join('·'))+' '+d.e;return k.length>=4?graph(k).join('·'):''};
+  ex.innerHTML=`<div class="steps"><b data-s="1">1 Met hulp</b><b data-s="2">2 Zonder hulp</b><b data-s="3">3 Vraag</b></div>
+   <div class="text furi" id="tx">${ws.map((w,i)=>{const h=help(w);return h?`<ruby data-i="${i}">${esc(w)}<rt>${esc(h)}</rt></ruby>`:`<span data-i="${i}">${esc(w)}</span>`}).join(' ')}</div>
+   <p class="ins" id="di"></p><div class="row" id="ctl"></div><div id="ch"></div>`;
+  const tx=ex.querySelector('#tx'),di=ex.querySelector('#di'),ctl=ex.querySelector('#ctl');
+  tx.querySelectorAll('[data-i]').forEach(s=>s.onclick=()=>say(ws[+s.dataset.i].replace(/[^\p{L}\p{N}-]/gu,'')));
+  const step=n=>ex.querySelectorAll('.steps b').forEach(b=>b.classList.toggle('on',+b.dataset.s===n));
+  step(1);di.textContent='Lees de zin hardop. Boven moeilijke woorden staat een hulpje met de klanken en een plaatje.';
+  ctl.innerHTML='<button class="main" id="go">Nu zonder hulp</button>';
+  ctl.querySelector('#go').onclick=()=>{step(2);tx.classList.add('nohelp');di.textContent='Lees dezelfde zin nog een keer, nu zonder hulp. Lukt een woord niet? Tik erop.';
+   ctl.innerHTML='<button class="main" id="go2">Klaar met lezen</button>';
+   ctl.querySelector('#go2').onclick=()=>{step(3);ctl.innerHTML='';di.innerHTML=`<b>${esc(it.q)}</b>`;
+    choose(ex.querySelector('#ch'),shuffle(it.o),it.o[0],o=>esc(o),()=>{fbEl().innerHTML='Lees de zin nog eens. Je mag op woorden tikken.'},it.o[0])}}}
+});
 function result(){const n=M.items.length,first=M.res.filter(r=>r==='first').length,nb=[];
  const t=today(),y=dstr(new Date(Date.now()-864e5));
  if(S.streak.last!==t){S.streak.count=S.streak.last===y?S.streak.count+1:1;S.streak.last=t}
@@ -582,21 +700,10 @@ function pinScreen(){const first=!S.settings.pin;
  document.getElementById('pf').onsubmit=e=>{e.preventDefault();const v=pin.value;
   if(!/^\d{4}$/.test(v)){document.getElementById('pe').textContent='Gebruik precies 4 cijfers.';return}
   if(first){S.settings.pin=v;save();parent()}else if(v===S.settings.pin)parent();else document.getElementById('pe').textContent='Onjuiste pincode.'}}
-function parent(){const L=LV(),st=S.settings;
- const rows=METHODS.map(m=>{const s=S.stats[m.id]||{tries:0,first:0,second:0,fail:0,last:null};return{m,s,p:pct(s.first,s.tries)}});
- const tried=rows.filter(r=>r.s.tries>=5).sort((a,b)=>b.p-a.p);
- const insight=tried.length>=2?`Tot nu toe werkt <b>${tried[0].m.method}</b> het best (${tried[0].p}% in één keer goed). Het lastigst is <b>${tried[tried.length-1].m.method}</b> (${tried[tried.length-1].p}%). Tip: begin een sessie met de sterkste methode voor zelfvertrouwen en doe daarna één kortere missie met de lastigste.`
-  :'Nog te weinig gegevens. Na een paar missies per methode zie je hier welke aanpak het best werkt.';
- app.innerHTML=`<header class="top"><button class="ghost" id="bk">← Terug naar het spel</button><span class="logo">Ouderdashboard</span></header>
- <h1>Voortgang van ${esc(S.profile.name)}</h1>
- <div class="kpis"><div class="kpi">Huidig niveau<b>${L.avi}</b><span class="muted">${L.age}, ${L.grp}</span></div><div class="kpi">Missies gespeeld<b>${S.sessions.length}</b></div><div class="kpi">Totaal XP<b>${S.xp}</b></div><div class="kpi">Dagen op rij<b>${S.streak.count}</b></div></div>
- <div class="panel"><b>Inzicht:</b> ${insight}</div>
- <h2>Per leesmethode</h2><div class="panel"><table class="stack"><thead><tr><th>Methode</th><th>Oefening</th><th>Pogingen</th><th>In één keer goed</th><th>Laatst</th></tr></thead><tbody>
-  ${rows.map(r=>`<tr><td><b>${r.m.method}</b></td><td>${r.m.name}${r.m.from>1?` (vanaf ${LEVELS[r.m.from-1].avi})`:''}</td><td class="n">${r.s.tries}</td><td><div class="bar" style="min-width:80px"><i style="width:${r.p}%"></i></div>${r.s.tries?r.p+'%':'–'}</td><td>${r.s.last||'–'}</td></tr>`).join('')}</tbody></table></div>
- <h2>Per niveau</h2><div class="panel"><table class="stack"><thead><tr><th>Niveau</th><th>Leesleeftijd</th><th>Geoefend</th><th>In één keer goed</th></tr></thead><tbody>
-  ${LEVELS.map(l=>{const s=S.levelStats[l.n]||{tries:0,first:0};return `<tr><td><b>${l.n} · ${l.avi}</b>${l.n===S.level?' (nu)':''}</td><td>${l.age}</td><td class="n">${s.tries}</td><td class="n">${s.first} (${pct(s.first,s.tries)}%)</td></tr>`}).join('')}</tbody></table>
-  <p class="muted" style="font-size:14px">Het niveau gaat automatisch omhoog na 25 woorden in één keer goed én minstens 75% goed in de laatste 20 oefeningen.</p></div>
- <h2>Laatste missies</h2><div class="panel">${S.sessions.length?`<table class="stack"><thead><tr><th>Datum</th><th>Methode</th><th>Niveau</th><th>Score</th></tr></thead><tbody>${S.sessions.slice(0,12).map(s=>`<tr><td>${s.d}</td><td>${MID[s.m].method}</td><td>${LEVELS[s.l-1].avi}</td><td class="n">${s.first}/${s.n}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">Nog geen missies gespeeld.</p>'}</div>
+function parent(){const st=S.settings;
+ app.innerHTML=`<header class="top"><button class="ghost" id="bk">← Terug naar het spel</button><span class="logo">Ouderdashboard</span>${ONLINE?'<button class="main" id="op">Ouderportaal (online)</button>':''}</header>
+ <h1>Rapport van ${esc(S.profile.name)}</h1>${KID?'<p class="muted">Dit kind speelt met een online account. Ouders zien hetzelfde rapport in het ouderportaal.</p>':''}
+ ${reportHTML(S,S.profile.name)}
  <h2>Instellingen</h2><div class="panel set">
   <label>Niveau handmatig instellen<select id="sl">${LEVELS.map(l=>`<option value="${l.n}" ${l.n===S.level?'selected':''}>Niveau ${l.n} · ${l.avi} (${l.age})</option>`).join('')}</select></label>
   <label>Spreeksnelheid: <span id="rv">${st.rate}</span><input type="range" id="sr" min=".5" max="1.2" step=".05" value="${st.rate}"></label>
@@ -617,9 +724,10 @@ function parent(){const L=LV(),st=S.settings;
    <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:8px">${Object.keys(SND).map(k=>`<label style="display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:6px;align-items:center"><b style="font-size:20px">${esc(k)}</b><input type="text" data-k="${esc(k)}" value="${esc(snd(k))}" style="min-height:44px;font-size:16px;width:100%"><button type="button" class="ghost" data-tk="${esc(k)}">Test</button></label>`).join('')}</div>
    <div class="row" style="justify-content:flex-start;margin-top:8px"><button class="ghost" id="sr0">Standaardklanken terugzetten</button></div></details>
   <div class="row" style="justify-content:flex-start"><button class="ghost" id="np">Pincode wijzigen</button><button class="ghost" id="cp">Voortgang kopiëren (JSON)</button><button class="ghost" id="rs">Alles wissen</button></div><p id="msg"></p></div>
- <h2>Methodewijzer</h2><div class="grid">${METHODS.map(m=>`<div class="card"><span class="badge m">${m.method}</span><b>${m.name}${m.from>1?' · vanaf '+LEVELS[m.from-1].avi:''}</b><p style="margin:0">${m.what}</p><p class="muted" style="margin:0;font-size:15px">Waarom: ${m.why}</p></div>`).join('')}</div>
+
+ ${researchHTML()}
  <h2>Niveaus (AVI)</h2><div class="panel"><table class="stack"><thead><tr><th>Niveau</th><th>AVI</th><th>Leesleeftijd</th><th>Focus</th></tr></thead><tbody>${LEVELS.map(l=>`<tr><td>${l.n}</td><td>${l.avi}</td><td>${l.age} (${l.grp})</td><td>${l.focus}</td></tr>`).join('')}</tbody></table>
- <p class="muted" style="font-size:14px">Let op: de voortgang staat alleen op dit apparaat en in deze browser. Inloggen vanaf je eigen telefoon vraagt een online database; dat is de volgende stap.</p></div>`;
+ <p class="muted" style="font-size:14px">${KID||ONLINE?'Met een account wordt de voortgang online bewaard en kunnen ouders meekijken in het ouderportaal.':'Zonder account staat de voortgang alleen op dit apparaat.'}</p></div>`;
  const g=id=>document.getElementById(id),msg=t=>g('msg').textContent=t;
  g('bk').onclick=home;
  g('sl').onchange=e=>{S.level=+e.target.value;save();msg('Niveau aangepast.')};
@@ -638,10 +746,193 @@ function parent(){const L=LV(),st=S.settings;
  app.querySelectorAll('[data-o]').forEach(c=>c.onchange=()=>{st.off=c.checked?st.off.filter(x=>x!==c.dataset.o):st.off.concat(c.dataset.o);save()});
  g('np').onclick=()=>{st.pin=null;save();pinScreen()};
  g('cp').onclick=()=>{navigator.clipboard.writeText(JSON.stringify(S,null,1)).then(()=>msg('Gekopieerd.'),()=>msg('Kopiëren lukte niet in deze browser.'))};
- g('rs').onclick=()=>{const b=g('rs');if(b.dataset.c){S=def();save();setup()}else{b.dataset.c=1;b.textContent='Zeker weten? Klik nog een keer';}}}
+ g('rs').onclick=()=>{const b=g('rs');if(b.dataset.c){S=def();save();setup()}else{b.dataset.c=1;b.textContent='Zeker weten? Klik nog een keer';}}
+ if(ONLINE&&g('op'))g('op').onclick=()=>portal();}
 
+/* ---------- ONDERZOEK & RAPPORT ---------- */
+const SRC={
+ nrp:['Ehri e.a. (2001) – meta-analyse van het National Reading Panel over systematische fonics','https://journals.sagepub.com/doi/10.3102/00346543071003393'],
+ crn:['Castles, Rastle & Nation (2018) – Ending the Reading Wars','https://doi.org/10.1177/1529100618772271'],
+ og:['Stevens e.a. (2021) – meta-analyse Orton-Gillingham','https://doi.org/10.1177/0014402921993406'],
+ ga:['Goodwin & Ahn (2010) – meta-analyse morfologie bij kinderen met leesproblemen','https://doi.org/10.1007/s11881-010-0041-x'],
+ bkd:['Bowers, Kirby & Deacon (2010) – overzicht morfologie-onderwijs','https://www.readingrockets.org/resources/resource-library/effects-morphological-instruction-literacy-skills-systematic-review'],
+ shu:['Shu & Anderson (1997) – radicalenkennis bij Chinese kinderen','https://experts.illinois.edu/en/publications/role-of-radical-awareness-in-the-character-and-word-acquisition-o/'],
+ tan:['Tan e.a. (2005, PNAS) – Reading depends on writing, in Chinese','https://doi.org/10.1073/pnas.0503523102'],
+ lon:['Longcamp e.a. (2005) – met de hand schrijven vs. typen bij kleuters','https://pubmed.ncbi.nlm.nih.gov/15823243'],
+ kie:['Kiefer e.a. (2015) – handschrift- vs. typetraining in de kleuterklas','https://pmc.ncbi.nlm.nih.gov/articles/PMC4710970'],
+ edw:['Ehri, Deffner & Wilce (1984) – Pictorial mnemonics for phonics','https://doi.org/10.1037/0022-0663.76.5.880'],
+ she:['Shmidman & Ehri (2010) – Embedded picture mnemonics to learn letters','https://doi.org/10.1080/10888430903117492'],
+ the:['Therrien (2004) – meta-analyse herhaald lezen','https://apps.asha.org/EvidenceMaps/Articles/ArticleSummary/903ec865-92fd-4ca5-9cea-8534b161420a'],
+ flu:['Stevens e.a. (2017) – vloeiendheidsinterventies bij leerproblemen 2001–2014','https://pmc.ncbi.nlm.nih.gov/articles/PMC5097019'],
+ gg:['Ahmed e.a. (2020) – GraphoGame Rime bij zwakke lezers (RCT)','https://doi.org/10.3389/feduc.2020.00132'],
+ ggr:['McTigue e.a. (2019) – GraphoGame wereldwijd kritisch bekeken','https://doi.org/10.1002/rrq.256'],
+ fur1:['Japans KAKEN-onderzoek (2005) – furigana bij het leren van kanji','https://kaken.nii.ac.jp/report/KAKENHI-PROJECT-15530589/155305892005kenkyu_seika_hokoku_gaiyo'],
+ fur2:['Cognitive Science-studie – furigana en leesvaardigheid (31.000 leerlingen)','https://escholarship.org/uc/item/41c5p41c'],
+ sh:['Snowling & Hulme (2012) – interventies bij taal- en leesproblemen','https://pmc.ncbi.nlm.nih.gov/articles/PMC3429860'],
+ dld:['Scoping review (2025) – decoderen en begrip bij kinderen met TOS','https://revistas.ucm.es/index.php/RLOG/en/article/view/106122']
+};
+const EV={
+ fonics:{lvl:'Sterk',sc:3,txt:'De grootste meta-analyse (66 vergelijkingen uit 38 experimenten) vond dat systematisch klanken leren beter werkt dan onsystematisch of geen fonics. Een overzichtsstudie uit 2018 noemt fonics "nodig, maar niet genoeg": combineer met woordenschat en begrip.',src:['nrp','crn']},
+ beeld:{lvl:'Beperkt als hoofdmethode',sc:1,txt:'Alleen woordbeelden onthouden werkt minder goed dan fonics als basis. Als aanvulling is het wel nuttig, om veelvoorkomende woorden automatisch te maken.',src:['crn']},
+ picto:{lvl:'Ondersteunend',sc:1,txt:'Er is weinig direct onderzoek naar pictogrammen bij leren lezen. Kinderen met TOS hebben vaak moeite met begrip, en daarbij helpt taal- en begripstraining. Gebruik beeld als steun voor betekenis, niet in plaats van decoderen.',src:['sh','dld']},
+ rijm:{lvl:'Matig',sc:2,txt:'Een gerandomiseerde studie met een rijm- en klankspel (GraphoGame Rime) liet extra winst in klankkennis zien bij zwakke lezers. Wereldwijd is het onderzoek naar dit soort spellen gemengd.',src:['gg','ggr']},
+ bouw:{lvl:'Gemengd',sc:1,txt:'Een meta-analyse uit 2021 vond geen significant beter resultaat van Orton-Gillingham dan van de controlegroepen. De studies waren wel van wisselende kwaliteit. Het expliciete, stap-voor-stap deel lijkt belangrijker dan het "multisensorische".',src:['og']},
+ greep:{lvl:'Matig',sc:2,txt:'Lettergrepen hakken hoort bij systematisch fonicsonderwijs voor lange woorden. Er zijn weinig losse studies naar alleen deze aanpak.',src:['nrp']},
+ duo:{lvl:'Sterk',sc:3,txt:'Volgens een meta-analyse verbeterde herhaald lezen zowel de vloeiendheid als het begrip van kinderen met leerproblemen (effect ongeveer 0,75 en 0,73). Een latere synthese bevestigt dit.',src:['the','flu']},
+ morfo:{lvl:'Matig tot sterk (bij TOS)',sc:3,txt:'Meta-analyses vinden dat woorddelen-onderwijs vooral helpt bij kinderen met lees-, leer- of taal- en spraakproblemen, het best in combinatie met ander leesonderwijs. In China kennen goede lezers meer radicalen (betekenisdelen van tekens) dan zwakke lezers.',src:['ga','bkd','shu']},
+ mnemo:{lvl:'Matig',sc:2,txt:'Kinderen leerden letterklanken sneller als het plaatje ín de letter was getekend, zoals een s als slang, dan zonder plaatje of met een los plaatje ernaast.',src:['edw','she']},
+ schrijf:{lvl:'Matig',sc:2,txt:'In China schrijven kinderen een nieuw teken 4 tot 6 keer achter elkaar. Hun schrijfvaardigheid hing sterk samen met hun leesvaardigheid. Kleuters die letters met de hand schreven, herkenden ze beter dan kleuters die typten. Een Duitse studie vond geen voordeel van typen boven handschrift.',src:['tan','lon','kie']},
+ furi:{lvl:'Gemengd',sc:1,txt:'Een Japanse studie vond dat kanji leren mét furigana hielp bij zowel lezen als schrijven. Een grote studie onder 31.000 leerlingen vond geen beter tekstbegrip. Gebruik de hulp daarom tijdelijk en bouw hem af.',src:['fur1','fur2']}
+};
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+function childEval(st){if(!st||st.tries<5)return{k:'nodata'};const p=pct(st.first,st.tries),h=st.hist||[];let tr=0;
+ if(h.length>=10){const m=Math.floor(h.length/2);tr=Math.round((avg(h.slice(m))-avg(h.slice(0,m)))*100)}
+ return{k:p>=75?'goed':tr>=15?'groeit':p<50?'lastig':'midden',p,tr}}
+const EVLAB={goed:'Werkt goed',groeit:'Groeit',lastig:'Nog lastig',midden:'Gemiddeld',nodata:'Te weinig gegevens'};
+function advice(e,ev){if(e.k==='nodata')return'Speel minstens 5 opdrachten met deze methode om iets te kunnen zeggen.';
+ if(e.k==='goed')return ev.sc>=2?'Werkt goed én is goed onderbouwd: maak dit de kern van het oefenen.':'Werkt goed en motiveert. Prima als afwisseling, maar combineer het met een goed onderbouwde methode, zoals Klankbouwer, Luister & lees of Woordbouwer.';
+ if(e.k==='groeit')return'Gaat duidelijk vooruit: blijf dit regelmatig doen.';
+ if(e.k==='lastig')return ev.sc>=2?'Nog lastig, maar wel bewezen effectief. Oefen kort (één missie per dag), eventueel een niveau lager.':'Lastig en weinig bewijs. Deze kun je gerust minder vaak doen.';
+ return'Houd dit aan en kijk over twee weken opnieuw.'}
+function reportHTML(D,name){const L=LEVELS[(D.level||1)-1],ss=D.sessions||[],stats=D.stats||{};
+ const rows=METHODS.map(m=>{const s=stats[m.id]||{tries:0,first:0},e=childEval(s);return{m,s,e,ev:EV[m.id]||{lvl:'–',sc:1,txt:'',src:[]}}});
+ const best=rows.filter(r=>r.e.k==='goed'||r.e.k==='groeit').sort((a,b)=>(b.ev.sc*100+b.e.p)-(a.ev.sc*100+a.e.p)).slice(0,3);
+ const hard=rows.filter(r=>r.e.k==='lastig');
+ const sum=best.length?`Voor ${esc(name)} werken nu het best: ${best.map(r=>`<b>${r.m.name}</b> (${r.e.p}%)`).join(', ')}.${hard.length?` Nog lastig: ${hard.map(r=>`<b>${r.m.name}</b>`).join(', ')}.`:''} Advies: begin elke sessie met een methode die goed gaat (zelfvertrouwen) en doe daarna één korte missie met <b>Klankbouwer</b> of <b>Luister & lees</b>, want die zijn het sterkst onderbouwd.`
+  :`Er zijn nog te weinig gegevens. Laat ${esc(name)} de komende week elke dag 2 à 3 missies spelen met verschillende methodes. Daarna ziet u hier wat voor uw kind werkt.`;
+ return `<div class="kpis"><div class="kpi">Huidig niveau<b>${L.avi}</b><span class="muted">${L.age}, ${L.grp}</span></div><div class="kpi">Missies gespeeld<b>${ss.length}</b></div><div class="kpi">Totaal XP<b>${D.xp||0}</b></div><div class="kpi">Dagen op rij<b>${(D.streak||{}).count||0}</b></div></div>
+ <div class="panel"><b>Samenvatting:</b> ${sum}</div>
+ <h2>Wat werkt voor ${esc(name)}?</h2><p class="muted" style="margin:0">De resultaten van uw kind naast wat wetenschappelijk onderzoek zegt. "Werkt goed" = minstens 75% in één keer goed. "Groeit" = de laatste oefeningen gaan minstens 15 procentpunten beter dan de eerste.</p>
+ <div class="panel"><table class="stack"><thead><tr><th>Methode</th><th>Pogingen</th><th>In één keer goed</th><th>Bij uw kind</th><th>Bewijs</th><th>Advies</th></tr></thead><tbody>
+ ${rows.map(r=>`<tr><td><b>${r.m.name}</b><br><span class="muted" style="font-size:13px">${r.m.method}</span></td><td class="n">${r.s.tries}</td><td><div class="bar" style="min-width:70px"><i style="width:${pct(r.s.first,r.s.tries)}%"></i></div>${r.s.tries?pct(r.s.first,r.s.tries)+'%':'–'}${r.e.tr?` <span class="muted">(${r.e.tr>0?'+':''}${r.e.tr})</span>`:''}</td><td><span class="ev ev-${r.e.k}">${EVLAB[r.e.k]}</span></td><td><span class="ev sc${r.ev.sc}">${r.ev.lvl}</span></td><td style="font-size:14px">${advice(r.e,r.ev)}</td></tr>`).join('')}</tbody></table></div>
+ <h2>Per niveau</h2><div class="panel"><table class="stack"><thead><tr><th>Niveau</th><th>Leesleeftijd</th><th>Geoefend</th><th>In één keer goed</th></tr></thead><tbody>
+  ${LEVELS.map(l=>{const s=(D.levelStats||{})[l.n]||{tries:0,first:0};return `<tr><td><b>${l.n} · ${l.avi}</b>${l.n===D.level?' (nu)':''}</td><td>${l.age}</td><td class="n">${s.tries}</td><td class="n">${s.first} (${pct(s.first,s.tries)}%)</td></tr>`}).join('')}</tbody></table>
+  <p class="muted" style="font-size:14px">Het niveau gaat automatisch omhoog na 25 woorden in één keer goed én minstens 75% goed in de laatste 20 oefeningen.</p></div>
+ <h2>Laatste missies</h2><div class="panel">${ss.length?`<table class="stack"><thead><tr><th>Datum</th><th>Methode</th><th>Niveau</th><th>Score</th></tr></thead><tbody>${ss.slice(0,12).map(s=>`<tr><td>${esc(s.d)}</td><td>${MID[s.m]?MID[s.m].method:esc(s.m)}</td><td>${(LEVELS[s.l-1]||LEVELS[0]).avi}</td><td class="n">${+s.first}/${+s.n}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">Nog geen missies gespeeld.</p>'}</div>`}
+function researchHTML(){return `<h2>Wat zegt onderzoek? Leesmethodes van over de hele wereld</h2>
+ <div class="panel"><p style="margin-top:0"><b>Kort samengevat.</b> Het sterkste bewijs is er voor <b>systematisch klanken leren</b> (fonics) en <b>herhaald lezen met een voorbeeld</b>. Voor kinderen met TOS komt daar <b>woorddelen-onderwijs</b> (morfologie) bij. Beeld-ezelsbruggetjes en met de hand schrijven hebben matig bewijs. Voor Orton-Gillingham, alleen woordbeelden en leeshulp à la furigana is het bewijs gemengd of beperkt. Kinderen met TOS hebben vaak moeite met zowel decoderen als begrijpen, dus oefen beide.</p>
+ <p class="muted" style="font-size:14px;margin-bottom:0">Dit overzicht is gemaakt met gepubliceerde meta-analyses en studies. Het vervangt geen advies van een logopedist, remedial teacher of behandelaar.</p></div>
+ <div class="grid">${METHODS.map(m=>{const e=EV[m.id];return e?`<div class="card"><div><span class="ev sc${e.sc}">${e.lvl}</span></div><b>${m.name}</b><span class="muted" style="font-size:14px">${m.method}</span><p style="margin:0;font-size:15px">${e.txt}</p><ul style="margin:0;padding-left:18px;font-size:13px">${e.src.map(k=>`<li><a href="${SRC[k][1]}" target="_blank" rel="noopener">${esc(SRC[k][0])}</a></li>`).join('')}</ul></div>`:''}).join('')}</div>`}
+/* ---------- ACCOUNTS (Supabase) ---------- */
+const CFG=window.LQ_CONFIG||{};
+const ONLINE=!!(CFG.supabaseUrl&&CFG.supabaseAnonKey);
+const SB_CDN='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
+const BASE=location.origin+location.pathname;
+let sb=null,KID=null,kidTimer=null,ME=null;
+try{KID=JSON.parse(localStorage.getItem('lq.kid')||'null')}catch(e){}
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('Kon de inlogmodule niet laden. Controleer je internet.'));document.head.appendChild(s)})}
+async function getSb(){if(sb)return sb;if(!ONLINE)throw new Error('Online accounts zijn nog niet ingesteld (config.js).');if(!window.supabase)await loadScript(SB_CDN);
+ sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{auth:{flowType:'pkce',persistSession:true,detectSessionInUrl:true}});return sb}
+const errMsg=e=>{const m=(e&&(e.message||e.error_description))||String(e);return/Invalid login/i.test(m)?'Onjuist e-mailadres of wachtwoord.':/already registered/i.test(m)?'Dit e-mailadres heeft al een account. Log in.':/username|duplicate key|children_username/i.test(m)?'Deze gebruikersnaam is al bezet. Kies een andere.':m};
+function kidPush(){if(!KID)return;clearTimeout(kidTimer);kidTimer=setTimeout(async()=>{try{const c=await getSb();const{error}=await c.rpc('kid_save',{p_token:KID.token,p_state:S,p_level:S.level});if(error&&/sessie/i.test(error.message)){kidLogout(true)}}catch(e){}},1200)}
+function kidLogout(expired){if(KID){getSb().then(c=>c.rpc('kid_logout',{p_token:KID.token})).catch(()=>{})}KID=null;try{localStorage.removeItem('lq.kid')}catch(e){}S=def();save();welcome(expired?'Je sessie is verlopen. Log opnieuw in.':'')}
+function kidApply(child){const local=S.settings;S=Object.assign(def(),child.state||{});S.settings=Object.assign(def().settings,(child.state||{}).settings||{},{engine:local.engine,voiceName:local.voiceName,cvoice:local.cvoice,rate:local.rate});S.profile={name:child.display_name};S.level=child.level||S.level||1;save()}
+
+function welcome(note=''){applyTheme();
+ app.innerHTML=`<section class="hero"><div class="scene">${scene(T())}</div><div class="heroTxt"><h1>Welkom bij LeesQuest</h1>
+  <p>Lezen leren met missies, minigames en je eigen thema. Zonder tijdsdruk, met spraak en plaatjes.</p>${note?`<p class="err">${esc(note)}</p>`:''}
+  <div class="set"><button class="main" id="wk">Ik ben een kind: inloggen</button><button class="ghost" id="wp">Ik ben ouder: inloggen of registreren</button><button class="ghost" id="wl">Spelen zonder account (alleen op dit apparaat)</button></div></div></section>`;
+ document.getElementById('wk').onclick=kidLogin;document.getElementById('wp').onclick=()=>portal();document.getElementById('wl').onclick=()=>{S.profile?home():setup()}}
+function kidLogin(){applyTheme();
+ app.innerHTML=`<section class="panel" style="max-width:480px;margin:30px auto"><h1>Inloggen</h1><p class="muted">Je ouder heeft je gebruikersnaam en wachtwoord.</p>
+  <form id="kf" class="set"><label>Gebruikersnaam<input type="text" id="ku" autocomplete="username" autocapitalize="none" required></label><label>Wachtwoord<input type="password" id="kp" autocomplete="current-password" required></label>
+  <button class="main">Start</button></form><p class="err" id="ke"></p><button class="ghost" id="bk">← Terug</button></section>`;
+ document.getElementById('bk').onclick=()=>welcome();
+ document.getElementById('kf').onsubmit=async e=>{e.preventDefault();const er=document.getElementById('ke');er.textContent='Bezig…';
+  try{const c=await getSb();const{data,error}=await c.rpc('kid_login',{p_username:document.getElementById('ku').value.trim().toLowerCase(),p_password:document.getElementById('kp').value});if(error)throw error;
+   KID={token:data.token,id:data.child.id,name:data.child.display_name};localStorage.setItem('lq.kid',JSON.stringify(KID));kidApply(data.child);home()}catch(x){er.textContent=errMsg(x)}}}
+
+/* ouderportaal */
+async function portal(msg=''){applyTheme();app.innerHTML='<p>Laden…</p>';
+ try{const c=await getSb();const{data:{session}}=await c.auth.getSession();if(!session)return authScreen('login',msg);
+  const{data:prof}=await c.from('profiles').select('id,email,full_name,role').eq('id',session.user.id).maybeSingle();ME=prof||{id:session.user.id,email:session.user.email,role:'parent',full_name:''};portalHome(msg)}
+ catch(e){app.innerHTML=`<section class="panel"><h1>Ouderportaal</h1><p class="err">${esc(errMsg(e))}</p><button class="ghost" id="bk">← Terug</button></section>`;document.getElementById('bk').onclick=()=>welcome()}}
+function authScreen(mode,msg=''){const reg=mode==='register';
+ app.innerHTML=`<section class="panel" style="max-width:560px;margin:24px auto"><h1>${reg?'Account maken (ouder)':'Inloggen (ouder)'}</h1>
+  ${msg?`<p class="lvl" style="display:block">${esc(msg)}</p>`:''}
+  <div class="set">${[['google','Google'],['facebook','Facebook'],['azure','Microsoft'],['apple','Apple']].filter(([p])=>(CFG.providers||['google','facebook','azure']).includes(p)).map(([p,n])=>`<button class="ghost" data-p="${p}">Doorgaan met ${n}</button>`).join('')}</div>
+  ${(CFG.providers||['google','facebook','azure']).length?'<p class="muted" style="text-align:center">of met e-mail</p>':''}
+  <form id="af" class="set">${reg?'<label>Uw naam<input type="text" id="an" autocomplete="name" required maxlength="60"></label>':''}
+   <label>E-mailadres<input type="text" inputmode="email" id="ae" autocomplete="email" required></label>
+   <label>Wachtwoord${reg?' (minstens 8 tekens)':''}<input type="password" id="ap" autocomplete="${reg?'new-password':'current-password'}" required minlength="${reg?8:1}"></label>
+   ${reg?'<label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="ak" required style="width:24px;height:24px"> <span>Ik ben ouder/verzorger en geef toestemming om de leesvoortgang van mijn kind(eren) op te slaan.</span></label>':''}
+   <button class="main">${reg?'Account maken':'Inloggen'}</button></form><p class="err" id="ar"></p>
+  <div class="row" style="justify-content:space-between;margin-top:10px"><button class="ghost" id="sw">${reg?'Ik heb al een account':'Nieuw? Account maken'}</button>${reg?'':'<button class="ghost" id="fg">Wachtwoord vergeten</button>'}</div>
+  <button class="ghost" id="bk" style="margin-top:10px">← Terug</button></section>`;
+ const g=id=>document.getElementById(id),er=g('ar');
+ g('bk').onclick=()=>welcome();g('sw').onclick=()=>authScreen(reg?'login':'register');
+ app.querySelectorAll('[data-p]').forEach(b=>b.onclick=async()=>{try{const c=await getSb();localStorage.setItem('lq.portal','1');const{error}=await c.auth.signInWithOAuth({provider:b.dataset.p,options:{redirectTo:BASE}});if(error)throw error}catch(e){er.textContent=errMsg(e)}});
+ if(g('fg'))g('fg').onclick=async()=>{const em=g('ae').value.trim();if(!em){er.textContent='Vul eerst je e-mailadres in.';return}try{const c=await getSb();localStorage.setItem('lq.portal','1');const{error}=await c.auth.resetPasswordForEmail(em,{redirectTo:BASE});if(error)throw error;er.textContent='Check je mail voor een link om een nieuw wachtwoord te kiezen.'}catch(e){er.textContent=errMsg(e)}};
+ g('af').onsubmit=async e=>{e.preventDefault();er.textContent='Bezig…';try{const c=await getSb(),em=g('ae').value.trim(),pw=g('ap').value;
+  if(reg){localStorage.setItem('lq.portal','1');const{data,error}=await c.auth.signUp({email:em,password:pw,options:{data:{full_name:g('an').value.trim()},emailRedirectTo:BASE}});if(error)throw error;
+   if(!data.session){er.textContent='';authScreen('login','Bijna klaar! Klik op de link in de e-mail die we je stuurden en log daarna in.');return}}
+  else{const{error}=await c.auth.signInWithPassword({email:em,password:pw});if(error)throw error}
+  portal()}catch(x){er.textContent=errMsg(x)}}}
+function newPassScreen(){app.innerHTML=`<section class="panel" style="max-width:480px;margin:30px auto"><h1>Nieuw wachtwoord</h1><form id="nf" class="set"><label>Nieuw wachtwoord (minstens 8 tekens)<input type="password" id="np1" minlength="8" required autocomplete="new-password"></label><button class="main">Opslaan</button></form><p class="err" id="ne"></p></section>`;
+ document.getElementById('nf').onsubmit=async e=>{e.preventDefault();try{const c=await getSb();const{error}=await c.auth.updateUser({password:document.getElementById('np1').value});if(error)throw error;portal('Je wachtwoord is gewijzigd.')}catch(x){document.getElementById('ne').textContent=errMsg(x)}}}
+const childForm=(id,parents)=>`<form id="${id}" class="set panel"><b>Kind aanmelden</b>
+ <label>Naam van het kind<input type="text" name="dn" required maxlength="30"></label>
+ <label>Gebruikersnaam (kleine letters, cijfers, punt of streepje)<input type="text" name="un" required pattern="[a-z0-9_.\\-]{3,30}" autocapitalize="none" autocomplete="off"></label>
+ <label>Wachtwoord voor het kind (minstens 6 tekens)<input type="text" name="pw" required minlength="6" autocomplete="off"></label>
+ <label>Geboortejaar<input type="text" name="by" inputmode="numeric" pattern="(19|20)[0-9]{2}" maxlength="4"></label>
+ <label>Startniveau<select name="lv">${LEVELS.map(l=>`<option value="${l.n}">Niveau ${l.n} · ${l.avi} (${l.age})</option>`).join('')}</select></label>
+ ${parents?`<label>Koppelen aan ouder<select name="pa"><option value="">Nog niet koppelen</option>${parents.map(p=>`<option value="${esc(p.id)}">${esc(p.full_name||p.email)} (${esc(p.email)})</option>`).join('')}</select></label>`:''}
+ <button class="main">Kind toevoegen</button><p class="err" data-e></p></form>`;
+async function submitChild(f,parentId,link=true){const v=n=>f.elements[n]?f.elements[n].value.trim():'',c=await getSb();
+ const{error}=await c.rpc('create_child',{p_username:v('un').toLowerCase(),p_password:f.elements.pw.value,p_display_name:v('dn'),p_birth_year:v('by')?+v('by'):null,p_level:+v('lv')||1,p_parent:parentId||null,p_link:link});if(error)throw error}
+async function portalHome(msg=''){const c=await getSb(),admin=ME.role==='admin';
+ const{data:links,error}=await c.from('parent_children').select('child_id,children(id,username,display_name,birth_year,level,state,updated_at)').eq('parent_id',ME.id);if(error)throw error;
+ const kids=(links||[]).map(l=>l.children).filter(Boolean);
+ app.innerHTML=`<header class="top"><span class="logo">Ouderportaal</span><div class="row"><span class="chip">${esc(ME.full_name||ME.email)}${admin?' · beheerder':''}</span><button class="ghost" id="lo">Uitloggen</button></div></header>
+  ${msg?`<p class="lvl" style="display:block">${esc(msg)}</p>`:''}
+  <h1>Mijn kinderen</h1>${kids.length?`<div class="grid">${kids.map(k=>{const st=k.state||{};return `<article class="card"><b style="font-size:22px">${esc(k.display_name)}</b><span class="muted">Gebruikersnaam: <b>${esc(k.username)}</b></span>
+   <span class="badge">Niveau ${k.level} · ${LEVELS[k.level-1].avi}</span><span class="muted" style="font-size:14px">${st.xp||0} XP · ${(st.sessions||[]).length} missies · laatst actief ${k.updated_at?esc(k.updated_at.slice(0,10)):'–'}</span>
+   <div class="row" style="justify-content:flex-start"><button class="main" data-r="${esc(k.id)}">Rapport</button><button class="ghost" data-pw="${esc(k.id)}">Nieuw wachtwoord</button></div></article>`}).join('')}</div>`:'<p class="panel">U heeft nog geen kinderen aangemeld. Vul het formulier hieronder in. Daarna kan uw kind inloggen met de gebruikersnaam en het wachtwoord die u kiest.</p>'}
+  ${childForm('cf')}
+  <div id="rep"></div>${admin?'<div id="adm"><p>Beheer laden…</p></div>':''}
+  <h2>Kind laten spelen</h2><p>Open LeesQuest op het apparaat van uw kind en kies <b>Ik ben een kind: inloggen</b>.</p><button class="ghost" id="tg">Naar het spel</button>`;
+ const g=id=>document.getElementById(id);
+ g('lo').onclick=async()=>{await c.auth.signOut();ME=null;welcome()};g('tg').onclick=()=>welcome();
+ g('cf').onsubmit=async e=>{e.preventDefault();const p=e.target.querySelector('[data-e]');p.textContent='Bezig…';try{await submitChild(e.target);portalHome('Kind toegevoegd. Uw kind kan nu inloggen.')}catch(x){p.textContent=errMsg(x)}};
+ const showRep=(k)=>{g('rep').innerHTML=`<h1 style="margin-top:28px">Rapport van ${esc(k.display_name)}</h1>${reportHTML(Object.assign({level:k.level},k.state||{}),k.display_name)}${researchHTML()}`;g('rep').scrollIntoView({behavior:'smooth'})};
+ app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>showRep(kids.find(k=>k.id===b.dataset.r)));
+ app.querySelectorAll('[data-pw]').forEach(b=>b.onclick=()=>pwDialog(b.dataset.pw));
+ if(admin)adminPanel(g('adm'),showRep)}
+function pwDialog(id){modal.innerHTML=`<div class="modal" role="dialog" aria-label="Nieuw wachtwoord"><div><h2 style="margin-top:0">Nieuw wachtwoord voor het kind</h2><form id="pf2" class="set"><label>Wachtwoord (minstens 6 tekens)<input type="text" id="pw2" minlength="6" required autocomplete="off"></label><div class="row" style="justify-content:flex-start"><button class="main">Opslaan</button><button type="button" class="ghost" id="pc">Annuleren</button></div><p class="err" id="pe2"></p></form></div></div>`;
+ modal.querySelector('#pc').onclick=()=>modal.innerHTML='';
+ modal.querySelector('#pf2').onsubmit=async e=>{e.preventDefault();try{const c=await getSb();const{error}=await c.rpc('set_child_password',{p_child:id,p_password:modal.querySelector('#pw2').value});if(error)throw error;modal.innerHTML='';portalHome('Wachtwoord gewijzigd.')}catch(x){modal.querySelector('#pe2').textContent=errMsg(x)}}}
+async function adminPanel(box,showRep){const c=await getSb();
+ const[pr,ch,ln,iv]=await Promise.all([c.from('profiles').select('id,email,full_name,role,created_at').order('created_at'),c.from('children').select('id,username,display_name,birth_year,level,state,updated_at').order('display_name'),c.from('parent_children').select('parent_id,child_id'),c.from('invites').select('id,email,child_id,created_at')]);
+ const err=[pr,ch,ln,iv].find(r=>r.error);if(err){box.innerHTML=`<p class="err">${esc(errMsg(err.error))}</p>`;return}
+ const P=pr.data,C=ch.data,Lk=ln.data,I=iv.data,pn=id=>{const p=P.find(x=>x.id===id);return p?(p.full_name||p.email):'?'},cn=id=>{const k=C.find(x=>x.id===id);return k?k.display_name:'?'};
+ box.innerHTML=`<h1 style="margin-top:32px">Beheer</h1><div class="kpis"><div class="kpi">Ouders<b>${P.filter(p=>p.role==='parent').length}</b></div><div class="kpi">Beheerders<b>${P.filter(p=>p.role==='admin').length}</b></div><div class="kpi">Kinderen<b>${C.length}</b></div><div class="kpi">Openstaande uitnodigingen<b>${I.length}</b></div></div>
+  <h2>Ouders en beheerders</h2><div class="panel"><table class="stack"><thead><tr><th>Naam</th><th>E-mail</th><th>Kinderen</th><th>Rol</th></tr></thead><tbody>
+  ${P.map(p=>`<tr><td>${esc(p.full_name||'–')}</td><td>${esc(p.email)}</td><td>${Lk.filter(l=>l.parent_id===p.id).map(l=>esc(cn(l.child_id))).join(', ')||'–'}</td><td><select data-role="${esc(p.id)}" ${p.id===ME.id?'disabled':''}><option value="parent" ${p.role==='parent'?'selected':''}>Ouder</option><option value="admin" ${p.role==='admin'?'selected':''}>Beheerder</option></select></td></tr>`).join('')}</tbody></table></div>
+  <h2>Kinderen</h2><div class="panel"><table class="stack"><thead><tr><th>Naam</th><th>Gebruikersnaam</th><th>Niveau</th><th>Ouders</th><th>Acties</th></tr></thead><tbody>
+  ${C.map(k=>`<tr><td>${esc(k.display_name)}</td><td>${esc(k.username)}</td><td>${LEVELS[k.level-1].avi}</td><td>${Lk.filter(l=>l.child_id===k.id).map(l=>`${esc(pn(l.parent_id))} <button class="ghost" style="min-height:32px;padding:2px 8px" data-un="${esc(l.parent_id)}|${esc(k.id)}">ontkoppel</button>`).join('<br>')||'–'}</td><td><button class="ghost" data-ar="${esc(k.id)}">Rapport</button> <button class="ghost" data-apw="${esc(k.id)}">Wachtwoord</button> <button class="ghost" data-del="${esc(k.id)}">Verwijderen</button></td></tr>`).join('')||'<tr><td colspan="5">Nog geen kinderen.</td></tr>'}</tbody></table></div>
+  <h2>Koppelen</h2><form id="lk" class="panel set"><label>Ouder<select name="p">${P.map(p=>`<option value="${esc(p.id)}">${esc(p.full_name||p.email)} (${esc(p.email)})</option>`).join('')}</select></label><label>Kind<select name="k">${C.map(k=>`<option value="${esc(k.id)}">${esc(k.display_name)} (${esc(k.username)})</option>`).join('')}</select></label><button class="main">Koppel ouder aan kind</button><p class="err" data-e></p></form>
+  <h2>Kind aanmaken</h2>${childForm('acf',P)}
+  <h2>Ouder uitnodigen</h2><form id="inv" class="panel set"><p class="muted" style="margin:0">Een ouder maakt zelf een account (met e-mail, Google, Facebook, Microsoft of Apple). Met een uitnodiging wordt het kind automatisch gekoppeld zodra de ouder zich registreert met dit e-mailadres.</p>
+   <label>E-mailadres van de ouder<input type="text" inputmode="email" name="em" required></label><label>Kind (optioneel)<select name="k"><option value="">Geen</option>${C.map(k=>`<option value="${esc(k.id)}">${esc(k.display_name)}</option>`).join('')}</select></label><button class="main">Uitnodiging opslaan</button><p class="err" data-e></p>
+   ${I.length?`<ul>${I.map(i=>`<li>${esc(i.email)}${i.child_id?' → '+esc(cn(i.child_id)):''}</li>`).join('')}</ul>`:''}</form>`;
+ const run=async(fn,args,okMsg,f)=>{try{const{error}=await c.rpc(fn,args);if(error)throw error;portalHome(okMsg)}catch(x){const p=f&&f.querySelector('[data-e]');if(p)p.textContent=errMsg(x);else portalHome('Fout: '+errMsg(x))}};
+ box.querySelectorAll('[data-role]').forEach(s=>s.onchange=()=>run('admin_set_role',{p_user:s.dataset.role,p_role:s.value},'Rol aangepast.'));
+ box.querySelectorAll('[data-un]').forEach(b=>b.onclick=()=>{const[p,k]=b.dataset.un.split('|');run('admin_unlink',{p_parent:p,p_child:k},'Ontkoppeld.')});
+ box.querySelectorAll('[data-ar]').forEach(b=>b.onclick=()=>showRep(C.find(k=>k.id===b.dataset.ar)));
+ box.querySelectorAll('[data-apw]').forEach(b=>b.onclick=()=>pwDialog(b.dataset.apw));
+ box.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(b.dataset.c)run('admin_delete_child',{p_child:b.dataset.del},'Kind verwijderd.');else{b.dataset.c=1;b.textContent='Zeker? Klik nog eens'}});
+ box.querySelector('#lk').onsubmit=e=>{e.preventDefault();const f=e.target;run('admin_link',{p_parent:f.elements.p.value,p_child:f.elements.k.value},'Gekoppeld.',f)};
+ box.querySelector('#acf').onsubmit=async e=>{e.preventDefault();const f=e.target,p=f.querySelector('[data-e]');p.textContent='Bezig…';try{await submitChild(f,f.elements.pa.value,!!f.elements.pa.value);portalHome('Kind aangemaakt.')}catch(x){p.textContent=errMsg(x)}};
+ box.querySelector('#inv').onsubmit=e=>{e.preventDefault();const f=e.target;run('admin_invite',{p_email:f.elements.em.value.trim(),p_child:f.elements.k.value||null},'Uitnodiging opgeslagen.',f)}}
 /* ---------- START ---------- */
-S.profile?home():setup();
+(async()=>{
+ if(!ONLINE){S.profile?home():setup();return}
+ const q=new URLSearchParams(location.search);
+ if(q.get('code')||q.get('error_description')||localStorage.getItem('lq.portal')){localStorage.removeItem('lq.portal');
+  try{const c=await getSb();c.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')newPassScreen()});history.replaceState(null,'',BASE)}catch(e){}
+  if(q.get('error_description'))return authScreen('login',q.get('error_description'));return portal()}
+ if(KID){try{const c=await getSb();const{data,error}=await c.rpc('kid_load',{p_token:KID.token});if(error)throw error;kidApply(data);return home()}catch(e){if(S.profile)return home();return kidLogout(true)}}
+ welcome()})();
 }
 </script>
 </body>

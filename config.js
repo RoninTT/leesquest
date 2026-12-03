@@ -1,0 +1,9 @@
+// LeesQuest – online accounts (Supabase). Zie SETUP.md.
+// De "anon public key" mag openbaar zijn: de beveiliging zit in de database-regels (supabase/schema.sql).
+window.LQ_CONFIG = {
+  supabaseUrl: '',        // bijv. 'https://abcdefgh.supabase.co'
+  supabaseAnonKey: '',    // bijv. 'eyJhbGciOi...'
+  // Welke inlogknoppen tonen? Zet alleen aan wat je in Supabase hebt ingesteld.
+  // Mogelijk: 'google', 'facebook', 'azure' (Microsoft), 'apple'
+  providers: ['google', 'facebook', 'azure']
+};
