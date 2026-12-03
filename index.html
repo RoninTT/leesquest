@@ -426,6 +426,7 @@ function home(){applyTheme();const t=T(),L=LV(),ri=rankIdx(),nxt=RANK_XP[ri+1];
   <div class="lvl">Niveau ${L.n} · ${L.avi}</div>
   <p class="muted" style="margin:4px 0">Leesniveau ${L.age} (${L.grp}). ${esc(L.focus)}</p>
   ${S.level<4?`<p class="muted" style="margin:0;font-size:15px">Volgend niveau: ${Math.min(ls.first,25)}/25 woorden in één keer goed</p>`:''}</div></section>
+ ${[10,11].includes(new Date().getMonth())&&!['sint','kerst'].includes(S.theme)?`<div class="panel row" style="justify-content:flex-start"><b>Feestthema's:</b><button class="main" data-ft="sint">Pakjesavond (Sinterklaas)</button><button class="main" data-ft="kerst">Kerstnacht</button></div>`:''}
  <h2>Kies je ${esc(t.missionWord||'missie')}</h2>
  <div class="grid">${METHODS.filter(m=>!S.settings.off.includes(m.id)).map(m=>{const lock=S.level<m.from,st=S.stats[m.id];
   return `<article class="card ${lock?'lock':''}"><div class="place">${esc(place(t,m))}</div><b>${m.name}</b>
@@ -434,7 +435,7 @@ function home(){applyTheme();const t=T(),L=LV(),ri=rankIdx(),nxt=RANK_XP[ri+1];
    <button class="main go" data-m="${m.id}" ${lock?'disabled':''}>${lock?'Nog op slot':'Start'}</button></article>`}).join('')}</div>
  ${S.badges.length?`<h2>Badges</h2><div class="chips">${S.badges.map(b=>`<span class="chip">★ ${BADGES[b]}</span>`).join('')}</div>`:''}`;
  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>start(b.dataset.m));
- document.getElementById('bT').onclick=themePanel;if(KID)document.getElementById('bO').onclick=()=>kidLogout();document.getElementById('bP').onclick=pinScreen;}
+ document.getElementById('bT').onclick=themePanel;app.querySelectorAll('[data-ft]').forEach(x=>x.onclick=()=>{S.theme=x.dataset.ft;save();home()});if(KID)document.getElementById('bO').onclick=()=>kidLogout();document.getElementById('bP').onclick=pinScreen;}
 
 function setup(){applyTheme();
  app.innerHTML=`<section class="hero"><div class="scene">${scene(T())}</div><div class="heroTxt"><h1>Welkom bij LeesQuest</h1>
@@ -662,7 +663,7 @@ function result(){const n=M.items.length,first=M.res.filter(r=>r==='first').leng
  banner(GM().win);const id=M.m.id;document.getElementById('again').onclick=()=>start(id);document.getElementById('hm').onclick=home}
 
 /* ---------- THEMAPANEEL ---------- */
-function themePanel(){const all=THEMES.concat(S.custom);
+function themePanel(){const all=THEMES.filter(t=>['sint','kerst'].includes(t.id)).concat(THEMES.filter(t=>!['sint','kerst'].includes(t.id)),S.custom);
  modal.innerHTML=`<div class="modal" role="dialog" aria-label="Thema kiezen"><div><h2 style="margin-top:0">Kies een thema</h2>
   <div class="set">${all.map(t=>`<button class="tcard ${t.id===S.theme?'sel':''}" data-t="${esc(t.id)}"><span class="mini">${scene(t,'m')}</span><span><b>${esc(t.name)}</b><br><span class="muted" style="font-size:14px">${esc(t.tag||'Eigen thema')}</span></span></button>`).join('')}</div>
   <h2>Eigen thema laden</h2><p class="muted" style="font-size:15px">Plak themacode (JSON) of kies een .json-bestand. Kleuren als #hex. Lettertypes: Lexend, Anton, Special Elite, Fredoka, Lilita One, Bungee, Orbitron, VT323. Minigame ("game"): race, obby, mine, match, storm, crew, raven of calm.</p>
