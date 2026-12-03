@@ -816,7 +816,7 @@ function researchHTML(){return `<h2>Wat zegt onderzoek? Leesmethodes van over de
 /* ---------- ACCOUNTS (Supabase) ---------- */
 const CFG=window.LQ_CONFIG||{};
 const ONLINE=!!(CFG.supabaseUrl&&CFG.supabaseAnonKey);
-const SB_CDN='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
+const SB_CDN='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';
 const BASE=location.origin+location.pathname;
 let sb=null,KID=null,kidTimer=null,ME=null;
 try{KID=JSON.parse(localStorage.getItem('lq.kid')||'null')}catch(e){}
