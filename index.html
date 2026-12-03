@@ -1129,11 +1129,18 @@ function help(k){return `<button type="button" class="qh" data-help="${k}" aria-
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-help]');if(!b)return;e.preventDefault();e.stopPropagation();const h=HELP[b.dataset.help];if(!h)return;const en=LANG()==='en';
  modal.innerHTML=`<div class="modal" role="dialog"><div><h2 style="margin-top:0">${esc(en?h[2]:h[0])}</h2><p class="sayable">${esc(en?h[3]:h[1])}</p><div class="row" style="justify-content:flex-end"><button class="main" id="hcl">${tx('Begrepen','Got it')}</button></div></div></div>`;
  modal.querySelector('#hcl').onclick=()=>modal.innerHTML='';wrapWords(modal)},true);
-function wrapWords(root){root.querySelectorAll('.sayable').forEach(el=>{if(el.dataset.w)return;el.dataset.w=1;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3&&c.textContent.trim()){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(p=>{if(/\S/.test(p)){const s=document.createElement('span');s.className='w';s.textContent=p;f.appendChild(s)}else f.appendChild(document.createTextNode(p))});c.replaceWith(f)}else if(c.nodeType===1&&!/^(BUTTON|INPUT|SELECT|TEXTAREA)$/.test(c.tagName))walk(c)})};walk(el)})}
+const NOSAY='input,textarea,select,option,script,style,svg,canvas,.w,#fxl,#xpc,.nosay,.dots';
+function sayOK(el){if(!el||el.closest(NOSAY))return false;const ex=el.closest('#ex');return !ex||!!el.closest('.ins,#di,#si,.steps')}
+function wrapWords(root){if(!root)return;const base=root.nodeType===3?root.parentNode:root;if(!base)return;const tw=document.createTreeWalker(base,NodeFilter.SHOW_TEXT),list=[];let n;
+ while(n=tw.nextNode()){if(/\S/.test(n.textContent)&&sayOK(n.parentElement))list.push(n)}
+ for(const c of list){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(p=>{if(/\S/.test(p)){const s=document.createElement('span');s.className='w';s.textContent=p;f.appendChild(s)}else if(p)f.appendChild(document.createTextNode(p))});c.replaceWith(f)}}
+let wrapQ=new Set(),wrapR=0;
+const wrapObs=new MutationObserver(ms=>{for(const m of ms)for(const a of m.addedNodes){if(a.nodeType===1||a.nodeType===3)wrapQ.add(a)}
+ if(!wrapR)wrapR=requestAnimationFrame(()=>{wrapR=0;const q=[...wrapQ];wrapQ.clear();for(const a of q)if(a.isConnected)wrapWords(a)})});
+['app','modal'].forEach(id=>{const el=document.getElementById(id);wrapWords(el);wrapObs.observe(el,{childList:true,subtree:true})});
 let hovT=null,hovLast=null;
-document.addEventListener('mouseover',e=>{if(S.settings.hover===false)return;const w=e.target.closest&&e.target.closest('.w');if(!w||w===hovLast)return;hovLast=w;clearTimeout(hovT);hovT=setTimeout(()=>{const t=w.textContent.replace(/[^\p{L}\p{N}'-]/gu,'');if(t)say(t)},280)});
-document.addEventListener('mouseout',e=>{if(e.target.closest&&e.target.closest('.w')){clearTimeout(hovT);hovLast=null}});
-new MutationObserver(()=>wrapWords(document)).observe(document.getElementById('app'),{childList:true,subtree:true});
+document.addEventListener('pointerover',e=>{if(S.settings.hover===false||e.pointerType==='touch')return;const w=e.target.closest&&e.target.closest('.w');if(!w||w===hovLast)return;hovLast=w;clearTimeout(hovT);hovT=setTimeout(()=>{const t=w.textContent.replace(/[^\p{L}\p{N}'-]/gu,'');if(t)say(t)},200)});
+document.addEventListener('pointerout',e=>{if(e.target.closest&&e.target.closest('.w')){clearTimeout(hovT);hovLast=null}});
 /* ---------- SCHERMEN (NL/EN) ---------- */
 function home(){applyTheme();const t=T(),L=LV(),ri=rankIdx(),nxt=RANK_XP[ri+1];
  const prog=nxt?pct(S.xp-RANK_XP[ri],nxt-RANK_XP[ri]):100,ls=S.levelStats[S.level]||{first:0},dly=dailyId(),dDone=S.dailyDone===today();
