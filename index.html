@@ -403,7 +403,7 @@ function startHeroSmoke(root){const cv=root&&root.querySelector('.hsm');if(!cv||
 const RANK_XP=[0,100,300,700,1200,2000];
 const BADGES={eerste:'Eerste missie',perfect:'Foutloze missie',alles:'Alle methoden geprobeerd',niveau:'Niveau omhoog',streak3:'3 dagen op rij',xp500:'500 XP'};
 let GR=['sch','aa','ee','oo','uu','oe','eu','ui','ei','ij','ou','au','ie','ch','ng'];
-let SND={b:'buh',d:'duh',k:'kuh',c:'kuh',p:'puh',t:'tuh',j:'juh',w:'wuh',h:'huh',g:'guh',ch:'guh',m:'muh',n:'nuh',s:'suh',f:'fuh',v:'vuh',z:'zuh',l:'luh',r:'ruh',ng:'ung',sch:'schuh',x:'kus',a:'ah',e:'eh',i:'ih',o:'oh',u:'uh',aa:'aa',ee:'ee',oo:'oo',uu:'uu',oe:'oe',eu:'eu',ui:'ui',ei:'ei',ij:'ei',ou:'ou',au:'au',ie:'ie'};
+let SND={b:'buh',d:'duh',k:'kuh',c:'kuh',p:'puh',t:'tuh',j:'juh',w:'wuh',h:'huh',g:'guh',ch:'guh',m:'mmm',n:'nuh',s:'suh',f:'fuh',v:'vuh',z:'zuh',l:'luh',r:'ruh',ng:'ung',sch:'schuh',x:'kus',a:'ah',e:'eh',i:'ih',o:'oh',u:'uh',aa:'aa',ee:'ee',oo:'oo',uu:'uu',oe:'oe',eu:'eu',ui:'ui',ei:'ei',ij:'ei',ou:'ou',au:'au',ie:'ie'};
 const snd=x=>(S.settings.snd&&S.settings.snd[x])||SND[x]||x;
 const EXAMPLE={name:'Mijn Thema',game:'race',colors:{bg:'#0b2230',panel:'#123447',ink:'#eefaff',muted:'#9cc4d6',acc:'#ff7a2f',acc2:'#3cf0ff'},titleFont:'Anton',xpName:'Punten',coinName:'Munten',missionWord:'level',ranks:['Rookie','Pro','Expert','Master','Legend','GOAT'],places:{fonics:'Level 1',beeld:'Level 2'}};
 
@@ -966,7 +966,7 @@ const C_EN={
  MORF:[['foot','ball','⚽','A ball you kick with your foot.'],['sun','flower','🌻','A flower that looks like the sun.'],['rain','bow','🌈','A bow in the sky after the rain.'],['snow','man','⛄','A man made of snow.'],['tooth','brush','🪥','A brush for your teeth.'],['fire','fighter','🚒','Someone who fights fires.'],['space','ship','🚀','A ship that flies through space.'],['back','pack','🎒','A bag you carry on your back.'],['pan','cake','🥞','A cake made in a pan.'],['cup','cake','🧁','A small cake the size of a cup.'],['rain','coat','🧥','A coat for when it rains.'],['tree','house','🛖','A house up in a tree.']],
  MNEMO:[['s','snake','🐍','sock','🧦'],['a','apple','🍎','ant','🐜'],['t','tent','⛺','tiger','🐯'],['p','pig','🐷','pen','🖊️'],['n','net','🥅','nose','👃'],['c','cat','🐱','cup','🥤'],['e','egg','🥚','elephant','🐘'],['h','hat','🎩','house','🏠'],['r','rat','🐀','robot','🤖'],['m','moon','🌙','mouse','🐭'],['d','dog','🐶','duck','🦆'],['g','goat','🐐','guitar','🎸'],['o','octopus','🐙','otter','🦦'],['l','lion','🦁','leg','🦵'],['f','fish','🐟','fox','🦊'],['b','bus','🚌','bat','🦇'],['sh','ship','🚢','sheep','🐑'],['ch','chick','🐥','cheese','🧀']],
  GR:['igh','sh','ch','th','ng','qu','ck','ll','ss','ff','ai','ee','oa','oo','ou','ow','oi','ue','er','ar','or','ie'],
- SND:{b:'buh',c:'kuh',ck:'kuh',k:'kuh',d:'duh',f:'fuh',ff:'fuh',g:'guh',h:'huh',j:'juh',l:'luh',ll:'luh',m:'muh',n:'nuh',p:'puh',qu:'kwuh',r:'ruh',s:'suh',ss:'suh',t:'tuh',v:'vuh',w:'wuh',x:'ks',z:'zuh',sh:'shh',ch:'chuh',th:'thuh',ng:'ng',a:'ah',e:'eh',i:'ih',o:'oh',u:'uh',ai:'ay',ee:'ee',oa:'oh',oo:'oo',ou:'ow',ow:'ow',oi:'oy',ue:'you',er:'er',ar:'ar',or:'or',ie:'eye',igh:'eye',y:'y'}
+ SND:{b:'buh',c:'kuh',ck:'kuh',k:'kuh',d:'duh',f:'fuh',ff:'fuh',g:'guh',h:'huh',j:'juh',l:'luh',ll:'luh',m:'mmm',n:'nuh',p:'puh',qu:'kwuh',r:'ruh',s:'suh',ss:'suh',t:'tuh',v:'vuh',w:'wuh',x:'ks',z:'zuh',sh:'shh',ch:'chuh',th:'thuh',ng:'ng',a:'ah',e:'eh',i:'ih',o:'oh',u:'uh',ai:'ay',ee:'ee',oa:'oh',oo:'oo',ou:'ow',ow:'ow',oi:'oy',ue:'you',er:'er',ar:'ar',or:'or',ie:'eye',igh:'eye',y:'y'}
 };
 C_EN.SYL[4]=C_EN.WORDS[4];
 const METHODS_EN={
@@ -1060,6 +1060,10 @@ Object.assign(SYN.en,SYN.nl,{
  ll:a=>SYN.en.l(a),ss:a=>SYN.en.s(a),ff:a=>SYN.en.f(a),
  a:a=>voiced(a,a.currentTime,V(750,1700)),e:a=>voiced(a,a.currentTime,V(580,1800)),i:a=>voiced(a,a.currentTime,V(400,2000)),o:a=>voiced(a,a.currentTime,V(600,950)),u:a=>voiced(a,a.currentTime,V(650,1200))});
 delete SYN.en.sch;
+const VARS=g=>{const c=g.length===1?g:g;const st=/^(m|n|l|r|s|f|v|z|w|j|h|g|ch|sh|th|ng|sch)$/.test(g);
+ const base=st?[c.repeat(3),c.repeat(4)+'.',c+c,'h'+c+c,c+'uh']:/^[aeiou]$/.test(g)?[g,g+'h',g+'.',g+g]:g.length>1&&!/[aeiou]/.test(g)?[g+'uh',g,g+'.']:[g+'uh',g+'.',g,g+'e'];
+ const extra={m:['mmm','hmm','mm.'],s:['sss','sst','ssst','sjjj'],f:['fff','pff'],ch:['ggg','chch'],g:['ggg','chch'],sch:['sggg','schuh'],n:['nnn','nn.'],l:['lll'],r:['rrr','rr.'],z:['zzz','zz.'],v:['vvv'],h:['hhh','huh'],sh:['shh','shhh'],th:['thh']}[g]||[];
+ return[...new Set([...extra,...base])].slice(0,7)};
 const canSynth=g=>!!SYN[LANG()][g];
 function srcOf(g){const p=(S.settings.src||{})[LANG()+'|'+g];if(p)return p;if(RECS.has(recKey(g,'klank')))return'rec';return'tts'}
 async function playG(g,o={}){const s=o.src||srcOf(g);
@@ -1096,7 +1100,7 @@ function soundsHTML(){const rows=letterRows();
  ${rows.map(([g,nm,ds,exw])=>{const k=LANG()+'|'+g,src=(S.settings.src||{})[k]||'';return `<tr><td><b style="font-size:22px">${esc(g)}</b></td><td>${esc(nm)}</td><td>${esc(ds)}</td><td>${esc(exw)}</td>
   <td><button class="ghost sm" data-pk="${esc(g)}">▶ ${tx('klank','sound')}</button> ${nm!=='–'?`<button class="ghost sm" data-pn="${esc(g)}">▶ ${tx('naam','name')}</button>`:''}</td>
   <td><select class="sm" data-src="${esc(g)}"><option value="" ${!src?'selected':''}>${tx('Automatisch','Automatic')}</option><option value="rec" ${src==='rec'?'selected':''}>${tx('Eigen opname','My recording')}</option><option value="tts" ${src==='tts'?'selected':''}>${tx('Computerstem','Computer voice')}</option>${canSynth(g)?`<option value="syn" ${src==='syn'?'selected':''}>${tx('Nagemaakte klank (test)','Synthesised sound (experimental)')}</option>`:''}</select>
-   <input type="text" class="sm" data-k="${esc(g)}" value="${esc(snd(g))}" title="${tx('Wat de stem zegt','What the voice says')}" style="width:7em;min-height:36px">
+   <input type="text" class="sm" data-k="${esc(g)}" value="${esc(snd(g))}" title="${tx('Wat de stem zegt','What the voice says')}" style="width:7em;min-height:36px"> <button type="button" class="ghost sm" data-var="${esc(g)}">${tx('Varianten','Options')}</button><span class="vars" data-vl="${esc(g)}"></span>
    <span class="small" data-st="${esc(g)}">${RECS.has(recKey(g,'klank'))?'● '+tx('opname','recorded'):''}</span></td>
   <td><button class="ghost sm" data-rk="${esc(g)}">● ${tx('klank','sound')}</button> ${nm!=='–'?`<button class="ghost sm" data-rn="${esc(g)}">● ${tx('naam','name')}</button>`:''} <button class="ghost sm" data-dl="${esc(g)}" title="${tx('Opnames wissen','Delete recordings')}">✕</button></td></tr>`}).join('')}</tbody></table>
  <p class="small">${tx('Opnames blijven op dit apparaat. Opnemen werkt op de GitHub-website; kan de microfoon niet, dan kunt u een geluidsbestand kiezen.','Recordings stay on this device. Recording works on the GitHub website; if the microphone is not available you can choose an audio file.')}</p>
@@ -1117,6 +1121,8 @@ function bindSounds(root){const st=S.settings;let pend=null;const fi=root.queryS
  root.querySelectorAll('[data-dl]').forEach(b=>b.onclick=async()=>{const g=b.dataset.dl;await IDB.del(recKey(g,'klank'));await IDB.del(recKey(g,'naam'));RECS.delete(recKey(g,'klank'));RECS.delete(recKey(g,'naam'));if(st.src)delete st.src[LANG()+'|'+g];save();const sp=root.querySelector(`[data-st="${CSS.escape(g)}"]`);if(sp)sp.textContent='';const s=root.querySelector(`[data-src="${CSS.escape(g)}"]`);if(s)s.value=''});
  root.querySelectorAll('[data-src]').forEach(s=>s.onchange=()=>{st.src=st.src||{};const k=LANG()+'|'+s.dataset.src;if(s.value)st.src[k]=s.value;else delete st.src[k];save();playG(s.dataset.src)});
  root.querySelectorAll('[data-k]').forEach(i=>i.onchange=()=>{const v=i.value.trim().slice(0,20);st.snd=st.snd||{};if(v&&v!==SND[i.dataset.k])st.snd[i.dataset.k]=v;else delete st.snd[i.dataset.k];save();playG(i.dataset.k,{src:'tts'})});
+ root.querySelectorAll('[data-var]').forEach(b=>b.onclick=()=>{const g=b.dataset.var,box=root.querySelector(`[data-vl="${CSS.escape(g)}"]`);box.innerHTML=VARS(g).map(v=>`<button type="button" class="ghost sm" data-try="${esc(v)}">▶ ${esc(v)}</button>`).join(' ')+`<span class="small"> ${tx('Klik om te horen. Klik nog eens om te kiezen.','Click to hear. Click again to choose.')}</span>`;
+  box.querySelectorAll('[data-try]').forEach(x=>x.onclick=()=>{if(x.dataset.sel){const inp=root.querySelector(`[data-k="${CSS.escape(g)}"]`);inp.value=x.dataset.try;inp.onchange();box.innerHTML='✓ '+esc(x.dataset.try);return}box.querySelectorAll('[data-try]').forEach(y=>{delete y.dataset.sel;y.classList.remove('main')});x.dataset.sel=1;x.classList.add('main');say(x.dataset.try,.8)})});
  root.querySelectorAll('[data-cvc]').forEach(b=>b.onclick=async()=>{const w=b.dataset.cvc;await playSeq(graph(w));await wait(250);say(w,.8)})}
 /* ---------- ?-UITLEG EN VOORLEZEN BIJ AANWIJZEN ---------- */
 const HELP={
