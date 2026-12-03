@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LeesQuest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&family=Anton&family=Special+Elite&family=Fredoka:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: speels, stoer, nooit kinderachtig; rustig genoeg voor een kind met TOS
+   IDEA: een game-hub met missies, elke missie = één leesmethode
+   PICTURE: themascène (stad / 80s dorp / rustig landschap) bovenaan, daaronder de missiekaarten
+   COLOUR and TYPE: kleuren uit het gekozen thema; leestekst altijd Lexend (gemaakt voor leesbaarheid)
+   LAYOUT: één kolom op telefoon, raster van kaarten op groter scherm; grote knoppen */
+:root{--bg:#160b2e;--panel:#26144a;--ink:#fdf6ff;--muted:#c7b3ec;--acc:#ff3e9a;--acc2:#29e0e6;--good:#2fcf7a;--bad:#ff8a5c;--tf:'Anton';--sz:1;--ls:.05em}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:10px 16px;background:color-mix(in srgb,var(--ink) 10%,transparent)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.main{background:var(--acc);color:#fff;font-weight:800;padding:12px 22px}
+.ghost{background:transparent;border:2px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+h1,h2,.ttl{font-family:var(--tf),Lexend,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0 0 8px}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(24px,3vw,32px);margin-top:28px}
+.wrap{max-width:1180px;margin:0 auto;padding:16px max(4vw,14px) 48px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.logo{font-family:var(--tf),Lexend;font-size:28px;color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--panel);border-radius:99px;padding:6px 14px;font-weight:600;white-space:nowrap}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;background:var(--panel);border-radius:24px;overflow:hidden}
+.scene{min-height:220px;position:relative}.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.heroTxt{padding:22px 22px 22px 4px}
+.bar{height:14px;border-radius:99px;background:color-mix(in srgb,var(--ink) 15%,transparent);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:99px}
+.lvl{display:inline-block;margin:10px 0 4px;padding:8px 14px;border-radius:12px;background:var(--acc2);color:#111;font-weight:800}
+.muted{color:var(--muted)}
+.badge{display:inline-block;font-size:13px;line-height:1.3;padding:4px 10px;border-radius:99px;margin:2px 4px 2px 0;background:color-mix(in srgb,var(--acc2) 22%,transparent);border:1px solid color-mix(in srgb,var(--acc2) 55%,transparent)}
+.badge.m{background:color-mix(in srgb,var(--acc) 22%,transparent);border-color:color-mix(in srgb,var(--acc) 60%,transparent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.card{background:var(--panel);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px;border:2px solid transparent}
+.card:hover{border-color:var(--acc)}
+.card .place{font-family:var(--tf),Lexend;font-size:22px;color:var(--acc)}
+.card .go{margin-top:auto}
+.lock{opacity:.55}
+.ex{background:var(--panel);border-radius:24px;padding:clamp(16px,3vw,32px);text-align:center;margin-top:12px}
+.ins{font-size:19px;margin:0 0 16px}
+.read{font-size:calc(52px*var(--sz));letter-spacing:var(--ls);word-spacing:.15em;font-weight:600;margin:6px 0 16px}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+.tile{min-width:72px;min-height:72px;font-size:calc(34px*var(--sz));font-weight:800;letter-spacing:var(--ls);background:color-mix(in srgb,var(--ink) 12%,transparent);border:3px solid transparent}
+.tile.lit{border-color:var(--acc2);background:color-mix(in srgb,var(--acc2) 25%,transparent)}
+.slots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+.slot{min-width:64px;min-height:64px;border-bottom:4px solid var(--acc2);font-size:calc(32px*var(--sz));font-weight:800;display:grid;place-items:center;padding:0 6px;letter-spacing:var(--ls)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-top:12px}
+.opt{font-size:calc(30px*var(--sz));font-weight:700;letter-spacing:var(--ls);min-height:84px;background:color-mix(in srgb,var(--ink) 10%,transparent);border:3px solid transparent}
+.opt.pic{font-size:56px}
+.ok{background:var(--good)!important;color:#05210f;border-color:var(--good)}
+.no{background:color-mix(in srgb,var(--bad) 35%,transparent)!important;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pic{font-size:96px;line-height:1.1}
+.flash{font-size:calc(60px*var(--sz));font-weight:800;letter-spacing:var(--ls);min-height:100px;display:grid;place-items:center}
+.text{font-size:calc(28px*var(--sz));line-height:1.9;letter-spacing:var(--ls);word-spacing:.25em;text-align:left;max-width:30ch;margin:10px auto}
+.text span{cursor:pointer;border-radius:8px;padding:0 3px}
+.text span.hl{background:var(--acc2);color:#111}
+.steps{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.steps b{padding:4px 12px;border-radius:99px;background:color-mix(in srgb,var(--ink) 10%,transparent);font-weight:600;font-size:14px}
+.steps b.on{background:var(--acc);color:#fff}
+.dots{display:flex;gap:6px}.dots i{width:14px;height:14px;border-radius:50%;background:color-mix(in srgb,var(--ink) 20%,transparent)}
+.dots i.d1{background:var(--good)}.dots i.d2{background:var(--acc2)}.dots i.d3{background:var(--bad)}.dots i.now{outline:2px solid var(--ink)}
+.fb{margin-top:16px;min-height:60px;font-size:20px;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.modal{position:fixed;inset:0;background:rgb(0 0 0/.6);display:grid;place-items:center;padding:14px;z-index:9}
+.modal>div{background:var(--bg);border:2px solid var(--panel);border-radius:22px;padding:22px;max-width:760px;width:100%;max-height:90vh;overflow:auto}
+.tcard{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;background:var(--panel);border-radius:14px;padding:10px;text-align:left;width:100%}
+.tcard .mini{height:70px;position:relative;border-radius:10px;overflow:hidden}.tcard .mini svg{position:absolute;inset:0;width:100%;height:100%}
+.tcard.sel{outline:3px solid var(--acc)}
+textarea{width:100%;min-height:140px;border-radius:12px;padding:10px;background:var(--panel);border:1px solid var(--muted);font-size:14px;font-family:ui-monospace,monospace}
+input[type=text],input[type=password],select{min-height:48px;border-radius:12px;padding:8px 12px;background:var(--panel);border:2px solid var(--muted);font-size:18px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid color-mix(in srgb,var(--ink) 15%,transparent);vertical-align:top}td.n{text-align:right;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
+.kpi{background:var(--panel);border-radius:14px;padding:14px}.kpi b{display:block;font-size:28px}
+.panel{background:var(--panel);border-radius:18px;padding:18px;margin-top:12px}
+.set{display:grid;gap:14px}.set label{display:grid;gap:4px}
+.err{color:var(--bad);font-weight:600}
+@keyframes flick{0%,100%{opacity:1}45%{opacity:.25}50%{opacity:1}}
+.flick{animation:flick 2.6s infinite}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.heroTxt{padding:4px 18px 20px}.scene{min-height:170px}.read{font-size:calc(42px*var(--sz))}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.flick,.no{animation:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main class="wrap" id="app"><p>LeesQuest wordt geladen…</p></main>
+<div id="modal"></div>
+<script>
+{
+/* ---------- INHOUD ---------- */
+const LEVELS=[
+ {n:1,avi:'AVI Start',age:'± 6 jaar',grp:'begin groep 3',focus:'Korte woorden van 3–4 klanken (kat, boot). Klanken a e i o u, aa ee oo uu oe.'},
+ {n:2,avi:'AVI M3',age:'± 6½ jaar',grp:'midden groep 3',focus:'Nieuwe klanken: ui, ei/ij, eu, ou, ie, sch. Korte zinnen.'},
+ {n:3,avi:'AVI E3',age:'± 7 jaar',grp:'eind groep 3',focus:'Woorden met medeklinkerclusters (fiets, slang, storm). Eerste lange woorden.'},
+ {n:4,avi:'AVI M4',age:'± 7½ jaar',grp:'midden groep 4',focus:'Woorden van 2–4 lettergrepen en korte spannende verhalen.'}
+];
+const WORDS={
+ 1:[['kat','🐱'],['vis','🐟'],['bus','🚌'],['zon','☀️'],['pet','🧢'],['kip','🐔'],['pen','🖊️'],['sok','🧦'],['bal','⚽'],['maan','🌙'],['boot','⛵'],['been','🦵'],['voet','🦶'],['boek','📖'],['doos','📦'],['vuur','🔥'],['hoed','🎩'],['net','🥅']],
+ 2:[['huis','🏠'],['muis','🐭'],['ijs','🍦'],['duim','👍'],['deur','🚪'],['zout','🧂'],['schip','🚢'],['kaas','🧀'],['zeep','🧼'],['tien','🔟'],['geit','🐐'],['ui','🧅'],['muur','🧱'],['touw','🪢'],['kei','🪨']],
+ 3:[['trap','🪜'],['fiets','🚲'],['brug','🌉'],['krant','📰'],['slang','🐍'],['plank','🪵'],['klok','🕐'],['vlag','🚩'],['stoel','🪑'],['tent','⛺'],['worst','🌭'],['fles','🍾'],['draak','🐉'],['slot','🔒'],['spin','🕷️'],['storm','⛈️'],['kroon','👑']],
+ 4:[['ro-bot','🤖'],['ra-ket','🚀'],['mo-tor','🏍️'],['com-pu-ter','💻'],['mon-ster','👾'],['ba-naan','🍌'],['ka-meel','🐫'],['te-le-foon','📱'],['gi-taar','🎸'],['vul-kaan','🌋'],['zak-lamp','🔦'],['de-tec-ti-ve','🕵️'],['tij-ger','🐯'],['o-li-fant','🐘'],['pi-raat','🏴‍☠️']]
+};
+const SYL={3:[['zak-lamp','🔦'],['ra-ket','🚀'],['ro-bot','🤖'],['mo-tor','🏍️'],['pan-da','🐼'],['ta-fel','🪑'],['ka-mer','🚪']],4:WORDS[4]};
+const RHYME={
+ 1:[['kat','rat','kip','bus'],['vis','mis','vos','boot'],['zon','ton','zak','pet'],['bal','val','bel','kip'],['boek','hoek','boot','bal'],['maan','baan','man','pen'],['pet','net','pot','sok'],['sok','rok','zak','vis']],
+ 2:[['huis','muis','haas','deur'],['zout','hout','zeep','tien'],['geit','tijd','gaat','kaas'],['kaas','baas','kies','muur'],['tien','zien','teen','ui'],['deur','geur','duur','muis']],
+ 3:[['trap','klap','trip','fles'],['klok','stok','klap','tent'],['vlag','zag','vlek','spin'],['spin','win','pan','slot'],['slot','pot','sla','fiets'],['storm','vorm','sterk','draak']],
+ 4:[['raket','pakket','raam','motor'],['vulkaan','orkaan','vulpen','kameel'],['kameel','geheel','kamer','banaan'],['gitaar','sigaar','gieter','robot'],['banaan','vulkaan','banjo','tijger']]
+};
+const TEXTS={
+ 1:[{t:'ik zit in de bus. de bus is rood.',q:'Waar zit ik?',o:['in de bus','op de boot','in het huis']},
+    {t:'de kat zit op het dak. de kat ziet de maan.',q:'Wat ziet de kat?',o:['de maan','de zon','de bal']},
+    {t:'tim tikt de bal. de bal gaat in het net!',q:'Waar gaat de bal?',o:['in het net','op het dak','in de doos']}],
+ 2:[{t:'de muis zit in het huis. hij eet kaas. de kat is er niet.',q:'Wat eet de muis?',o:['kaas','ijs','zeep']},
+    {t:'het schip vaart op zee. er is veel wind. de man houdt het touw vast.',q:'Wat houdt de man vast?',o:['het touw','de kaas','de deur']},
+    {t:'het is heet. ik eet een ijs. het ijs smelt op mijn duim.',q:'Waar smelt het ijs?',o:['op mijn duim','in het huis','op de deur']}],
+ 3:[{t:'Sam pakt zijn fiets. Hij fietst snel over de brug. Er komt storm. Hij zet de fiets bij de tent.',q:'Waar zet Sam de fiets?',o:['bij de tent','op de brug','in de kast']},
+    {t:'In de nacht klinkt een klok. Tik tak. Dan is het stil. Een spin zakt langs de muur.',q:'Wat zakt langs de muur?',o:['een spin','een klok','een slang']}],
+ 4:[{t:'De zaklamp flikkert. Noor pakt de walkie-talkie. "Hoor je dat?" fluistert ze. Er klinkt een raar geluid uit de kelder. Ze gaan samen kijken.',q:'Wat pakt Noor?',o:['de walkie-talkie','de telefoon','de gitaar']},
+    {t:'De robot rijdt door de stad. Hij zoekt een geheime code. Bij de brug staat een oude computer. Op het scherm staat: 4 7 1.',q:'Wat zoekt de robot?',o:['een geheime code','een banaan','een motor']},
+    {t:'Jay springt op zijn motor. De straten zijn nat van de regen. Overal brandt neonlicht. Hij moet een pakketje bezorgen voor het donker wordt.',q:'Wat moet Jay doen?',o:['een pakketje bezorgen','gitaar spelen','een vulkaan zoeken']}]
+};
+const METHODS=[
+ {id:'fonics',name:'Klankbouwer',method:'Synthetische fonics',what:'Elke letter of lettergroep heeft een klank. Je zegt de klanken één voor één en plakt ze samen tot een woord.',why:'Bouwt een stevige basis om onbekende woorden zelf te ontcijferen.',from:1,n:5},
+ {id:'beeld',name:'Woordflits',method:'Woordbeeldmethode (flitsen)',what:'Je ziet het hele woord kort en herkent het als één plaatje.',why:'Veel kinderen met TOS hebben moeite met klanken samenvoegen maar een sterk visueel geheugen. Herhaling maakt woorden automatisch.',from:1,n:5},
+ {id:'picto',name:'Beeldkoppel',method:'Visuele ondersteuning (pictogrammen)',what:'Je koppelt een plaatje aan het juiste geschreven woord.',why:'Bij TOS is taal via het oor lastig; een beeld geeft houvast en betekenis.',from:1,n:5},
+ {id:'rijm',name:'Rijmradar',method:'Analogiemethode (woordfamilies)',what:'Woorden met hetzelfde eind (kat, rat, mat) lees je via het stukje dat je al kent.',why:'Je hoeft niet elk woord letter voor letter te lezen: je herkent brokken.',from:1,n:5},
+ {id:'bouw',name:'Bouwlab',method:'Multisensorisch (Orton-Gillingham)',what:'Horen, zien, aanraken en zeggen tegelijk: je hoort een woord en bouwt het met blokjes.',why:'Meer zintuigen tegelijk geven meer ankers in het geheugen. Veel gebruikt bij dyslexie en TOS.',from:1,n:5},
+ {id:'greep',name:'Klapcode',method:'Lettergreepmethode',what:'Lange woorden hak je in stukken (klappen) en die zet je in de goede volgorde.',why:'Lange woorden worden minder eng als je ze in brokjes leest.',from:3,n:5},
+ {id:'duo',name:'Luister & lees',method:'Herhaald lezen / duolezen',what:'Eerst luisteren terwijl de woorden oplichten, dan meelezen, dan zelf lezen. Daarna één vraag.',why:'Eerst een voorbeeld horen en dan herhalen bouwt vloeiend lezen en begrip op, zonder tijdsdruk.',from:1,n:2}
+];
+const MID=Object.fromEntries(METHODS.map(m=>[m.id,m]));
+const THEMES=[
+ {id:'neon',name:'Neon Stad',tag:'Open stad, neonlicht en snelle wagens: werk je omhoog door de wijken.',colors:{bg:'#160b2e',panel:'#26144a',ink:'#fdf6ff',muted:'#c7b3ec',acc:'#ff3e9a',acc2:'#29e0e6'},titleFont:'Anton',xpName:'Reputatie',coinName:'Cash',missionWord:'missie',
+  ranks:['Nieuwkomer','Koerier','Straatkenner','Wijkbaas','Stadslegende','Neon-icoon'],
+  places:{fonics:'De Garage',beeld:'Flitspaal',picto:'Billboard-straat',rijm:'Radio Neon',bouw:'Bouwplaats',greep:'De Haven',duo:'Dakterras'}},
+ {id:'raven',name:'Raadsel van Ravenhoek',tag:'Jaren 80, fietsen, walkie-talkies en een geheim lab in het bos.',colors:{bg:'#0c0a0d',panel:'#1f1519',ink:'#f6ece6',muted:'#c4aea4',acc:'#ff3b3b',acc2:'#ffc53d'},titleFont:'Special Elite',xpName:'Bewijs',coinName:'Munten',missionWord:'zaak',
+  ranks:['Fietser','Speurder','Seinmeester','Codekraker','Poortwachter','Held van Ravenhoek'],
+  places:{fonics:'De kelder',beeld:'Knipperlichten',picto:'Het prikbord',rijm:'Walkie-talkie',bouw:'De schuur',greep:'Het lab',duo:'De boomhut'}},
+ {id:'rustig',name:'Rustig',tag:'Weinig prikkels en zachte kleuren, voor als het even te veel is.',colors:{bg:'#f2f5f1',panel:'#ffffff',ink:'#1d2a24',muted:'#56645d',acc:'#2f6f8f',acc2:'#e0a43a'},titleFont:'Fredoka',xpName:'XP',coinName:'Munten',missionWord:'missie',
+  ranks:['Starter','Lezer','Doorzetter','Kenner','Kampioen','Meester'],places:{}}
+];
+const RANK_XP=[0,100,300,700,1200,2000];
+const BADGES={eerste:'Eerste missie',perfect:'Foutloze missie',alles:'Alle methoden geprobeerd',niveau:'Niveau omhoog',streak3:'3 dagen op rij',xp500:'500 XP'};
+const GR=['sch','aa','ee','oo','uu','oe','eu','ui','ei','ij','ou','au','ie','ch','ng'];
+const SND={b:'buh',d:'duh',k:'kuh',c:'kuh',p:'puh',t:'tuh',j:'juh',w:'wuh',h:'huh',g:'guh',ch:'guh',m:'muh',n:'nuh',s:'suh',f:'fuh',v:'vuh',z:'zuh',l:'luh',r:'ruh',ng:'ung',sch:'schuh',x:'kus',a:'ah',e:'eh',i:'ih',o:'oh',u:'uh',aa:'aa',ee:'ee',oo:'oo',uu:'uu',oe:'oe',eu:'eu',ui:'ui',ei:'ei',ij:'ei',ou:'ou',au:'au',ie:'ie'};
+const snd=x=>(S.settings.snd&&S.settings.snd[x])||SND[x]||x;
+const EXAMPLE={name:'Mijn Thema',colors:{bg:'#0b2230',panel:'#123447',ink:'#eefaff',muted:'#9cc4d6',acc:'#ff7a2f',acc2:'#3cf0ff'},titleFont:'Anton',xpName:'Punten',coinName:'Munten',missionWord:'level',ranks:['Rookie','Pro','Expert','Master','Legend','GOAT'],places:{fonics:'Level 1',beeld:'Level 2'}};
+
+/* ---------- OPSLAG ---------- */
+const LS='leesquest.v1';
+const def=()=>({profile:null,theme:'neon',custom:[],level:1,xp:0,coins:0,streak:{last:null,count:0},stats:{},levelStats:{},sessions:[],badges:[],
+ settings:{pin:null,rate:.85,size:1,spacing:true,flash:1500,off:[],snd:{},engine:'auto',cvoice:'rounded',voiceName:''}});
+let S=def();
+try{const j=JSON.parse(localStorage.getItem(LS)||'null');if(j)S=Object.assign(def(),j,{settings:Object.assign(def().settings,j.settings||{})})}catch(e){}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+
+/* ---------- HULP ---------- */
+const app=document.getElementById('app'),modal=document.getElementById('modal');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(a,n)=>shuffle(a).slice(0,n);
+const pad=n=>String(n).padStart(2,'0');
+const dstr=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today=()=>dstr(new Date());
+const graph=w=>{w=w.toLowerCase();const o=[];let i=0;while(i<w.length){const g=GR.find(g=>w.startsWith(g,i));if(g){o.push(g);i+=g.length}else{o.push(w[i]);i++}}return o};
+const rime=w=>(w.match(/(aa|ee|oo|uu|oe|eu|ui|ei|ij|ou|au|ie|[aeiou])[^aeiou]*$/)||[w])[0];
+const words=l=>WORDS[l].map(([r,e])=>({w:r.replace(/-/g,''),syl:r.split('-'),e}));
+const T=()=>THEMES.concat(S.custom).find(t=>t.id===S.theme)||THEMES[0];
+const LV=()=>LEVELS[S.level-1];
+const place=(t,m)=>(t.places&&t.places[m.id])||m.name;
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+
+/* ---------- SPRAAK ---------- */
+/* Eerst de natuurlijke Claude-stem in het Nederlands; anders de beste Nederlandse stem van het apparaat. */
+let voice=null,nlVoices=[],qid=0,CT=null,ctOff=false,lineCb=null;
+const QUAL=v=>(/natural|neural|online|premium|enhanced|google/i.test(v.name)?4:0)+(/^nl[-_]NL/i.test(v.lang)?2:0)+(v.localService?0:1);
+const pickVoice=()=>{try{nlVoices=speechSynthesis.getVoices().filter(x=>/^nl/i.test(x.lang)).sort((a,b)=>QUAL(b)-QUAL(a));
+ voice=nlVoices.find(v=>v.name===S.settings.voiceName)||nlVoices[0]||null}catch(e){}};
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+try{if(window.claude&&window.claude.use)window.claude.use('tts').then(t=>{CT=t;if(t){t.onLine(({id})=>{lineCb&&lineCb(id)})}}).catch(()=>{})}catch(e){}
+const GOOD=v=>!!v&&/natural|neural|online|premium|enhanced|verbeterd|google/i.test(v.name);
+const useClaude=()=>{if(!CT||ctOff)return false;const e=S.settings.engine;if(e==='claude')return true;if(e==='device')return false;return !GOOD(voice)};
+const voiceLabel=()=>useClaude()?'Claude-stem (in het Nederlands)':voice?`Apparaatstem: ${voice.name}${GOOD(voice)?' (natuurlijke stem)':' (eenvoudige stem, kan robotachtig klinken)'}`:'Geen Nederlandse stem op dit apparaat. Je hoort nu een Engelse stem die Nederlands probeert te lezen.';
+const crate=r=>Math.max(.7,Math.min(1.5,(r||S.settings.rate)+.1));
+const ctFail=e=>{const c=e&&e.code;if(c==='not_granted'||c==='unavailable'||c==='rate_limited'){if(c!=='rate_limited')ctOff=true;return true}return false};
+const utt=(t,rate)=>{const u=new SpeechSynthesisUtterance(t);u.lang='nl-NL';if(voice)u.voice=voice;u.rate=rate||S.settings.rate;return u};
+function devSay(t,rate){try{speechSynthesis.cancel();if(t)speechSynthesis.speak(utt(t,rate))}catch(e){}}
+function say(t,rate){const id=++qid;lineCb=null;
+ if(useClaude()){if(!t){try{CT.stop()}catch(e){}return}
+  CT.speak([{text:t,voice:S.settings.cvoice||'rounded',language:'nl'}],{rate:crate(rate)}).catch(e=>{if(id===qid&&ctFail(e))devSay(t,rate)});return}
+ devSay(t,rate)}
+function devList(list,onItem,onEnd,rate,id){try{speechSynthesis.cancel()}catch(e){}
+ const next=i=>{if(id!==qid)return;if(i>=list.length){onEnd&&onEnd();return}
+  try{const u=utt(list[i],rate);u.onstart=()=>{if(id===qid)onItem&&onItem(i)};u.onend=u.onerror=()=>setTimeout(()=>next(i+1),120);speechSynthesis.speak(u)}catch(e){onEnd&&onEnd()}};
+ next(0)}
+function sayList(list,onItem,onEnd,rate){const id=++qid;
+ if(useClaude()){lineCb=lid=>{if(id===qid&&onItem)onItem(+String(lid).slice(1))};
+  CT.speak(list.map((text,i)=>({text,id:'w'+i,voice:S.settings.cvoice||'rounded',language:'nl'})),{rate:crate(rate)})
+   .then(()=>{if(id===qid){lineCb=null;onEnd&&onEnd()}})
+   .catch(e=>{if(id!==qid)return;lineCb=null;if(ctFail(e))devList(list,onItem,onEnd,rate,id);else onEnd&&onEnd()});return}
+ devList(list,onItem,onEnd,rate,id)}
+
+/* ---------- THEMA ---------- */
+function applyTheme(){const t=T(),r=document.documentElement.style;
+ for(const[k,v]of Object.entries(t.colors))r.setProperty('--'+k,v);
+ r.setProperty('--tf',`'${t.titleFont||'Lexend'}'`);
+ r.setProperty('--sz',S.settings.size);r.setProperty('--ls',S.settings.spacing?'.08em':'0');
+ document.querySelector('meta[name=viewport]');}
+function scene(t,k=''){const c=t.colors,u=t.id+k;
+ if(t.id==='neon'){const B=[[0,95,60],[64,60,48],[116,120,70],[190,75,46],[240,140,62],[306,88,50],[600,110,56],[660,150,70],[734,85,66]];
+  const win=B.map(([x,h,w],i)=>{let s='';for(let yy=210-h+12;yy<200;yy+=16)for(let xx=x+8;xx<x+w-10;xx+=14)if((xx+yy+i)%3)s+=`<rect x="${xx}" y="${yy}" width="6" height="8" fill="#29e0e6" opacity=".55"/>`;return s}).join('');
+  const palm=x=>`<path d="M${x} 210 q6 -50 -2 -95" stroke="#12062a" stroke-width="7" fill="none"/>${[[-40,-6],[38,-4],[-30,18],[32,20],[0,-26]].map(([dx,dy])=>`<path d="M${x-2} 115 q${dx/2} ${dy-14} ${dx} ${dy+8}" stroke="#12062a" stroke-width="7" fill="none" stroke-linecap="round"/>`).join('')}`;
+  return `<svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="s${u}" x2="0" y2="1"><stop offset="0" stop-color="#2b0f5c"/><stop offset=".65" stop-color="#c2307a"/><stop offset="1" stop-color="#ff8a4c"/></linearGradient><linearGradient id="n${u}" x2="0" y2="1"><stop offset="0" stop-color="#ffe45c"/><stop offset="1" stop-color="#ff3e9a"/></linearGradient></defs>
+  <rect width="800" height="260" fill="url(#s${u})"/><circle cx="470" cy="150" r="95" fill="url(#n${u})"/>${[0,1,2,3,4].map(i=>`<rect x="360" y="${150+i*13}" width="220" height="${2+i*2}" fill="#c2307a"/>`).join('')}
+  ${B.map(([x,h,w])=>`<rect x="${x}" y="${210-h}" width="${w}" height="${h}" fill="#1a0838"/><rect x="${x}" y="${210-h}" width="${w}" height="3" fill="#ff3e9a" opacity=".8"/>`).join('')}${win}${palm(390)}${palm(560)}
+  <rect y="210" width="800" height="50" fill="#0e0520"/><line x1="0" y1="236" x2="800" y2="236" stroke="#29e0e6" stroke-width="4" stroke-dasharray="40 26"/></svg>`}
+ if(t.id==='raven'){const pine=(x,s)=>`<polygon points="${x},${200-90*s} ${x-32*s},${210} ${x+32*s},${210}" fill="#050405"/>`;
+  const bulbs=[...Array(14)].map((_,i)=>{const x=30+i*56,y=28+Math.sin(i*.9)*10+18;return `<circle class="flick" style="animation-delay:${(i*.37)%2.6}s" cx="${x}" cy="${y}" r="7" fill="${['#ff3b3b','#ffc53d','#3dd6ff','#8dff5c'][i%4]}"/>`}).join('');
+  return `<svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="r${u}" x2="0" y2="1"><stop offset="0" stop-color="#0c0a0d"/><stop offset=".7" stop-color="#2a0c10"/><stop offset="1" stop-color="#6b1018"/></linearGradient></defs>
+  <rect width="800" height="260" fill="url(#r${u})"/><circle cx="640" cy="80" r="34" fill="#f6ece6" opacity=".85"/>
+  <path d="M120 190 l40 -40 l-12 0 l30 -38 l-14 0 l26 -36" stroke="#ff3b3b" stroke-width="3" fill="none" opacity=".75"/>
+  <path d="M0 40 Q 200 80 400 46 T 800 44" stroke="#2b2226" stroke-width="2" fill="none"/>${bulbs}
+  ${[40,95,150,470,520,590,700,760].map((x,i)=>pine(x,.8+((i*7)%5)/10)).join('')}
+  <rect x="270" y="140" width="140" height="70" fill="#110b0d"/><polygon points="260,140 340,96 420,140" fill="#110b0d"/><rect class="flick" x="320" y="160" width="22" height="22" fill="#ffc53d"/>
+  <rect y="210" width="800" height="50" fill="#070506"/></svg>`}
+ if(t.id==='rustig')return `<svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="260" fill="#dcebe3"/><circle cx="600" cy="80" r="42" fill="#f3cf7a"/><ellipse cx="200" cy="70" rx="60" ry="16" fill="#fff" opacity=".8"/><path d="M0 190 Q 200 120 420 180 T 800 160 V260 H0Z" fill="#a9ccb8"/><path d="M0 220 Q 260 170 520 215 T 800 205 V260 H0Z" fill="#7fae95"/></svg>`;
+ return `<svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="260" fill="${c.panel}"/><circle cx="560" cy="120" r="80" fill="${c.acc}"/><path d="M0 200 Q 200 130 420 190 T 800 170 V260 H0Z" fill="${c.acc2}" opacity=".7"/><path d="M0 230 Q 260 190 520 225 T 800 215 V260 H0Z" fill="${c.bg}"/></svg>`}
+
+/* ---------- STATUS ---------- */
+const rankIdx=()=>{let i=0;RANK_XP.forEach((x,j)=>{if(S.xp>=x)i=j});return i};
+function award(id){if(!S.badges.includes(id)){S.badges.push(id);return true}return false}
+
+/* ---------- SCHERMEN ---------- */
+function home(){applyTheme();const t=T(),L=LV(),ri=rankIdx(),nxt=RANK_XP[ri+1];
+ const prog=nxt?pct(S.xp-RANK_XP[ri],nxt-RANK_XP[ri]):100;
+ const ls=S.levelStats[S.level]||{first:0};
+ app.innerHTML=`<header class="top"><span class="logo">LeesQuest</span>
+  <div class="chips"><span class="chip">${S.xp} ${esc(t.xpName)}</span><span class="chip">${S.coins} ${esc(t.coinName)}</span><span class="chip">${S.streak.count} dag(en) op rij</span></div>
+  <div class="row"><button class="ghost" id="bT">Thema</button><button class="ghost" id="bP">Ouders</button></div></header>
+ <section class="hero"><div class="scene">${scene(t)}</div><div class="heroTxt">
+  <h1>Hoi ${esc(S.profile.name)}!</h1><p style="margin:0 0 6px">Rang: <b>${esc((t.ranks||[])[ri]||'Rang '+(ri+1))}</b>${nxt?` · nog ${nxt-S.xp} ${esc(t.xpName)} tot de volgende`:''}</p>
+  <div class="bar"><i style="width:${prog}%"></i></div>
+  <div class="lvl">Niveau ${L.n} · ${L.avi}</div>
+  <p class="muted" style="margin:4px 0">Leesniveau ${L.age} (${L.grp}). ${esc(L.focus)}</p>
+  ${S.level<4?`<p class="muted" style="margin:0;font-size:15px">Volgend niveau: ${Math.min(ls.first,25)}/25 woorden in één keer goed</p>`:''}</div></section>
+ <h2>Kies je ${esc(t.missionWord||'missie')}</h2>
+ <div class="grid">${METHODS.filter(m=>!S.settings.off.includes(m.id)).map(m=>{const lock=S.level<m.from,st=S.stats[m.id];
+  return `<article class="card ${lock?'lock':''}"><div class="place">${esc(place(t,m))}</div><b>${m.name}</b>
+   <div><span class="badge m">Methode: ${m.method}</span><span class="badge">Niveau: ${lock?'vanaf '+LEVELS[m.from-1].avi:L.avi}</span></div>
+   <p class="muted" style="margin:0;font-size:15px">${m.what}</p>${st?`<p style="margin:0;font-size:14px">${pct(st.first,st.tries)}% in één keer goed</p>`:''}
+   <button class="main go" data-m="${m.id}" ${lock?'disabled':''}>${lock?'Nog op slot':'Start'}</button></article>`}).join('')}</div>
+ ${S.badges.length?`<h2>Badges</h2><div class="chips">${S.badges.map(b=>`<span class="chip">🏅 ${BADGES[b]}</span>`).join('')}</div>`:''}`;
+ app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>start(b.dataset.m));
+ document.getElementById('bT').onclick=themePanel;document.getElementById('bP').onclick=pinScreen;}
+
+function setup(){applyTheme();
+ app.innerHTML=`<section class="hero"><div class="scene">${scene(T())}</div><div class="heroTxt"><h1>Welkom bij LeesQuest</h1>
+  <p>Lezen leren met missies, punten en je eigen thema. Zonder tijdsdruk, met spraak en plaatjes.</p>
+  <form id="f" class="set"><label>Naam van de speler<input type="text" id="nm" maxlength="20" required autocomplete="off"></label>
+  <label>Startniveau<select id="lv">${LEVELS.map(l=>`<option value="${l.n}">Niveau ${l.n} · ${l.avi} (${l.age})</option>`).join('')}</select></label>
+  <p class="muted" style="margin:0;font-size:15px">Twijfel je? Begin bij niveau 1. Het gaat vanzelf omhoog als het goed gaat.</p>
+  <button class="main">Start</button></form></div></section>`;
+ document.getElementById('f').onsubmit=e=>{e.preventDefault();S.profile={name:document.getElementById('nm').value.trim()||'Speler'};S.level=+document.getElementById('lv').value;save();home()}}
+
+/* ---------- MISSIE ---------- */
+let M=null;
+function items(m,l){if(m.id==='rijm')return pick(RHYME[l],m.n);if(m.id==='greep')return pick(SYL[l>=4?4:3],m.n);if(m.id==='duo')return pick(TEXTS[l],m.n);return pick(words(l),m.n)}
+function start(id){const m=MID[id];M={m,items:items(m,S.level),i:0,res:[],xp:0,level:S.level};item()}
+function others(it,n){return pick(words(M.level).filter(x=>x.w!==it.w),n)}
+function item(){const t=T(),m=M.m,L=LEVELS[M.level-1];
+ app.innerHTML=`<header class="top"><button class="ghost" id="stop">← Stoppen</button>
+  <div class="dots">${M.items.map((_,i)=>`<i class="${M.res[i]?{first:'d1',second:'d2',fail:'d3'}[M.res[i]]:''} ${i===M.i?'now':''}"></i>`).join('')}</div></header>
+ <div class="ttl" style="font-size:28px;color:var(--acc)">${esc(place(t,m))}: ${m.name}</div>
+ <div><span class="badge m">Methode: ${m.method}</span><span class="badge">Niveau ${L.n} · ${L.avi} (${L.age})</span></div>
+ <section class="ex"><div id="ex"></div><div class="fb" id="fb" aria-live="polite"></div></section>`;
+ document.getElementById('stop').onclick=()=>{say('');home()};
+ R[m.id](M.items[M.i],document.getElementById('ex'));}
+const fbEl=()=>document.getElementById('fb');
+const PRAISE=['Top!','Strak gelezen!','Yes, goed!','Lekker bezig!','Knap!'];
+function done(res,shown){M.res[M.i]=res;const gain=res==='first'?10:res==='second'?5:2;M.xp+=gain;
+ const st=S.stats[M.m.id]||(S.stats[M.m.id]={tries:0,first:0,second:0,fail:0,last:null});st.tries++;st[res]++;st.last=today();
+ const ls=S.levelStats[M.level]||(S.levelStats[M.level]={tries:0,first:0,recent:[]});ls.tries++;if(res==='first')ls.first++;ls.recent=ls.recent.concat(res==='first'?1:0).slice(-20);
+ S.xp+=gain;S.coins+=res==='first'?3:1;save();
+ const msg=res==='fail'?`Het goede antwoord was: <b>${esc(shown)}</b>. Volgende keer lukt het!`:`${PRAISE[Math.floor(Math.random()*PRAISE.length)]} +${gain} ${esc(T().xpName)}`;
+ fbEl().innerHTML=`<p style="margin:0 0 10px">${msg}</p><button class="main" id="nx">${M.i<M.items.length-1?'Volgende →':'Klaar!'}</button>`;
+ const nx=document.getElementById('nx');nx.focus();nx.onclick=()=>{M.i++;M.i<M.items.length?item():result()}}
+function choose(box,opts,correct,label,hint,shown,cls='opt'){let tries=0;
+ box.innerHTML=`<div class="opts">${opts.map((o,i)=>`<button class="${cls}" data-i="${i}">${label(o)}</button>`).join('')}</div>`;
+ const bs=[...box.querySelectorAll('button')];
+ bs.forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.i];
+  if(o===correct){b.classList.add('ok');bs.forEach(x=>x.disabled=true);done(tries===0?'first':'second',shown)}
+  else{b.classList.add('no');b.disabled=true;tries++;
+   if(tries>=2){bs.forEach(x=>{x.disabled=true;if(opts[+x.dataset.i]===correct)x.classList.add('ok')});done('fail',shown)}
+   else{fbEl().innerHTML='Bijna! Probeer het nog een keer.';hint&&hint()}}})}
+function build(ex,units,extra,onDone,shown){let pos=0,err=0;
+ const tiles=shuffle(units.map((u,i)=>({u,k:'u'+i})).concat(extra.map((u,i)=>({u,k:'x'+i}))));
+ ex.insertAdjacentHTML('beforeend',`<div class="slots">${units.map(()=>'<span class="slot"></span>').join('')}</div><div class="tiles">${tiles.map((t,i)=>`<button class="tile" data-i="${i}">${esc(t.u)}</button>`).join('')}</div>`);
+ const slots=ex.querySelectorAll('.slot');
+ ex.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const t=tiles[+b.dataset.i];
+  if(t.u===units[pos]){slots[pos].textContent=t.u;b.disabled=true;b.classList.add('lit');pos++;
+   if(pos===units.length){ex.querySelectorAll('.tile').forEach(x=>x.disabled=true);onDone(err===0?'first':err<=2?'second':'fail')}}
+  else{err++;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');fbEl().innerHTML=err>=3?`Tip: het volgende stukje is <b>${esc(units[pos])}</b>`:'Nog niet. Luister nog eens.';say(snd(units[pos]),.8)}})}
+
+const R={
+ fonics(it,ex){const g=graph(it.w),lit=new Set();
+  ex.innerHTML=`<p class="ins">Tik op elk blokje en zeg de klank hardop. Plak ze daarna samen.</p>
+   <div class="tiles">${g.map((x,i)=>`<button class="tile" data-i="${i}">${esc(x)}</button>`).join('')}</div>
+   <button class="main" id="glue" disabled>Plak samen en hoor het woord</button><div id="ch"></div>`;
+  const glue=ex.querySelector('#glue');
+  ex.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const x=g[+b.dataset.i];say(snd(x),.8);b.classList.add('lit');lit.add(b.dataset.i);if(lit.size===g.length)glue.disabled=false});
+  glue.onclick=()=>{say(it.w);glue.disabled=true;ex.querySelector('.ins').textContent='Welk plaatje hoort bij het woord?';
+   const opts=shuffle([it,...others(it,2)]);choose(ex.querySelector('#ch'),opts,it,o=>o.e,()=>say(it.w),it.w,'opt pic')}},
+ beeld(it,ex){const v=variant(it.w),o2=others(it,1)[0];const opts=shuffle([it.w,v,o2.w]);
+  ex.innerHTML=`<p class="ins">Kijk goed naar het woord. Het verdwijnt zo.</p><div class="flash" id="fl"></div>
+   <div class="row"><button class="ghost" id="ag">Laat nog eens zien</button></div><div id="ch" hidden></div>`;
+  const fl=ex.querySelector('#fl'),ch=ex.querySelector('#ch');
+  const show=()=>{fl.textContent=it.w;setTimeout(()=>{fl.textContent='• • •';ch.hidden=false},S.settings.flash)};
+  ex.querySelector('#ag').onclick=show;show();
+  choose(ch,opts,it.w,o=>esc(o),()=>show(),it.w)},
+ picto(it,ex){ex.innerHTML=`<div class="pic">${it.e}</div><p class="ins">Welk woord hoort bij het plaatje?</p><div id="ch"></div>`;
+  choose(ex.querySelector('#ch'),shuffle([it.w,...others(it,2).map(o=>o.w)]),it.w,o=>esc(o),()=>{say(it.w);fbEl().innerHTML='Luister: zo klinkt het woord. Welke is het?'},it.w)},
+ rijm(it,ex){const[w,r,a,b]=it;
+  ex.innerHTML=`<p class="ins">Welk woord rijmt op dit woord?</p><div class="read">${esc(w)}</div><div class="row"><button class="ghost" id="hr">Hoor het woord</button></div><div id="ch"></div>`;
+  ex.querySelector('#hr').onclick=()=>say(w);
+  choose(ex.querySelector('#ch'),shuffle([r,a,b]),r,o=>esc(o),()=>{fbEl().innerHTML=`Tip: zoek het woord dat eindigt op <b>-${esc(rime(w))}</b>`},r)},
+ bouw(it,ex){const big=M.level>=4,units=big?it.syl:graph(it.w);
+  const pool=['a','e','i','o','u','m','s','t','k','p','r','oo','aa','ee','oe','ui','ij'].filter(x=>!units.includes(x));
+  ex.innerHTML=`<p class="ins">Luister naar het woord. Bouw het met de blokjes${big?' (lettergrepen)':''}.</p><div class="pic" style="font-size:64px">${it.e}</div><div class="row"><button class="ghost" id="hr">Hoor het woord</button></div>`;
+  ex.querySelector('#hr').onclick=()=>say(it.w);say(it.w);
+  build(ex,units,big?[]:pick(pool,2),res=>{say(it.w);done(res,it.w)},it.w)},
+ greep(it,ex){ex.innerHTML=`<p class="ins">Zet de stukjes in de goede volgorde. Klap mee bij elk stukje!</p><div class="pic" style="font-size:64px">${it.e}</div>`;
+  build(ex,it.syl,[],res=>{sayList(it.syl.concat(it.w),null,null,.7);fbEl().textContent='';done(res,it.syl.join(' - '))},it.syl.join(' - '))},
+ duo(it,ex){const ws=it.t.split(/\s+/);
+  ex.innerHTML=`<div class="steps"><b data-s="1">1 Luister</b><b data-s="2">2 Lees mee</b><b data-s="3">3 Lees zelf</b><b data-s="4">4 Vraag</b></div>
+   <div class="text" id="tx">${ws.map((w,i)=>`<span data-i="${i}">${esc(w)}</span>`).join(' ')}</div><p class="ins" id="di"></p><div class="row" id="ctl"></div><div id="ch"></div>`;
+  const sp=[...ex.querySelectorAll('#tx span')],di=ex.querySelector('#di'),ctl=ex.querySelector('#ctl');
+  const hl=i=>sp.forEach((s,j)=>s.classList.toggle('hl',j===i));
+  sp.forEach((s,i)=>s.onclick=()=>{hl(i);say(ws[i].replace(/[^\p{L}\p{N}-]/gu,''))});
+  const step=n=>ex.querySelectorAll('.steps b').forEach(b=>b.classList.toggle('on',+b.dataset.s===n));
+  const s1=()=>{step(1);di.textContent='Luister en kijk mee met de lichtjes.';ctl.innerHTML='<button class="main" id="go">Start luisteren</button>';
+   ctl.querySelector('#go').onclick=()=>{ctl.innerHTML='';sayList(ws,hl,()=>{hl(-1);s2()})}};
+  const s2=()=>{step(2);di.textContent='Lees nu hardop mee met de stem. Hij gaat langzamer.';ctl.innerHTML='<button class="main" id="go">Lees mee</button><button class="ghost" id="rp">Nog een keer luisteren</button>';
+   ctl.querySelector('#rp').onclick=s1;ctl.querySelector('#go').onclick=()=>{ctl.innerHTML='';sayList(ws,hl,()=>{hl(-1);s3()},S.settings.rate*.75)}};
+  const s3=()=>{step(3);di.textContent='Lees de tekst nu helemaal zelf hardop. Weet je een woord niet? Tik erop.';ctl.innerHTML='<button class="main" id="go">Ik heb het gelezen</button>';
+   ctl.querySelector('#go').onclick=s4};
+  const s4=()=>{step(4);ctl.innerHTML='';di.innerHTML=`<b>${esc(it.q)}</b>`;
+   choose(ex.querySelector('#ch'),shuffle(it.o),it.o[0],o=>esc(o),()=>{fbEl().innerHTML='Bijna! Lees de tekst nog eens. Je mag op woorden tikken.'},it.o[0])};
+  s1()}
+};
+function variant(w){const v=['a','e','i','o','u'],c=[...w],ix=c.findIndex(x=>v.includes(x));
+ if(ix<0)return w+'s';const alt=v.filter(x=>x!==c[ix]);c[ix]=alt[Math.floor(Math.random()*alt.length)];const r=c.join('');return r===w?w+'s':r}
+
+function result(){const n=M.items.length,first=M.res.filter(r=>r==='first').length,nb=[];
+ const t=today(),y=dstr(new Date(Date.now()-864e5));
+ if(S.streak.last!==t){S.streak.count=S.streak.last===y?S.streak.count+1:1;S.streak.last=t}
+ S.sessions.unshift({d:t,m:M.m.id,l:M.level,first,n,xp:M.xp});S.sessions=S.sessions.slice(0,200);
+ if(award('eerste'))nb.push('eerste');if(first===n&&award('perfect'))nb.push('perfect');
+ if(METHODS.every(m=>S.stats[m.id]||m.from>S.level)&&award('alles'))nb.push('alles');
+ if(S.streak.count>=3&&award('streak3'))nb.push('streak3');if(S.xp>=500&&award('xp500'))nb.push('xp500');
+ const ls=S.levelStats[S.level]||{first:0,recent:[]};let up=false;
+ if(S.level<4&&ls.first>=25&&ls.recent.length>=10&&ls.recent.reduce((a,b)=>a+b,0)/ls.recent.length>=.75){S.level++;up=true;if(award('niveau'))nb.push('niveau')}
+ save();const L=LV();
+ app.innerHTML=`<section class="hero"><div class="scene">${scene(T(),'r')}</div><div class="heroTxt"><h1>${first===n?'Perfect!':'Missie voltooid!'}</h1>
+  <p style="font-size:22px;margin:0">${first} van de ${n} in één keer goed</p><p class="lvl">+${M.xp} ${esc(T().xpName)}</p>
+  <p class="muted">Methode: ${M.m.method} · Niveau ${M.level} (${LEVELS[M.level-1].avi})</p>
+  ${up?`<p style="font-size:20px"><b>Niveau omhoog!</b> Je leest nu op ${L.avi} (${L.age}).</p>`:''}
+  ${nb.map(b=>`<p class="chip" style="display:inline-block">🏅 Nieuwe badge: ${BADGES[b]}</p>`).join(' ')}
+  <div class="row" style="justify-content:flex-start;margin-top:12px"><button class="main" id="again">Nog een keer</button><button class="ghost" id="hm">Terug naar het overzicht</button></div></div></section>`;
+ const id=M.m.id;document.getElementById('again').onclick=()=>start(id);document.getElementById('hm').onclick=home}
+
+/* ---------- THEMAPANEEL ---------- */
+function themePanel(){const all=THEMES.concat(S.custom);
+ modal.innerHTML=`<div class="modal" role="dialog" aria-label="Thema kiezen"><div><h2 style="margin-top:0">Kies een thema</h2>
+  <div class="set">${all.map(t=>`<button class="tcard ${t.id===S.theme?'sel':''}" data-t="${esc(t.id)}"><span class="mini">${scene(t,'m')}</span><span><b>${esc(t.name)}</b><br><span class="muted" style="font-size:14px">${esc(t.tag||'Eigen thema')}</span></span></button>`).join('')}</div>
+  <h2>Eigen thema laden</h2><p class="muted" style="font-size:15px">Plak themacode (JSON) of kies een .json-bestand. Kleuren als #hex. Lettertypes: Lexend, Anton, Special Elite, Fredoka.</p>
+  <textarea id="tj" spellcheck="false" placeholder='{"name":"Mijn Thema", ...}'></textarea>
+  <div class="row" style="justify-content:flex-start;margin-top:8px"><button class="main" id="ld">Thema laden</button><label class="ghost" style="padding:10px 14px;border-radius:14px;border:2px solid var(--muted);cursor:pointer">Bestand kiezen<input type="file" id="tf" accept=".json,application/json" hidden></label><button class="ghost" id="ex">Voorbeeld invullen</button>${S.custom.some(t=>t.id===S.theme)?'<button class="ghost" id="dl">Dit eigen thema verwijderen</button>':''}</div>
+  <p id="te" class="err"></p><div class="row" style="justify-content:flex-end"><button class="ghost" id="cl">Sluiten</button></div></div></div>`;
+ const q=s=>modal.querySelector(s);
+ modal.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{S.theme=b.dataset.t;save();modal.innerHTML='';home()});
+ q('#cl').onclick=()=>modal.innerHTML='';
+ q('#ex').onclick=()=>{q('#tj').value=JSON.stringify(EXAMPLE,null,2)};
+ const load=txt=>{try{const t=cleanTheme(JSON.parse(txt));S.custom=S.custom.filter(x=>x.id!==t.id).concat(t);S.theme=t.id;save();modal.innerHTML='';home()}catch(e){q('#te').textContent='Kon het thema niet laden: '+e.message}};
+ q('#ld').onclick=()=>load(q('#tj').value);
+ q('#tf').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(load)};
+ const dl=q('#dl');if(dl)dl.onclick=()=>{S.custom=S.custom.filter(x=>x.id!==S.theme);S.theme='neon';save();modal.innerHTML='';home()}}
+function cleanTheme(o){if(!o||typeof o!=='object')throw new Error('geen geldige code');
+ const hex=/^#[0-9a-f]{3,8}$/i,c=o.colors||{},out={};
+ for(const k of['bg','panel','ink','acc','acc2']){if(!hex.test(c[k]||''))throw new Error(`kleur "${k}" ontbreekt of is geen #hex`);out[k]=c[k]}
+ out.muted=hex.test(c.muted||'')?c.muted:c.ink;
+ const s=(v,d,n=40)=>typeof v==='string'&&v.trim()?v.trim().slice(0,n):d;
+ const name=s(o.name,'Eigen thema');const places={};
+ if(o.places&&typeof o.places==='object')for(const m of METHODS)if(o.places[m.id])places[m.id]=s(o.places[m.id],'');
+ return{id:'c-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),name,tag:s(o.tag,'Eigen thema',80),colors:out,
+  titleFont:['Lexend','Anton','Special Elite','Fredoka'].includes(o.titleFont)?o.titleFont:'Lexend',
+  xpName:s(o.xpName,'XP',16),coinName:s(o.coinName,'Munten',16),missionWord:s(o.missionWord,'missie',16),
+  ranks:Array.isArray(o.ranks)?o.ranks.slice(0,6).map(r=>s(r,'Rang',24)):THEMES[2].ranks,places,custom:true}}
+
+/* ---------- OUDERS ---------- */
+function pinScreen(){const first=!S.settings.pin;
+ app.innerHTML=`<section class="panel" style="max-width:460px;margin:40px auto"><h1>Ouders</h1>
+  <p>${first?'Kies een pincode van 4 cijfers voor het ouderdeel.':'Voer de pincode in.'}</p>
+  <form id="pf" class="row" style="justify-content:flex-start"><input type="password" id="pin" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Pincode" style="width:9ch;letter-spacing:.4em"><button class="main">OK</button></form>
+  <p class="err" id="pe"></p><button class="ghost" id="bk">← Terug</button></section>`;
+ const pin=document.getElementById('pin');pin.focus();
+ document.getElementById('bk').onclick=home;
+ document.getElementById('pf').onsubmit=e=>{e.preventDefault();const v=pin.value;
+  if(!/^\d{4}$/.test(v)){document.getElementById('pe').textContent='Gebruik precies 4 cijfers.';return}
+  if(first){S.settings.pin=v;save();parent()}else if(v===S.settings.pin)parent();else document.getElementById('pe').textContent='Onjuiste pincode.'}}
+function parent(){const L=LV(),st=S.settings;
+ const rows=METHODS.map(m=>{const s=S.stats[m.id]||{tries:0,first:0,second:0,fail:0,last:null};return{m,s,p:pct(s.first,s.tries)}});
+ const tried=rows.filter(r=>r.s.tries>=5).sort((a,b)=>b.p-a.p);
+ const insight=tried.length>=2?`Tot nu toe werkt <b>${tried[0].m.method}</b> het best (${tried[0].p}% in één keer goed). Het lastigst is <b>${tried[tried.length-1].m.method}</b> (${tried[tried.length-1].p}%). Tip: begin een sessie met de sterkste methode voor zelfvertrouwen en doe daarna één kortere missie met de lastigste.`
+  :'Nog te weinig gegevens. Na een paar missies per methode zie je hier welke aanpak het best werkt.';
+ app.innerHTML=`<header class="top"><button class="ghost" id="bk">← Terug naar het spel</button><span class="logo">Ouderdashboard</span></header>
+ <h1>Voortgang van ${esc(S.profile.name)}</h1>
+ <div class="kpis"><div class="kpi">Huidig niveau<b>${L.avi}</b><span class="muted">${L.age}, ${L.grp}</span></div><div class="kpi">Missies gespeeld<b>${S.sessions.length}</b></div><div class="kpi">Totaal XP<b>${S.xp}</b></div><div class="kpi">Dagen op rij<b>${S.streak.count}</b></div></div>
+ <div class="panel"><b>Inzicht:</b> ${insight}</div>
+ <h2>Per leesmethode</h2><div class="panel"><table class="stack"><thead><tr><th>Methode</th><th>Oefening</th><th>Pogingen</th><th>In één keer goed</th><th>Laatst</th></tr></thead><tbody>
+  ${rows.map(r=>`<tr><td><b>${r.m.method}</b></td><td>${r.m.name}${r.m.from>1?` (vanaf ${LEVELS[r.m.from-1].avi})`:''}</td><td class="n">${r.s.tries}</td><td><div class="bar" style="min-width:80px"><i style="width:${r.p}%"></i></div>${r.s.tries?r.p+'%':'–'}</td><td>${r.s.last||'–'}</td></tr>`).join('')}</tbody></table></div>
+ <h2>Per niveau</h2><div class="panel"><table class="stack"><thead><tr><th>Niveau</th><th>Leesleeftijd</th><th>Geoefend</th><th>In één keer goed</th></tr></thead><tbody>
+  ${LEVELS.map(l=>{const s=S.levelStats[l.n]||{tries:0,first:0};return `<tr><td><b>${l.n} · ${l.avi}</b>${l.n===S.level?' (nu)':''}</td><td>${l.age}</td><td class="n">${s.tries}</td><td class="n">${s.first} (${pct(s.first,s.tries)}%)</td></tr>`}).join('')}</tbody></table>
+  <p class="muted" style="font-size:14px">Het niveau gaat automatisch omhoog na 25 woorden in één keer goed én minstens 75% goed in de laatste 20 oefeningen.</p></div>
+ <h2>Laatste missies</h2><div class="panel">${S.sessions.length?`<table class="stack"><thead><tr><th>Datum</th><th>Methode</th><th>Niveau</th><th>Score</th></tr></thead><tbody>${S.sessions.slice(0,12).map(s=>`<tr><td>${s.d}</td><td>${MID[s.m].method}</td><td>${LEVELS[s.l-1].avi}</td><td class="n">${s.first}/${s.n}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">Nog geen missies gespeeld.</p>'}</div>
+ <h2>Instellingen</h2><div class="panel set">
+  <label>Niveau handmatig instellen<select id="sl">${LEVELS.map(l=>`<option value="${l.n}" ${l.n===S.level?'selected':''}>Niveau ${l.n} · ${l.avi} (${l.age})</option>`).join('')}</select></label>
+  <label>Spreeksnelheid: <span id="rv">${st.rate}</span><input type="range" id="sr" min=".5" max="1.2" step=".05" value="${st.rate}"></label>
+  <label>Lettergrootte<select id="ss">${[[.85,'Kleiner'],[1,'Normaal'],[1.2,'Groot'],[1.4,'Extra groot']].map(([v,n])=>`<option value="${v}" ${+st.size===v?'selected':''}>${n}</option>`).join('')}</select></label>
+  <label>Flitstijd bij Woordflits<select id="sf">${[[1000,'1 seconde'],[1500,'1,5 seconde'],[2500,'2,5 seconden'],[4000,'4 seconden']].map(([v,n])=>`<option value="${v}" ${+st.flash===v?'selected':''}>${n}</option>`).join('')}</select></label>
+  <label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="sp" ${st.spacing?'checked':''} style="width:24px;height:24px"> Extra ruimte tussen letters</label>
+  <fieldset style="border:0;padding:0"><legend><b>Methoden aan/uit</b></legend>${METHODS.map(m=>`<label style="display:flex;gap:10px;align-items:center;margin:6px 0"><input type="checkbox" data-o="${m.id}" ${st.off.includes(m.id)?'':'checked'} style="width:24px;height:24px"> ${m.method} (${m.name})</label>`).join('')}</fieldset>
+  <fieldset style="border:0;padding:0" class="set"><legend><b>Stem</b></legend>
+   <p class="lvl" id="va" style="margin:0">Nu actief: ${esc(voiceLabel())}</p>
+   <label>Soort stem<select id="se"><option value="auto" ${!['claude','device'].includes(st.engine)?'selected':''}>Automatisch: beste Nederlandse stem</option><option value="device" ${st.engine==='device'?'selected':''}>Altijd de stem van dit apparaat</option><option value="claude" ${st.engine==='claude'?'selected':''}>Altijd de Claude-stem${CT?'':' (niet beschikbaar hier)'}</option></select></label>
+   <label>Claude-stem<select id="sc">${[['rounded','Warm'],['buttery','Zacht'],['airy','Licht'],['glassy','Helder']].map(([v,n])=>`<option value="${v}" ${(st.cvoice||'rounded')===v?'selected':''}>${n}</option>`).join('')}</select></label>
+   <label>Apparaatstem (Nederlands)<select id="sv">${nlVoices.length?nlVoices.map(v=>`<option value="${esc(v.name)}" ${voice&&voice.name===v.name?'selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join(''):'<option>Geen Nederlandse stem gevonden</option>'}</select></label>
+   <div class="row" style="justify-content:flex-start"><button class="main" id="tv">Test de stem</button></div>
+   <p style="font-size:15px;margin:0"><b>Mooiste stem:</b> open de app in <b>Microsoft Edge</b> (gratis, ook op Mac en Android) en kies hier "Microsoft Fenna Online (Natural)" of "Maarten Online (Natural)". Die klinken echt Nederlands en bijna menselijk.</p>
+   <p class="muted" style="font-size:14px;margin:0">Klinkt de apparaatstem Engels? Installeer dan een Nederlandse stem: Windows: Instellingen › Tijd en taal › Spraak › Stemmen toevoegen › Nederlands. iPhone/Mac: Instellingen › Toegankelijkheid › Gesproken materiaal › Stemmen › Nederlands (kies een "Verbeterde" stem, bijv. Xander of Claire). Android: Instellingen › Spraakuitvoer › Google › Nederlands. Losse klanken zoals "mmm" blijven een benadering: spreek ze bij voorkeur zelf voor.</p></fieldset>
+  <details><summary><b>Klankenkaart: hoe de stem elke klank zegt</b></summary>
+   <p class="muted" style="font-size:14px">Klinkt een klank verkeerd? Pas de tekst aan en druk op Test. Tip: gebruik altijd een klinker, bijv. "suh" of "muh". Alleen medeklinkers ("sss") leest de stem als losse letters.</p>
+   <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:8px">${Object.keys(SND).map(k=>`<label style="display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:6px;align-items:center"><b style="font-size:20px">${esc(k)}</b><input type="text" data-k="${esc(k)}" value="${esc(snd(k))}" style="min-height:44px;font-size:16px;width:100%"><button type="button" class="ghost" data-tk="${esc(k)}">Test</button></label>`).join('')}</div>
+   <div class="row" style="justify-content:flex-start;margin-top:8px"><button class="ghost" id="sr0">Standaardklanken terugzetten</button></div></details>
+  <div class="row" style="justify-content:flex-start"><button class="ghost" id="np">Pincode wijzigen</button><button class="ghost" id="cp">Voortgang kopiëren (JSON)</button><button class="ghost" id="rs">Alles wissen</button></div><p id="msg"></p></div>
+ <h2>Methodewijzer</h2><div class="grid">${METHODS.map(m=>`<div class="card"><span class="badge m">${m.method}</span><b>${m.name}${m.from>1?' · vanaf '+LEVELS[m.from-1].avi:''}</b><p style="margin:0">${m.what}</p><p class="muted" style="margin:0;font-size:15px">Waarom: ${m.why}</p></div>`).join('')}</div>
+ <h2>Niveaus (AVI)</h2><div class="panel"><table class="stack"><thead><tr><th>Niveau</th><th>AVI</th><th>Leesleeftijd</th><th>Focus</th></tr></thead><tbody>${LEVELS.map(l=>`<tr><td>${l.n}</td><td>${l.avi}</td><td>${l.age} (${l.grp})</td><td>${l.focus}</td></tr>`).join('')}</tbody></table>
+ <p class="muted" style="font-size:14px">Let op: de voortgang staat alleen op dit apparaat en in deze browser. Inloggen vanaf je eigen telefoon vraagt een online database; dat is de volgende stap.</p></div>`;
+ const g=id=>document.getElementById(id),msg=t=>g('msg').textContent=t;
+ g('bk').onclick=home;
+ g('sl').onchange=e=>{S.level=+e.target.value;save();msg('Niveau aangepast.')};
+ g('sr').oninput=e=>{st.rate=+e.target.value;g('rv').textContent=st.rate;save()};g('sr').onchange=()=>say('Zo klinkt de stem.');
+ app.querySelectorAll('[data-k]').forEach(i=>i.onchange=()=>{const v=i.value.trim().slice(0,20);st.snd=st.snd||{};if(v&&v!==SND[i.dataset.k])st.snd[i.dataset.k]=v;else delete st.snd[i.dataset.k];save()});
+ app.querySelectorAll('[data-tk]').forEach(b=>b.onclick=()=>{const i=app.querySelector(`[data-k="${b.dataset.tk}"]`);say(i.value.trim()||snd(b.dataset.tk),.8)});
+ g('sr0').onclick=()=>{st.snd={};save();app.querySelectorAll('[data-k]').forEach(i=>i.value=SND[i.dataset.k])};
+ const va=()=>{g('va').textContent='Nu actief: '+voiceLabel()};
+ g('se').onchange=e=>{st.engine=e.target.value;ctOff=false;save();va()};
+ g('sc').onchange=e=>{st.cvoice=e.target.value;save()};
+ g('sv').onchange=e=>{st.voiceName=e.target.value;save();pickVoice();va()};
+ g('tv').onclick=()=>{va();say('Hoi! Zo klinkt de stem. De kat zit op het dak.')};
+ g('ss').onchange=e=>{st.size=+e.target.value;save();applyTheme()};
+ g('sf').onchange=e=>{st.flash=+e.target.value;save()};
+ g('sp').onchange=e=>{st.spacing=e.target.checked;save();applyTheme()};
+ app.querySelectorAll('[data-o]').forEach(c=>c.onchange=()=>{st.off=c.checked?st.off.filter(x=>x!==c.dataset.o):st.off.concat(c.dataset.o);save()});
+ g('np').onclick=()=>{st.pin=null;save();pinScreen()};
+ g('cp').onclick=()=>{navigator.clipboard.writeText(JSON.stringify(S,null,1)).then(()=>msg('Gekopieerd.'),()=>msg('Kopiëren lukte niet in deze browser.'))};
+ g('rs').onclick=()=>{const b=g('rs');if(b.dataset.c){S=def();save();setup()}else{b.dataset.c=1;b.textContent='Zeker weten? Klik nog een keer';}}}
+
+/* ---------- START ---------- */
+S.profile?home():setup();
+}
+</script>
+</body>
+</html>
