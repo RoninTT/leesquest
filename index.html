@@ -155,7 +155,6 @@ body.game-race .chip{border-radius:2px;background:#000c;border-left:4px solid va
 body.game-race .card,body.game-race .hero,body.game-race .ex{border-radius:6px}
 body.game-race h1{font-style:italic}
 body.game-race .main{border-radius:4px;background:linear-gradient(90deg,var(--acc),#ff6a3d)}
-@media(prefers-reduced-motion:reduce){.pop,.banner,.part,.slot.placed,.stage.win .targets,.st-match .tgt.ok,.tgt.no{animation-duration:.01s}}
 /* nieuwe methodes, feestthema's, rapport */
 .morf{display:flex;justify-content:center;align-items:center;gap:12px;font-size:calc(40px*var(--sz));font-weight:700;letter-spacing:var(--ls);margin:6px 0 4px}
 .mp{padding:6px 16px;border-radius:12px;background:color-mix(in srgb,var(--ink) 10%,transparent)}.mp.q{border:3px dashed var(--acc2);min-width:2.5em}.plus{color:var(--acc2)}
@@ -178,9 +177,85 @@ canvas.pad{display:block;width:100%;height:190px;touch-action:none;border-radius
 .p-pepernoot,.p-snow{border-radius:50%;width:12px;height:12px}
 body.game-chimney .tile{background:#d6223b;color:#fff;box-shadow:inset 0 -6px 0 #9c1426;border-radius:6px}
 body.game-snow .tile{background:#e9f6ff;color:#0a1b26;border-radius:18px;box-shadow:inset 0 -6px 0 #bcd7e6}
+/* stoere game-look */
+.small{font-size:14px;color:var(--muted)}
+.kick{display:block;font-size:13px;font-weight:800;color:var(--acc2);letter-spacing:.06em}
+.hud .chip{display:inline-flex;flex-direction:column;line-height:1.1;padding:6px 14px;font-size:18px;font-weight:800;border-radius:4px;background:#0009;border-left:3px solid var(--acc);color:#fff}
+.hud .chip small{font-size:11px;font-weight:600;color:var(--muted)}
+.hero2{position:relative;border-radius:14px;overflow:hidden;min-height:clamp(300px,42vw,420px);display:flex;align-items:flex-end;box-shadow:0 20px 50px #0007}
+.hero2 .scene{position:absolute;inset:0;min-height:0}
+.hero2 .shade{position:absolute;inset:0;background:linear-gradient(90deg,#000c 0,#0008 45%,transparent 75%),linear-gradient(0deg,#000a,transparent 50%)}
+.hero2 .over{position:relative;padding:clamp(18px,3vw,34px);max-width:520px;color:#fff;display:grid;gap:6px}
+.hero2 h1{font-size:clamp(40px,7vw,72px);margin:0;color:#fff;text-shadow:0 4px 0 #0006}
+.hero2 .small{color:#ddd}
+.rankrow{display:flex;gap:10px;align-items:center;font-size:18px}
+.lvlno{background:var(--acc);color:#fff;font-weight:800;padding:2px 10px;border-radius:4px;transform:skewX(-10deg)}
+.bar.big{height:12px;max-width:420px;box-shadow:0 0 0 1px #fff3}
+.hero2 .lvl{justify-self:start;margin-top:6px}.hero2 .lvl span{font-weight:600}
+.daily{margin-top:16px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px 22px;border-radius:12px;background:linear-gradient(100deg,color-mix(in srgb,var(--acc) 35%,var(--panel)),var(--panel) 70%);border:1px solid color-mix(in srgb,var(--acc) 60%,transparent);box-shadow:0 0 30px color-mix(in srgb,var(--acc) 25%,transparent)}
+.daily.done{opacity:.7}
+.mcard2 .mname{font-size:19px}
+.mcard2 details{font-size:14px;color:var(--muted)}.mcard2 summary{cursor:pointer;min-height:28px}
+body:not(.game-calm) .card{border-radius:10px;background:linear-gradient(160deg,color-mix(in srgb,var(--panel) 90%,#fff 10%),var(--panel) 60%);border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);box-shadow:0 10px 26px #0005;transition:transform .2s,box-shadow .2s,border-color .2s}
+body:not(.game-calm) .card:not(.lock):hover{transform:translateY(-5px);border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 16px 40px color-mix(in srgb,var(--acc) 30%,transparent)}
+body:not(.game-calm) .main{border-radius:8px;background:linear-gradient(90deg,var(--acc),color-mix(in srgb,var(--acc) 55%,var(--acc2)));box-shadow:0 6px 18px color-mix(in srgb,var(--acc) 35%,transparent);transition:transform .12s,filter .12s}
+body:not(.game-calm) .main:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.12)}
+body:not(.game-calm) .main:active:not(:disabled){transform:scale(.97)}
+body:not(.game-calm) .ex{border-radius:14px;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);box-shadow:0 18px 50px #0007}
+body:not(.game-calm) .ghost{border-radius:8px}
+.pic,.tgt.pic,.opt.pic,.mcard .me{filter:drop-shadow(0 10px 14px #0009)}
+.ex{animation:exIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes exIn{from{opacity:0;transform:translateY(26px) scale(.98)}}
+.flash-ok,.flash-no{position:fixed;inset:0;pointer-events:none;animation:fl .55s ease-out forwards}
+.flash-ok{background:radial-gradient(circle,transparent 30%,color-mix(in srgb,var(--good) 45%,transparent))}
+.flash-no{background:radial-gradient(circle,transparent 35%,#ff2a2a66)}
+@keyframes fl{from{opacity:1}to{opacity:0}}
+.intro{position:fixed;inset:0;display:grid;place-items:center;background:#000a;animation:introBg 1.5s ease forwards}
+.intro>div{display:grid;gap:4px;text-align:center;padding:26px 40px;width:100%;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--acc) 80%,#000) 18%,color-mix(in srgb,var(--acc) 80%,#000) 82%,transparent);transform:skewY(-3deg);animation:introBar 1.5s cubic-bezier(.2,.8,.2,1) forwards}
+.intro b{font:clamp(36px,7vw,70px)/1 var(--tf),Lexend,sans-serif;color:#fff;text-shadow:0 4px 0 #0007}
+.intro small{color:#fff;font-size:16px;opacity:.9}.intro .kick{color:#fff;opacity:.85}
+@keyframes introBg{0%{opacity:0}15%{opacity:1}75%{opacity:1}100%{opacity:0}}
+@keyframes introBar{0%{transform:skewY(-3deg) translateX(-110%)}20%{transform:skewY(-3deg) translateX(0)}75%{transform:skewY(-3deg) translateX(0)}100%{transform:skewY(-3deg) translateX(110%)}}
+.combo{position:fixed;left:50%;top:90px;transform:translateX(-50%);font:clamp(30px,5vw,48px)/1 var(--tf),Lexend,sans-serif;color:var(--acc2);text-shadow:0 0 18px var(--acc),0 4px 0 #000;animation:combo 1s ease-out forwards;white-space:nowrap}
+@keyframes combo{0%{transform:translateX(-50%) scale(2.2);opacity:0}20%{transform:translateX(-50%) scale(1);opacity:1}80%{opacity:1}100%{transform:translateX(-50%) translateY(-30px);opacity:0}}
+.xpc{font:clamp(40px,8vw,72px)/1 var(--tf),Lexend,sans-serif;color:var(--acc2);text-shadow:0 0 20px color-mix(in srgb,var(--acc2) 60%,transparent)}
+body.rm .flick,body.rm .no,body.rm .ex,body.rm .pop,body.rm .banner,body.rm .part,body.rm .slot.placed,body.rm .stage.win .targets,body.rm .st-match .tgt.ok,body.rm .tgt.no,body.rm .intro,body.rm .intro>div,body.rm .combo{animation-duration:.01s!important;animation-iteration-count:1!important}
+/* supercar-hero en race-minigame */
+#smk{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:49}
+.rhero{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 62% 78%,#3a1240 0,#12081c 45%,#050308 75%)}
+.hsm{position:absolute;inset:0;width:100%;height:100%}
+.streaks{position:absolute;left:0;right:0;top:30%;height:45%;opacity:.35;background:repeating-linear-gradient(0deg,transparent 0 22px,#ffffff10 22px 23px,transparent 23px 41px),linear-gradient(90deg,transparent,#2de2e622 40%,#ff2e8822 70%,transparent);animation:streak 1.2s linear infinite}
+@keyframes streak{from{background-position:0 0,0 0}to{background-position:-400px 0,-400px 0}}
+.carwrap{position:absolute;left:62%;bottom:2%;width:min(68%,700px);transform:translateX(-50%)}
+.carbox{position:relative;animation:idle 2.6s ease-in-out infinite}
+.scene .rhero svg,.carbox svg,.carrefl svg{position:static;inset:auto;display:block;width:100%;height:auto;overflow:visible}
+.carrefl{transform:scaleY(-1);margin-top:-6%;opacity:.28;filter:blur(1.5px);-webkit-mask-image:linear-gradient(to top,#000,transparent 55%);mask-image:linear-gradient(to top,#000,transparent 55%)}
+.rhero::after{content:'';position:absolute;left:0;right:0;bottom:0;height:32%;background:linear-gradient(transparent,#0008),repeating-linear-gradient(90deg,transparent 0 60px,#ff2e8810 60px 62px);pointer-events:none}
+@keyframes idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.whl{transform-box:fill-box;transform-origin:center;animation:spin 1s linear infinite}.rhero .whl{animation-duration:.35s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero2.race .shade{background:linear-gradient(90deg,#000d 0,#0009 35%,transparent 60%)}
+.st-race{background:radial-gradient(ellipse at 50% 115%,#ff2e8844,transparent 60%),radial-gradient(ellipse at 15% 0,#2de2e622,transparent 50%),linear-gradient(#07050c,#140a1f 55%,#0b0612);padding-bottom:150px}
+.st-race::after{height:110px;background:linear-gradient(transparent 47%,#ffb238 47% 50%,transparent 50%) 0 0/90px 100%,linear-gradient(#0b0612,#050308);background-repeat:repeat-x}
+.a-car{width:190px;margin-left:-95px;bottom:26px}
+.st-race .tgt{backdrop-filter:blur(2px)}
+body.rm .carbox,body.rm .whl,body.rm .streaks{animation:none}
+/* uitleg, voorlezen, klanken */
+.qh{display:inline-grid;place-items:center;width:26px;height:26px;min-height:26px;padding:0;border-radius:50%;font:700 15px/1 Lexend,sans-serif;background:var(--acc2);color:#111;vertical-align:middle;margin-left:4px;cursor:help;flex:none}
+.qh:hover{filter:brightness(1.15)}
+.w{border-radius:4px;transition:background .15s}.w:hover{background:color-mix(in srgb,var(--acc2) 35%,transparent);cursor:pointer}
+.mwhat{margin:0;font-size:16px}
+.sm{min-height:36px;padding:4px 10px;font-size:14px}
+select.sm{min-height:36px;font-size:14px;padding:4px 8px}
+.rec{background:#e0263b!important;color:#fff!important;animation:flick 1s infinite}
+.spk{width:120px;height:120px;border-radius:50%;margin:6px auto 4px;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--acc) 70%,#fff),var(--acc));color:#fff;box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 60%,transparent),0 14px 30px #0007}
+.spk.ping{animation:ping .9s}
+@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 70%,transparent),0 14px 30px #0007}100%{box-shadow:0 0 0 40px transparent,0 14px 30px #0007}}
+.sndt td{vertical-align:middle}
+details.panel>summary{cursor:pointer;min-height:36px;display:flex;align-items:center;gap:6px}
 @media(max-width:700px){.hero{grid-template-columns:1fr}.heroTxt{padding:4px 18px 20px}.scene{min-height:170px}.read{font-size:calc(42px*var(--sz))}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
-@media(prefers-reduced-motion:reduce){.flick,.no{animation:none}}
+
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -190,26 +265,26 @@ body.game-snow .tile{background:#e9f6ff;color:#0a1b26;border-radius:18px;box-sha
 <script>
 {
 /* ---------- INHOUD ---------- */
-const LEVELS=[
+let LEVELS=[
  {n:1,avi:'AVI Start',age:'± 6 jaar',grp:'begin groep 3',focus:'Korte woorden van 3–4 klanken (kat, boot). Klanken a e i o u, aa ee oo uu oe.'},
  {n:2,avi:'AVI M3',age:'± 6½ jaar',grp:'midden groep 3',focus:'Nieuwe klanken: ui, ei/ij, eu, ou, ie, sch. Korte zinnen.'},
  {n:3,avi:'AVI E3',age:'± 7 jaar',grp:'eind groep 3',focus:'Woorden met medeklinkerclusters (fiets, slang, storm). Eerste lange woorden.'},
  {n:4,avi:'AVI M4',age:'± 7½ jaar',grp:'midden groep 4',focus:'Woorden van 2–4 lettergrepen en korte spannende verhalen.'}
 ];
-const WORDS={
+let WORDS={
  1:[['kat','🐱'],['vis','🐟'],['bus','🚌'],['zon','☀️'],['pet','🧢'],['kip','🐔'],['pen','🖊️'],['sok','🧦'],['bal','⚽'],['maan','🌙'],['boot','⛵'],['been','🦵'],['voet','🦶'],['boek','📖'],['doos','📦'],['vuur','🔥'],['hoed','🎩'],['net','🥅']],
  2:[['huis','🏠'],['muis','🐭'],['ijs','🍦'],['duim','👍'],['deur','🚪'],['zout','🧂'],['schip','🚢'],['kaas','🧀'],['zeep','🧼'],['tien','🔟'],['geit','🐐'],['ui','🧅'],['muur','🧱'],['touw','🪢'],['kei','🪨']],
  3:[['trap','🪜'],['fiets','🚲'],['brug','🌉'],['krant','📰'],['slang','🐍'],['plank','🪵'],['klok','🕐'],['vlag','🚩'],['stoel','🪑'],['tent','⛺'],['worst','🌭'],['fles','🍾'],['draak','🐉'],['slot','🔒'],['spin','🕷️'],['storm','⛈️'],['kroon','👑']],
  4:[['ro-bot','🤖'],['ra-ket','🚀'],['mo-tor','🏍️'],['com-pu-ter','💻'],['mon-ster','👾'],['ba-naan','🍌'],['ka-meel','🐫'],['te-le-foon','📱'],['gi-taar','🎸'],['vul-kaan','🌋'],['zak-lamp','🔦'],['de-tec-ti-ve','🕵️'],['tij-ger','🐯'],['o-li-fant','🐘'],['pi-raat','🏴‍☠️']]
 };
-const SYL={3:[['zak-lamp','🔦'],['ra-ket','🚀'],['ro-bot','🤖'],['mo-tor','🏍️'],['pan-da','🐼'],['ta-fel','🪑'],['ka-mer','🚪']],4:WORDS[4]};
-const RHYME={
+let SYL={3:[['zak-lamp','🔦'],['ra-ket','🚀'],['ro-bot','🤖'],['mo-tor','🏍️'],['pan-da','🐼'],['ta-fel','🪑'],['ka-mer','🚪']],4:WORDS[4]};
+let RHYME={
  1:[['kat','rat','kip','bus'],['vis','mis','vos','boot'],['zon','ton','zak','pet'],['bal','val','bel','kip'],['boek','hoek','boot','bal'],['maan','baan','man','pen'],['pet','net','pot','sok'],['sok','rok','zak','vis']],
  2:[['huis','muis','haas','deur'],['zout','hout','zeep','tien'],['geit','tijd','gaat','kaas'],['kaas','baas','kies','muur'],['tien','zien','teen','ui'],['deur','geur','duur','muis']],
  3:[['trap','klap','trip','fles'],['klok','stok','klap','tent'],['vlag','zag','vlek','spin'],['spin','win','pan','slot'],['slot','pot','sla','fiets'],['storm','vorm','sterk','draak']],
  4:[['raket','pakket','raam','motor'],['vulkaan','orkaan','vulpen','kameel'],['kameel','geheel','kamer','banaan'],['gitaar','sigaar','gieter','robot'],['banaan','vulkaan','banjo','tijger']]
 };
-const TEXTS={
+let TEXTS={
  1:[{t:'ik zit in de bus. de bus is rood.',q:'Waar zit ik?',o:['in de bus','op de boot','in het huis']},
     {t:'de kat zit op het dak. de kat ziet de maan.',q:'Wat ziet de kat?',o:['de maan','de zon','de bal']},
     {t:'tim tikt de bal. de bal gaat in het net!',q:'Waar gaat de bal?',o:['in het net','op het dak','in de doos']}],
@@ -237,31 +312,31 @@ METHODS.push(
  {id:'schrijf',name:'Schrijfstudio',method:'Schrijven en natekenen (Chinese/Japanse aanpak)',what:'Je trekt het woord eerst over en schrijft het daarna uit je hoofd. Dan lees je welk woord je hebt geschreven.',why:'In China en Japan schrijven kinderen elk nieuw teken een paar keer. Met de hand schrijven helpt letters en woorden beter te herkennen.',from:1,n:4},
  {id:'furi',name:'Hulplezen',method:'Ondersteund lezen (Japans furigana-principe)',what:'Boven moeilijke woorden staat eerst een hulpje: de klanken en een plaatje. Daarna lees je dezelfde zin zonder hulp.',why:'Japanse kinderboeken zetten leeshulp boven moeilijke tekens. Die hulp wordt steeds kleiner, tot je het zelf kunt.',from:1,n:2}
 );
-const MORF=[['voet','bal','⚽','Een bal die je met je voet trapt.'],['boom','hut','🛖','Een hut die in een boom zit.'],['zak','lamp','🔦','Een lamp die in je zak past.'],['ijs','beer','🐻‍❄️','Een beer die op het ijs woont.'],['regen','boog','🌈','Een boog in de lucht na de regen.'],['sneeuw','pop','⛄','Een pop gemaakt van sneeuw.'],['tand','borstel','🪥','Een borstel voor je tanden.'],['brand','weer','🚒','Mensen die een brand blussen.'],['school','tas','🎒','Een tas voor school.'],['ruimte','schip','🚀','Een schip dat door de ruimte vliegt.'],['kerst','boom','🎄','Een boom die je met kerst versiert.'],['zon','bloem','🌻','Een bloem die op de zon lijkt.']];
-const MNEMO=[['s','slang','🐍','sok','🧦'],['m','maan','🌙','muis','🐭'],['b','bal','⚽','bus','🚌'],['k','kat','🐱','kip','🐔'],['v','vis','🐟','voet','🦶'],['z','zon','☀️','zeep','🧼'],['p','pet','🧢','pen','🖊️'],['d','doos','📦','deur','🚪'],['r','raket','🚀','robot','🤖'],['l','lamp','💡','leeuw','🦁'],['h','hoed','🎩','huis','🏠'],['g','geit','🐐','gitaar','🎸'],['t','tent','⛺','tijger','🐯'],['n','net','🥅','neus','👃'],['w','wolk','☁️','water','💧'],['f','fiets','🚲','fles','🍾'],['j','jas','🧥','jojo','🪀'],['sch','schip','🚢','school','🏫']];
+let MORF=[['voet','bal','⚽','Een bal die je met je voet trapt.'],['boom','hut','🛖','Een hut die in een boom zit.'],['zak','lamp','🔦','Een lamp die in je zak past.'],['ijs','beer','🐻‍❄️','Een beer die op het ijs woont.'],['regen','boog','🌈','Een boog in de lucht na de regen.'],['sneeuw','pop','⛄','Een pop gemaakt van sneeuw.'],['tand','borstel','🪥','Een borstel voor je tanden.'],['brand','weer','🚒','Mensen die een brand blussen.'],['school','tas','🎒','Een tas voor school.'],['ruimte','schip','🚀','Een schip dat door de ruimte vliegt.'],['kerst','boom','🎄','Een boom die je met kerst versiert.'],['zon','bloem','🌻','Een bloem die op de zon lijkt.']];
+let MNEMO=[['s','slang','🐍','sok','🧦'],['m','maan','🌙','muis','🐭'],['b','bal','⚽','bus','🚌'],['k','kat','🐱','kip','🐔'],['v','vis','🐟','voet','🦶'],['z','zon','☀️','zeep','🧼'],['p','pet','🧢','pen','🖊️'],['d','doos','📦','deur','🚪'],['r','raket','🚀','robot','🤖'],['l','lamp','💡','leeuw','🦁'],['h','hoed','🎩','huis','🏠'],['g','geit','🐐','gitaar','🎸'],['t','tent','⛺','tijger','🐯'],['n','net','🥅','neus','👃'],['w','wolk','☁️','water','💧'],['f','fiets','🚲','fles','🍾'],['j','jas','🧥','jojo','🪀'],['sch','schip','🚢','school','🏫']];
 const MID=Object.fromEntries(METHODS.map(m=>[m.id,m]));
 const THEMES=[
  {id:'neon',game:'race',name:'Neon Kust',tag:'Zonsondergang, palmbomen en snelle wagens. Open-wereld missies door een kuststad.',colors:{bg:'#0b0612',panel:'#1a0f26',ink:'#fff4fb',muted:'#cfa9c9',acc:'#ff2e88',acc2:'#ffb238'},titleFont:'Anton',xpName:'Reputatie',coinName:'Cash',missionWord:'missie',
   ranks:['Nieuwkomer','Koerier','Straatkenner','Wijkbaas','Kustlegende','Icoon van de stad'],
-  places:{fonics:'De Garage',beeld:'Flitspaal',picto:'Billboard Boulevard',rijm:'Radio Neon',bouw:'Bouwplaats',greep:'De Haven',duo:'Penthouse'}},
+  places:{morfo:'Tuning-shop',mnemo:'Graffitimuur',schrijf:'Tattoostudio',furi:'Filmset',fonics:'De Garage',beeld:'Flitspaal',picto:'Billboard Boulevard',rijm:'Radio Neon',bouw:'Bouwplaats',greep:'De Haven',duo:'Penthouse'}},
  {id:'blok',game:'obby',name:'Blokkenrace',tag:'Spring van platform naar platform in een blokkenwereld. Haal elke checkpoint.',colors:{bg:'#0f1626',panel:'#1b2640',ink:'#f2f6ff',muted:'#a9b8d8',acc:'#ff4d4d',acc2:'#3ddc84'},titleFont:'Lilita One',xpName:'Bux-punten',coinName:'Blokjes',missionWord:'obby',
   ranks:['Gast','Springer','Parkour-pro','Obby-baas','Topbouwer','Legende'],
-  places:{fonics:'Obby 1',beeld:'Snelheidsbaan',picto:'Plaatjestoren',rijm:'Rijmtrampoline',bouw:'Bouwstudio',greep:'Lavaparcours',duo:'Verhalenserver'}},
+  places:{morfo:'Bouwkit',mnemo:'Skin-winkel',schrijf:'Tekenserver',furi:'Tutorial-eiland',fonics:'Obby 1',beeld:'Snelheidsbaan',picto:'Plaatjestoren',rijm:'Rijmtrampoline',bouw:'Bouwstudio',greep:'Lavaparcours',duo:'Verhalenserver'}},
  {id:'mijn',game:'mine',name:'Mijnwerk',tag:'Hak blokken, vind diamanten en bouw je eigen wereld, blok voor blok.',colors:{bg:'#17110c',panel:'#2a1f17',ink:'#f6efe4',muted:'#c4b39b',acc:'#62d84e',acc2:'#4fd1e8'},titleFont:'VT323',xpName:'XP',coinName:'Diamanten',missionWord:'expeditie',
   ranks:['Nieuweling','Houthakker','Steenhakker','IJzersmid','Diamantjager','Meesterbouwer'],
-  places:{fonics:'De mijnschacht',beeld:'Grotflits',picto:'Kaartentafel',rijm:'Echo-grot',bouw:'Werkbank',greep:'Diepe mijn',duo:'Kampvuur'}},
+  places:{morfo:'Smeltoven',mnemo:'Runenmuur',schrijf:'Boekenkast',furi:'Bibliotheek',fonics:'De mijnschacht',beeld:'Grotflits',picto:'Kaartentafel',rijm:'Echo-grot',bouw:'Werkbank',greep:'Diepe mijn',duo:'Kampvuur'}},
  {id:'snoep',game:'match',name:'Snoepstorm',tag:'Match het juiste snoepje en maak de zoetste combo’s.',colors:{bg:'#24093a',panel:'#3b1557',ink:'#fff6fb',muted:'#e4bce9',acc:'#ff4fa3',acc2:'#ffd23f'},titleFont:'Lilita One',xpName:'Punten',coinName:'Snoepjes',missionWord:'level',
   ranks:['Snoeper','Matcher','Combomaker','Suikerkoning','Snoepster','Zoetste speler'],
-  places:{fonics:'Lollywoud',beeld:'Kauwgomflits',picto:'Chocoladefabriek',rijm:'Dropdal',bouw:'Taartenbakkerij',greep:'Zuurstokkenrivier',duo:'Snoepkasteel'}},
+  places:{morfo:'Mengfabriek',mnemo:'Lollywinkel',schrijf:'Slagroomspuit',furi:'Snoepboek',fonics:'Lollywoud',beeld:'Kauwgomflits',picto:'Chocoladefabriek',rijm:'Dropdal',bouw:'Taartenbakkerij',greep:'Zuurstokkenrivier',duo:'Snoepkasteel'}},
  {id:'storm',game:'storm',name:'Stormeiland',tag:'Zweef naar het eiland, bouw je fort en blijf de storm voor.',colors:{bg:'#0c1636',panel:'#172a5c',ink:'#f4f8ff',muted:'#a9bce8',acc:'#b44dff',acc2:'#ffd23f'},titleFont:'Bungee',xpName:'XP',coinName:'Munten',missionWord:'ronde',
   ranks:['Landing','Verkenner','Bouwer','Sluipschutter','Kampioen','#1 Overlever'],
-  places:{fonics:'Loot-dorp',beeld:'Snelle stad',picto:'Uitzichttoren',rijm:'Echo-meer',bouw:'Fortbouw',greep:'Stormpad',duo:'Eindcirkel'}},
+  places:{morfo:'Wapensmid',mnemo:'Graffiti-bunker',schrijf:'Kaartenkamer',furi:'Briefingtent',fonics:'Loot-dorp',beeld:'Snelle stad',picto:'Uitzichttoren',rijm:'Echo-meer',bouw:'Fortbouw',greep:'Stormpad',duo:'Eindcirkel'}},
  {id:'crew',game:'crew',name:'Ruimteschip Saboteur',tag:'Doe je taken aan boord en ontmasker de saboteur.',colors:{bg:'#050814',panel:'#111a33',ink:'#eef3ff',muted:'#9fb0d8',acc:'#ff3355',acc2:'#39e6ff'},titleFont:'Orbitron',xpName:'XP',coinName:'Credits',missionWord:'taak',
   ranks:['Rekruut','Monteur','Navigator','Officier','Kapitein','Admiraal'],
-  places:{fonics:'Machinekamer',beeld:'Scanner',picto:'Navigatie',rijm:'Communicatie',bouw:'Bedrading',greep:'Reactor',duo:'Kantine'}},
+  places:{morfo:'Laboratorium',mnemo:'Hologramkamer',schrijf:'Logboek',furi:'Brug',fonics:'Machinekamer',beeld:'Scanner',picto:'Navigatie',rijm:'Communicatie',bouw:'Bedrading',greep:'Reactor',duo:'Kantine'}},
  {id:'raven',game:'raven',name:'Raadsel van Ravenhoek',tag:'Jaren 80, fietsen, walkie-talkies en een geheim lab in het bos.',colors:{bg:'#0c0a0d',panel:'#1f1519',ink:'#f6ece6',muted:'#c4aea4',acc:'#ff3b3b',acc2:'#ffc53d'},titleFont:'Special Elite',xpName:'Bewijs',coinName:'Munten',missionWord:'zaak',
   ranks:['Fietser','Speurder','Seinmeester','Codekraker','Poortwachter','Held van Ravenhoek'],
-  places:{fonics:'De kelder',beeld:'Knipperlichten',picto:'Het prikbord',rijm:'Walkie-talkie',bouw:'De schuur',greep:'Het lab',duo:'De boomhut'}},
+  places:{morfo:'De werkplaats',mnemo:'Het codeboek',schrijf:'Het dagboek',furi:'De bibliotheek',fonics:'De kelder',beeld:'Knipperlichten',picto:'Het prikbord',rijm:'Walkie-talkie',bouw:'De schuur',greep:'Het lab',duo:'De boomhut'}},
  {id:'rustig',game:'calm',name:'Rustig',tag:'Weinig prikkels en zachte kleuren, voor als het even te veel is.',colors:{bg:'#f2f5f1',panel:'#ffffff',ink:'#1d2a24',muted:'#56645d',acc:'#2f6f8f',acc2:'#e0a43a'},titleFont:'Fredoka',xpName:'XP',coinName:'Munten',missionWord:'missie',
   ranks:['Starter','Lezer','Doorzetter','Kenner','Kampioen','Meester'],places:{}}
 ];
@@ -284,17 +359,58 @@ const ACTIN={
 };
 const robot=c=>`<rect x="23.5" y="0" width="3" height="10" fill="#9aa6c4"/><circle cx="25" cy="2" r="3" fill="${c}"/><circle cx="25" cy="22" r="14" fill="${c}"/><rect x="14" y="17" width="22" height="9" rx="4" fill="#0b1020"/><circle cx="20" cy="21.5" r="2.2" fill="#39e6ff"/><circle cx="30" cy="21.5" r="2.2" fill="#39e6ff"/><rect x="11" y="34" width="28" height="20" rx="6" fill="${c}"/><rect x="13" y="54" width="9" height="6" fill="#333"/><rect x="28" y="54" width="9" height="6" fill="#333"/>`;
 const svgA=(n,a='')=>`<svg viewBox="${VB[n]}" ${a}>${n==='robot'?robot('#39e6ff'):ACTIN[n]}</svg>`;
+/* ---------- SUPERCAR & ROOK ---------- */
+VB.car='0 0 600 220';
+const wheel=(cx)=>`<g><circle cx="${cx}" cy="168" r="44" fill="#07070b"/><circle cx="${cx}" cy="168" r="34" fill="url(#rim)"/>
+ <g class="whl">${[0,60,120,180,240,300].map(a=>`<rect x="${cx-3}" y="140" width="6" height="28" rx="3" fill="#1a1a22" transform="rotate(${a} ${cx} 168)"/>`).join('')}<circle cx="${cx}" cy="168" r="30" fill="none" stroke="#2de2e6" stroke-width="2" opacity=".8"/></g>
+ <path d="M${cx-22} 146 a30 30 0 0 1 30 -8" stroke="#ff7a1a" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="${cx}" cy="168" r="7" fill="#d8d8e0"/></g>`;
+ACTIN.car=`<defs>
+ <linearGradient id="cbody" x1="0" x2="1"><stop offset="0" stop-color="#ff7a1a"/><stop offset=".45" stop-color="#ff2e88"/><stop offset="1" stop-color="#7a2bff"/></linearGradient>
+ <linearGradient id="cshine" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="cglass" x1="0" x2="1"><stop offset="0" stop-color="#0b0b18"/><stop offset=".6" stop-color="#1a2a5a"/><stop offset="1" stop-color="#2de2e6" stop-opacity=".8"/></linearGradient>
+ <radialGradient id="rim"><stop offset="0" stop-color="#ececf4"/><stop offset=".7" stop-color="#8a8a98"/><stop offset="1" stop-color="#3a3a46"/></radialGradient>
+ <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+ <ellipse cx="300" cy="206" rx="270" ry="12" fill="#000" opacity=".55"/>
+ <path d="M30 152 C30 134 60 126 110 120 L214 108 C256 82 304 72 360 72 C412 74 452 88 486 106 L556 116 C582 120 594 132 594 146 L594 160 C594 167 588 170 580 170 L44 170 C36 170 30 164 30 152Z" fill="url(#cbody)"/><path d="M96 170 a52 52 0 0 1 100 0 M420 170 a52 52 0 0 1 100 0" fill="#0b0610"/>
+ <path d="M30 152 C30 134 60 126 110 120 L214 108 C256 82 304 72 360 72 C412 74 452 88 486 106 L556 116 C582 120 594 132 594 140 L30 140Z" fill="url(#cshine)"/>
+ <path d="M230 108 C264 88 306 80 354 80 C396 82 426 92 452 106 Z" fill="url(#cglass)"/><path d="M304 82 L296 108" stroke="#ff2e88" stroke-width="3"/>
+ <path d="M14 110 L98 114 L102 122 L18 120 Z" fill="#14141c"/><rect x="40" y="112" width="10" height="16" fill="#14141c"/>
+ <path d="M250 144 L420 140 L404 156 L262 158 Z" fill="#0b0b12" opacity=".85"/>
+ <path d="M60 156 L566 152" stroke="#2de2e6" stroke-width="3" filter="url(#glow)" opacity=".9"/>
+ <path d="M552 122 L594 134 L590 140 L552 132Z" fill="#fff6c8" filter="url(#glow)"/><path d="M32 138 L60 134 L60 142 L32 146Z" fill="#ff1f3d" filter="url(#glow)"/>
+ ${wheel(146)}${wheel(470)}`;
+const carSVG=(a='')=>`<svg viewBox="${VB.car}" ${a}>${ACTIN.car}</svg>`;
+/* rook-motor: gekleurde rookwolken op een canvas */
+const SMOKE={warm:['255,122,26','255,46,136','255,190,60'],cool:['45,226,230','90,140,255','160,80,255'],mix:['255,122,26','255,46,136','45,226,230','160,80,255'],grey:['170,170,180','120,120,130']};
+function smokeEngine(cv){const ctx=cv.getContext('2d');let P=[],raf=0,W=0,H=0;
+ const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)};size();
+ const loop=()=>{if(!cv.isConnected){P=[];return}ctx.clearRect(0,0,W,H);
+  P=P.filter(p=>p.l<p.m);for(const p of P){p.l++;p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985-.02;p.r+=p.g;const k=p.l/p.m,a=p.a*(k<.15?k/.15:1-(k-.15)/.85);
+   ctx.globalCompositeOperation=p.add?'lighter':'source-over';const gr=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);gr.addColorStop(0,`rgba(${p.c},${a})`);gr.addColorStop(1,`rgba(${p.c},0)`);ctx.fillStyle=gr;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()}
+  if(P.length||e.keep)raf=requestAnimationFrame(loop);else raf=0};
+ const e={keep:false,size,
+  puff(x,y,o={}){if(rm())return;const cs=SMOKE[o.c||'mix'],n=o.n||14;for(let i=0;i<n;i++){const ang=(o.dir??-Math.PI/2)+(Math.random()-.5)*(o.spread??Math.PI*2),sp=(o.v??2)*(0.4+Math.random());
+   P.push({x:x+(Math.random()-.5)*(o.jx||10),y:y+(Math.random()-.5)*(o.jy||10),vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,r:(o.r||14)*(0.6+Math.random()*.8),g:o.g||.9,l:0,m:(o.life||70)*(0.7+Math.random()*.6),a:o.a||.5,c:cs[Math.floor(Math.random()*cs.length)],add:o.c!=='grey'})}
+   if(P.length>900)P=P.slice(-900);if(!raf)raf=requestAnimationFrame(loop)}};
+ return e}
+let SM=null;
+const fxSmoke=()=>{let cv=document.getElementById('smk');if(!cv){cv=document.createElement('canvas');cv.id='smk';document.body.appendChild(cv);SM=null}if(!SM){SM=smokeEngine(cv);addEventListener('resize',()=>SM&&SM.size())}return SM};
+function heroRace(){return `<div class="rhero"><canvas class="hsm"></canvas><div class="streaks"></div><div class="carwrap"><div class="carbox">${carSVG('class="bigcar"')}</div><div class="carrefl">${carSVG('aria-hidden="true"')}</div></div></div>`}
+function startHeroSmoke(root){const cv=root&&root.querySelector('.hsm');if(!cv||rm())return;const e=smokeEngine(cv);e.keep=true;let t=0;
+ const tick=()=>{if(!cv.isConnected)return;const r=cv.getBoundingClientRect(),cx=r.width*.5,cy=r.height*.72;t++;
+  if(t%3===0){e.puff(r.width*.36,cy,{c:'warm',n:2,dir:Math.PI,spread:1,v:1.6,r:44,g:1.3,life:130,a:.2,jy:46});e.puff(r.width*.9,cy-10,{c:'cool',n:2,dir:-.4,spread:1,v:1.3,r:44,g:1.3,life:130,a:.17,jy:46})}
+  setTimeout(()=>requestAnimationFrame(tick),33)};tick()}
 const RANK_XP=[0,100,300,700,1200,2000];
 const BADGES={eerste:'Eerste missie',perfect:'Foutloze missie',alles:'Alle methoden geprobeerd',niveau:'Niveau omhoog',streak3:'3 dagen op rij',xp500:'500 XP'};
-const GR=['sch','aa','ee','oo','uu','oe','eu','ui','ei','ij','ou','au','ie','ch','ng'];
-const SND={b:'buh',d:'duh',k:'kuh',c:'kuh',p:'puh',t:'tuh',j:'juh',w:'wuh',h:'huh',g:'guh',ch:'guh',m:'muh',n:'nuh',s:'suh',f:'fuh',v:'vuh',z:'zuh',l:'luh',r:'ruh',ng:'ung',sch:'schuh',x:'kus',a:'ah',e:'eh',i:'ih',o:'oh',u:'uh',aa:'aa',ee:'ee',oo:'oo',uu:'uu',oe:'oe',eu:'eu',ui:'ui',ei:'ei',ij:'ei',ou:'ou',au:'au',ie:'ie'};
+let GR=['sch','aa','ee','oo','uu','oe','eu','ui','ei','ij','ou','au','ie','ch','ng'];
+let SND={b:'buh',d:'duh',k:'kuh',c:'kuh',p:'puh',t:'tuh',j:'juh',w:'wuh',h:'huh',g:'guh',ch:'guh',m:'muh',n:'nuh',s:'suh',f:'fuh',v:'vuh',z:'zuh',l:'luh',r:'ruh',ng:'ung',sch:'schuh',x:'kus',a:'ah',e:'eh',i:'ih',o:'oh',u:'uh',aa:'aa',ee:'ee',oo:'oo',uu:'uu',oe:'oe',eu:'eu',ui:'ui',ei:'ei',ij:'ei',ou:'ou',au:'au',ie:'ie'};
 const snd=x=>(S.settings.snd&&S.settings.snd[x])||SND[x]||x;
 const EXAMPLE={name:'Mijn Thema',game:'race',colors:{bg:'#0b2230',panel:'#123447',ink:'#eefaff',muted:'#9cc4d6',acc:'#ff7a2f',acc2:'#3cf0ff'},titleFont:'Anton',xpName:'Punten',coinName:'Munten',missionWord:'level',ranks:['Rookie','Pro','Expert','Master','Legend','GOAT'],places:{fonics:'Level 1',beeld:'Level 2'}};
 
 /* ---------- OPSLAG ---------- */
 const LS='leesquest.v1';
 const def=()=>({profile:null,theme:'neon',custom:[],level:1,xp:0,coins:0,streak:{last:null,count:0},stats:{},levelStats:{},sessions:[],badges:[],
- settings:{pin:null,rate:.85,size:1,spacing:true,flash:1500,off:[],snd:{},engine:'auto',cvoice:'rounded',voiceName:''}});
+ settings:{pin:null,rate:.85,size:1,spacing:true,flash:1500,off:[],snd:{},anim:'on',sfx:true,engine:'auto',cvoice:'rounded',voiceName:''}});
 let S=def();
 try{const j=JSON.parse(localStorage.getItem(LS)||'null');if(j)S=Object.assign(def(),j,{settings:Object.assign(def().settings,j.settings||{})})}catch(e){}
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}if(typeof kidPush==='function')kidPush()};
@@ -308,7 +424,7 @@ const pad=n=>String(n).padStart(2,'0');
 const dstr=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const today=()=>dstr(new Date());
 const graph=w=>{w=w.toLowerCase();const o=[];let i=0;while(i<w.length){const g=GR.find(g=>w.startsWith(g,i));if(g){o.push(g);i+=g.length}else{o.push(w[i]);i++}}return o};
-const rime=w=>(w.match(/(aa|ee|oo|uu|oe|eu|ui|ei|ij|ou|au|ie|[aeiou])[^aeiou]*$/)||[w])[0];
+const rime=w=>(w.match(LANG()==='en'?/(ai|ee|oa|oo|ou|ow|oi|igh|[aeiouy])[^aeiouy]*$/:/(aa|ee|oo|uu|oe|eu|ui|ei|ij|ou|au|ie|[aeiou])[^aeiou]*$/)||[w])[0];
 const words=l=>WORDS[l].map(([r,e])=>({w:r.replace(/-/g,''),syl:r.split('-'),e}));
 const T=()=>THEMES.concat(S.custom).find(t=>t.id===S.theme)||THEMES[0];
 const LV=()=>LEVELS[S.level-1];
@@ -318,21 +434,21 @@ const pct=(a,b)=>b?Math.round(a/b*100):0;
 /* ---------- SPRAAK ---------- */
 /* Eerst de natuurlijke Claude-stem in het Nederlands; anders de beste Nederlandse stem van het apparaat. */
 let voice=null,nlVoices=[],qid=0,CT=null,ctOff=false,lineCb=null;
-const QUAL=v=>(/natural|neural|online|premium|enhanced|google/i.test(v.name)?4:0)+(/^nl[-_]NL/i.test(v.lang)?2:0)+(v.localService?0:1);
-const pickVoice=()=>{try{nlVoices=speechSynthesis.getVoices().filter(x=>/^nl/i.test(x.lang)).sort((a,b)=>QUAL(b)-QUAL(a));
+const QUAL=v=>(/natural|neural|online|premium|enhanced|google/i.test(v.name)?4:0)+(/^(nl[-_]NL|en[-_]GB)/i.test(v.lang)?2:0)+(v.localService?0:1);
+const pickVoice=()=>{try{nlVoices=speechSynthesis.getVoices().filter(x=>x.lang.toLowerCase().startsWith(LANG())).sort((a,b)=>QUAL(b)-QUAL(a));
  voice=nlVoices.find(v=>v.name===S.settings.voiceName)||nlVoices[0]||null}catch(e){}};
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 try{if(window.claude&&window.claude.use)window.claude.use('tts').then(t=>{CT=t;if(t){t.onLine(({id})=>{lineCb&&lineCb(id)})}}).catch(()=>{})}catch(e){}
 const GOOD=v=>!!v&&/natural|neural|online|premium|enhanced|verbeterd|google/i.test(v.name);
 const useClaude=()=>{if(!CT||ctOff)return false;const e=S.settings.engine;if(e==='claude')return true;if(e==='device')return false;return !GOOD(voice)};
-const voiceLabel=()=>useClaude()?'Claude-stem (in het Nederlands)':voice?`Apparaatstem: ${voice.name}${GOOD(voice)?' (natuurlijke stem)':' (eenvoudige stem, kan robotachtig klinken)'}`:'Geen Nederlandse stem op dit apparaat. Je hoort nu een Engelse stem die Nederlands probeert te lezen.';
+const voiceLabel=()=>useClaude()?tx('Claude-stem','Claude voice'):voice?`${tx('Apparaatstem','Device voice')}: ${voice.name}${GOOD(voice)?tx(' (natuurlijke stem)',' (natural voice)'):tx(' (eenvoudige stem, kan robotachtig klinken)',' (basic voice, may sound robotic)')}`:tx('Geen Nederlandse stem op dit apparaat. Gebruik Microsoft Edge.','No English voice on this device. Use Microsoft Edge.');
 const crate=r=>Math.max(.7,Math.min(1.5,(r||S.settings.rate)+.1));
 const ctFail=e=>{const c=e&&e.code;if(c==='not_granted'||c==='unavailable'||c==='rate_limited'){if(c!=='rate_limited')ctOff=true;return true}return false};
-const utt=(t,rate)=>{const u=new SpeechSynthesisUtterance(t);u.lang='nl-NL';if(voice)u.voice=voice;u.rate=rate||S.settings.rate;return u};
+const utt=(t,rate)=>{const u=new SpeechSynthesisUtterance(t);u.lang=LANG()==='en'?'en-GB':'nl-NL';if(voice)u.voice=voice;u.rate=rate||S.settings.rate;return u};
 function devSay(t,rate){try{speechSynthesis.cancel();if(t)speechSynthesis.speak(utt(t,rate))}catch(e){}}
 function say(t,rate){const id=++qid;lineCb=null;
  if(useClaude()){if(!t){try{CT.stop()}catch(e){}return}
-  CT.speak([{text:t,voice:S.settings.cvoice||'rounded',language:'nl'}],{rate:crate(rate)}).catch(e=>{if(id===qid&&ctFail(e))devSay(t,rate)});return}
+  CT.speak([{text:t,voice:S.settings.cvoice||'rounded',language:LANG()}],{rate:crate(rate)}).catch(e=>{if(id===qid&&ctFail(e))devSay(t,rate)});return}
  devSay(t,rate)}
 function devList(list,onItem,onEnd,rate,id){try{speechSynthesis.cancel()}catch(e){}
  const next=i=>{if(id!==qid)return;if(i>=list.length){onEnd&&onEnd();return}
@@ -340,7 +456,7 @@ function devList(list,onItem,onEnd,rate,id){try{speechSynthesis.cancel()}catch(e
  next(0)}
 function sayList(list,onItem,onEnd,rate){const id=++qid;
  if(useClaude()){lineCb=lid=>{if(id===qid&&onItem)onItem(+String(lid).slice(1))};
-  CT.speak(list.map((text,i)=>({text,id:'w'+i,voice:S.settings.cvoice||'rounded',language:'nl'})),{rate:crate(rate)})
+  CT.speak(list.map((text,i)=>({text,id:'w'+i,voice:S.settings.cvoice||'rounded',language:LANG()})),{rate:crate(rate)})
    .then(()=>{if(id===qid){lineCb=null;onEnd&&onEnd()}})
    .catch(e=>{if(id!==qid)return;lineCb=null;if(ctFail(e))devList(list,onItem,onEnd,rate,id);else onEnd&&onEnd()});return}
  devList(list,onItem,onEnd,rate,id)}
@@ -350,7 +466,7 @@ function applyTheme(){const t=T(),r=document.documentElement.style;
  for(const[k,v]of Object.entries(t.colors))r.setProperty('--'+k,v);
  r.setProperty('--tf',`'${t.titleFont||'Lexend'}'`);
  r.setProperty('--sz',S.settings.size);r.setProperty('--ls',S.settings.spacing?'.08em':'0');
- document.body.className='game-'+(t.game||'calm');}
+ document.body.className='game-'+(t.game||'calm')+(rm()?' rm':'');}
 function scene(t,k=''){const c=t.colors,u=t.id+k,W='<svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">';
  if(t.id==='neon'){const B=[[0,95,60],[64,60,48],[116,120,70],[190,75,46],[240,140,62],[306,88,50],[600,110,56],[660,150,70],[734,85,66]];
   const win=B.map(([x,h,w],i)=>{let s='';for(let yy=210-h+12;yy<200;yy+=16)for(let xx=x+8;xx<x+w-10;xx+=14)if((xx+yy+i)%3)s+=`<rect x="${xx}" y="${yy}" width="6" height="8" fill="#ffb238" opacity=".5"/>`;return s}).join('');
@@ -414,62 +530,28 @@ const rankIdx=()=>{let i=0;RANK_XP.forEach((x,j)=>{if(S.xp>=x)i=j});return i};
 function award(id){if(!S.badges.includes(id)){S.badges.push(id);return true}return false}
 
 /* ---------- SCHERMEN ---------- */
-function home(){applyTheme();const t=T(),L=LV(),ri=rankIdx(),nxt=RANK_XP[ri+1];
- const prog=nxt?pct(S.xp-RANK_XP[ri],nxt-RANK_XP[ri]):100;
- const ls=S.levelStats[S.level]||{first:0};
- app.innerHTML=`<header class="top"><span class="logo">LeesQuest</span>
-  <div class="chips"><span class="chip">${S.xp} ${esc(t.xpName)}</span><span class="chip">${S.coins} ${esc(t.coinName)}</span><span class="chip">${S.streak.count} dag(en) op rij</span></div>
-  <div class="row"><button class="ghost" id="bT">Thema</button><button class="ghost" id="bP">Ouders</button>${KID?'<button class="ghost" id="bO">Uitloggen</button>':''}</div></header>
- <section class="hero"><div class="scene">${scene(t)}</div><div class="heroTxt">
-  <h1>Hoi ${esc(S.profile.name)}!</h1><p style="margin:0 0 6px">Rang: <b>${esc((t.ranks||[])[ri]||'Rang '+(ri+1))}</b>${nxt?` · nog ${nxt-S.xp} ${esc(t.xpName)} tot de volgende`:''}</p>
-  <div class="bar"><i style="width:${prog}%"></i></div>
-  <div class="lvl">Niveau ${L.n} · ${L.avi}</div>
-  <p class="muted" style="margin:4px 0">Leesniveau ${L.age} (${L.grp}). ${esc(L.focus)}</p>
-  ${S.level<4?`<p class="muted" style="margin:0;font-size:15px">Volgend niveau: ${Math.min(ls.first,25)}/25 woorden in één keer goed</p>`:''}</div></section>
- ${[10,11].includes(new Date().getMonth())&&!['sint','kerst'].includes(S.theme)?`<div class="panel row" style="justify-content:flex-start"><b>Feestthema's:</b><button class="main" data-ft="sint">Pakjesavond (Sinterklaas)</button><button class="main" data-ft="kerst">Kerstnacht</button></div>`:''}
- <h2>Kies je ${esc(t.missionWord||'missie')}</h2>
- <div class="grid">${METHODS.filter(m=>!S.settings.off.includes(m.id)).map(m=>{const lock=S.level<m.from,st=S.stats[m.id];
-  return `<article class="card ${lock?'lock':''}"><div class="place">${esc(place(t,m))}</div><b>${m.name}</b>
-   <div><span class="badge m">Methode: ${m.method}</span><span class="badge">Niveau: ${lock?'vanaf '+LEVELS[m.from-1].avi:L.avi}</span></div>
-   <p class="muted" style="margin:0;font-size:15px">${m.what}</p>${st?`<p style="margin:0;font-size:14px">${pct(st.first,st.tries)}% in één keer goed</p>`:''}
-   <button class="main go" data-m="${m.id}" ${lock?'disabled':''}>${lock?'Nog op slot':'Start'}</button></article>`}).join('')}</div>
- ${S.badges.length?`<h2>Badges</h2><div class="chips">${S.badges.map(b=>`<span class="chip">★ ${BADGES[b]}</span>`).join('')}</div>`:''}`;
- app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>start(b.dataset.m));
- document.getElementById('bT').onclick=themePanel;app.querySelectorAll('[data-ft]').forEach(x=>x.onclick=()=>{S.theme=x.dataset.ft;save();home()});if(KID)document.getElementById('bO').onclick=()=>kidLogout();document.getElementById('bP').onclick=pinScreen;}
-
-function setup(){applyTheme();
- app.innerHTML=`<section class="hero"><div class="scene">${scene(T())}</div><div class="heroTxt"><h1>Welkom bij LeesQuest</h1>
-  <p>Lezen leren met missies, punten en je eigen thema. Zonder tijdsdruk, met spraak en plaatjes.</p>
-  <form id="f" class="set"><label>Naam van de speler<input type="text" id="nm" maxlength="20" required autocomplete="off"></label>
-  <label>Startniveau<select id="lv">${LEVELS.map(l=>`<option value="${l.n}">Niveau ${l.n} · ${l.avi} (${l.age})</option>`).join('')}</select></label>
-  <p class="muted" style="margin:0;font-size:15px">Twijfel je? Begin bij niveau 1. Het gaat vanzelf omhoog als het goed gaat.</p>
-  <button class="main">Start</button></form></div></section>`;
- document.getElementById('f').onsubmit=e=>{e.preventDefault();S.profile={name:document.getElementById('nm').value.trim()||'Speler'};S.level=+document.getElementById('lv').value;save();home()}}
-
+function dailyId(){const av=METHODS.filter(m=>m.from<=S.level&&!S.settings.off.includes(m.id));if(!av.length)return null;const d=today().split('-').join('');return av[(+d)%av.length].id}
+/* ---------- GELUID & EFFECTEN ---------- */
+let AC=null;
+const ac=()=>{try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}};
+function tone(f,d,type='square',v=.05,slide=0,delay=0){if(S.settings.sfx===false)return;const a=ac();if(!a)return;try{const t0=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(40,f+slide),t0+d);g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+d+.03)}catch(e){}}
+function whoosh(d=.35,v=.07){if(S.settings.sfx===false)return;const a=ac();if(!a)return;try{const n=a.createBuffer(1,a.sampleRate*d,a.sampleRate),ch=n.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=(Math.random()*2-1)*(1-i/ch.length);const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=n;f.type='bandpass';f.frequency.setValueAtTime(400,a.currentTime);f.frequency.exponentialRampToValueAtTime(2400,a.currentTime+d);g.gain.value=v;s.connect(f);f.connect(g);g.connect(a.destination);s.start()}catch(e){}}
+function sfx(k,n=0){if(k==='tap')tone(520,.06,'triangle',.04);
+ if(k==='go')whoosh(.3,.06);
+ if(k==='ok'){const b=1+Math.min(n,6)*.06;tone(660*b,.1,'square',.045);tone(990*b,.22,'square',.045,0,.08)}
+ if(k==='no')tone(190,.32,'sawtooth',.05,-90);
+ if(k==='win')[523,659,784,1047,1319].forEach((f,i)=>tone(f,.22,'square',.04,0,i*.09));
+ if(k==='lvl')[392,523,659,784,1047].forEach((f,i)=>tone(f,.3,'sawtooth',.035,0,i*.12))}
+const rm=()=>{const a=S.settings.anim||'on';if(a==='off')return true;if(a==='on')return false;try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+function flash(kind){if(rm())return;const d=document.createElement('div');d.className='flash-'+kind;fxl().appendChild(d);setTimeout(()=>d.remove(),600)}
+function shake(){if(rm())return;const w=document.querySelector('.ex')||app;if(w.animate)w.animate([{transform:'translateX(0)'},{transform:'translateX(-12px) rotate(-.4deg)'},{transform:'translateX(10px) rotate(.4deg)'},{transform:'translateX(-6px)'},{transform:'translateX(0)'}],{duration:380})}
 /* ---------- MISSIE ---------- */
 let M=null;
-function items(m,l){if(m.id==='morfo')return pick(MORF,m.n);if(m.id==='mnemo')return pick(MNEMO,m.n);if(m.id==='furi')return pick(TEXTS[l],m.n);if(m.id==='rijm')return pick(RHYME[l],m.n);if(m.id==='greep')return pick(SYL[l>=4?4:3],m.n);if(m.id==='duo')return pick(TEXTS[l],m.n);return pick(words(l),m.n)}
-function start(id){const m=MID[id];M={m,items:items(m,S.level),i:0,res:[],xp:0,level:S.level};item()}
+function items(m,l){if(m.id==='klank')return pick(soundPool(l),m.n);if(m.id==='morfo')return pick(MORF,m.n);if(m.id==='mnemo')return pick(MNEMO,m.n);if(m.id==='furi')return pick(TEXTS[l],m.n);if(m.id==='rijm')return pick(RHYME[l],m.n);if(m.id==='greep')return pick(SYL[l>=4?4:3],m.n);if(m.id==='duo')return pick(TEXTS[l],m.n);return pick(words(l),m.n)}
+function start(id,daily){const m=MID[id];M={m,items:items(m,S.level),i:0,res:[],xp:0,level:S.level,daily:!!daily,combo:0};item();intro(place(T(),m),m.method,M.items.length)}
 function others(it,n){return pick(words(M.level).filter(x=>x.w!==it.w),n)}
-function item(){const t=T(),m=M.m,L=LEVELS[M.level-1];
- app.innerHTML=`<header class="top"><button class="ghost" id="stop">← Stoppen</button>
-  <div class="dots">${M.items.map((_,i)=>`<i class="${M.res[i]?{first:'d1',second:'d2',fail:'d3'}[M.res[i]]:''} ${i===M.i?'now':''}"></i>`).join('')}</div></header>
- <div class="ttl" style="font-size:28px;color:var(--acc)">${esc(place(t,m))}: ${m.name}</div>
- <div><span class="badge m">Methode: ${m.method}</span><span class="badge">Niveau ${L.n} · ${L.avi} (${L.age})</span></div>
- <section class="ex"><div id="ex"></div><div class="fb" id="fb" aria-live="polite"></div></section>`;
- document.getElementById('stop').onclick=()=>{say('');home()};
- R[m.id](M.items[M.i],document.getElementById('ex'));}
 const fbEl=()=>document.getElementById('fb');
-const PRAISE=['Top!','Strak gelezen!','Yes, goed!','Lekker bezig!','Knap!'];
-function done(res,shown){M.res[M.i]=res;const gain=res==='first'?10:res==='second'?5:2;M.xp+=gain;
- const st=S.stats[M.m.id]||(S.stats[M.m.id]={tries:0,first:0,second:0,fail:0,last:null});st.tries++;st[res]++;st.last=today();st.hist=(st.hist||[]).concat(res==='first'?1:0).slice(-30);
- const ls=S.levelStats[M.level]||(S.levelStats[M.level]={tries:0,first:0,recent:[]});ls.tries++;if(res==='first')ls.first++;ls.recent=ls.recent.concat(res==='first'?1:0).slice(-20);
- S.xp+=gain;S.coins+=res==='first'?3:1;save();
- const msg=res==='fail'?`Het goede antwoord was: <b>${esc(shown)}</b>. Volgende keer lukt het!`:`${esc(rnd(GM().ok))} +${gain} ${esc(T().xpName)}`;
- fbEl().innerHTML=`<p style="margin:0 0 10px">${msg}</p><button class="main" id="nx">${M.i<M.items.length-1?'Volgende →':'Klaar!'}</button>`;
- const nx=document.getElementById('nx');nx.focus();nx.onclick=()=>{M.i++;M.i<M.items.length?item():result()}}
 /* ---------- MINIGAMES ---------- */
-const RM=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}})();
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const GM=()=>GAMES[T().game]||GAMES.calm;
@@ -494,15 +576,16 @@ Object.assign(ACTIN,{
  snowball:`<circle cx="20" cy="20" r="17" fill="#fff"/><circle cx="26" cy="26" r="14" fill="#dbe9f2" opacity=".7"/><circle cx="14" cy="13" r="5" fill="#fff"/>`
 });
 Object.assign(FXC,{pepernoot:['#9a5b2c','#c47a3c','#7a4421','#f2c14e'],snow:['#ffffff','#dff3ff','#bfe6ff']});
-function burst(x,y,kind,n=18){if(RM)return;const cs=FXC[kind]||FXC.soft;
+function burst(x,y,kind,n=18){if(rm())return;const cs=FXC[kind]||FXC.soft;
  for(let i=0;i<n;i++){const d=document.createElement('div');d.className='part p-'+kind;const a=Math.random()*Math.PI*2,r=60+Math.random()*110;
   d.style.cssText=`left:${x}px;top:${y}px;background:${cs[i%cs.length]};--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r-40}px;--r:${Math.random()*540-270}deg`;
   fxl().appendChild(d);setTimeout(()=>d.remove(),1000)}}
 function banner(text){const d=document.createElement('div');d.className='banner';d.innerHTML=`<span>${esc(text)}</span>`;fxl().appendChild(d);setTimeout(()=>d.remove(),2300)}
 const mid=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2,r]};
-function moveActor(a,b,mode){if(!a||RM||mode==='none'||!a.animate)return Promise.resolve();
+function trail(a,d,f){const sm=fxSmoke(),t0=performance.now();const tk=()=>{if(!a.isConnected||performance.now()-t0>d+150)return;const r=a.getBoundingClientRect();sm.puff(f>0?r.left+r.width*.22:r.right-r.width*.22,r.bottom-8,{c:'mix',n:3,dir:f>0?Math.PI:0,spread:1.2,v:1.8,r:16,g:1.2,life:60,a:.45,jx:8,jy:4});setTimeout(tk,30)};tk()}
+function moveActor(a,b,mode){if(!a||rm()||mode==='none'||!a.animate)return Promise.resolve();
  const br=b.getBoundingClientRect(),ar=a.getBoundingClientRect(),dx=br.left+br.width/2-(ar.left+ar.width/2),cy=br.top+br.height/2-(ar.top+ar.height/2);let k,d=650;
- if(mode==='drive'){const f=dx<0?-1:1;k=[{transform:`translate(0,0) scaleX(${f})`},{transform:`translate(${dx*.15}px,-4px) scaleX(${f})`,offset:.2},{transform:`translate(${dx}px,0) scaleX(${f})`}];d=600}
+ if(mode==='drive'){const f=dx<0?-1:1;k=[{transform:`translate(0,0) scaleX(${f}) rotate(0)`},{transform:`translate(${dx*.25}px,-6px) scaleX(${f}) rotate(-4deg)`,offset:.25},{transform:`translate(${dx*.85}px,0) scaleX(${f}) rotate(3deg)`,offset:.8},{transform:`translate(${dx}px,0) scaleX(${f}) rotate(0)`}];d=750;trail(a,d,f)}
  else if(mode==='jump'){const dy=br.top+10-ar.bottom;k=[{transform:'translate(0,0)'},{transform:`translate(${dx/2}px,${Math.min(dy,0)-80}px)`,offset:.5},{transform:`translate(${dx}px,${dy}px)`}]}
  else if(mode==='swing'){k=[{transform:'translate(0,0) rotate(0)'},{transform:`translate(${dx}px,${cy}px) rotate(0)`,offset:.5},{transform:`translate(${dx}px,${cy}px) rotate(-60deg)`,offset:.75},{transform:`translate(${dx}px,${cy}px) rotate(25deg)`}];d=850}
  else if(mode==='drop'){const dy=br.top-ar.bottom+16;k=[{transform:'translate(0,0) rotate(0)'},{transform:`translate(${dx*.5}px,${dy*.5}px) rotate(-10deg)`},{transform:`translate(${dx}px,${dy}px) rotate(0)`}];d=900}
@@ -510,11 +593,11 @@ function moveActor(a,b,mode){if(!a||RM||mode==='none'||!a.animate)return Promise
  else if(mode==='beam'){k=[{transform:'translate(0,0)'},{transform:`translate(${dx}px,${cy}px)`}];d=500}
  return a.animate(k,{duration:d,easing:'cubic-bezier(.3,.7,.3,1)',fill:'forwards'}).finished.catch(()=>{})}
 const resetActor=a=>{if(a&&a.getAnimations)a.getAnimations().forEach(x=>x.cancel())};
-function okFx(G,b,stage){const[x,y,r]=mid(b);burst(x,y,G.okFx);pop(x,r.top,rnd(G.ok));
+function okFx(G,b,stage){const[x,y,r]=mid(b);if(G.okFx==='cash'){fxSmoke().puff(x,y,{c:'mix',n:40,v:3.2,r:22,g:1.4,life:80,a:.5,jx:r.width*.6,jy:20})}sfx('ok',M.combo);flash('ok');burst(x,y,G.okFx);pop(x,r.top,rnd(G.ok));
  if(G.okFx==='task'){const i=stage.querySelector('.taskbar i');if(i)i.style.width=pct(M.i+1,M.items.length)+'%'}
- stage.classList.remove('win');void stage.offsetWidth;stage.classList.add('win');const a=stage.querySelector('.a-pick,.a-beam');if(a&&!RM)setTimeout(()=>a.style.transition='opacity .4s',0),setTimeout(()=>a.style.opacity='0',350)}
-function noFx(G,b,stage,a){const[x,,r]=mid(b);pop(x,r.top,G.no,true);if(RM)return;
- if(G.noFx==='spin'&&a)a.animate([{transform:'rotate(0)'},{transform:'rotate(360deg)'}],{duration:600,composite:'add'});
+ stage.classList.remove('win');void stage.offsetWidth;stage.classList.add('win');const a=stage.querySelector('.a-pick,.a-beam');if(a&&!rm())setTimeout(()=>a.style.transition='opacity .4s',0),setTimeout(()=>a.style.opacity='0',350)}
+function noFx(G,b,stage,a){const[x,,r]=mid(b);pop(x,r.top,G.no,true);sfx('no');shake();flash('no');if(rm())return;
+ if(G.noFx==='spin'&&a){a.animate([{transform:'rotate(0)'},{transform:'rotate(-25deg)',offset:.3},{transform:'rotate(360deg)'}],{duration:800,composite:'add'});const ar=a.getBoundingClientRect();fxSmoke().puff(ar.left+ar.width/2,ar.bottom-6,{c:'grey',n:30,v:2.4,r:20,g:1.3,life:80,a:.45,jx:ar.width*.6,jy:8})}
  if(G.noFx==='fall'){b.animate([{transform:'none',opacity:1},{transform:'translateY(46px) rotate(7deg)',opacity:.35}],{duration:600,fill:'forwards'});if(a)a.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(320px)',opacity:0}],{duration:650,fill:'forwards',composite:'add'})}
  if(G.noFx==='crack')b.classList.add('cracked');
  if(G.noFx==='flicker')b.classList.add('flickering');
@@ -528,69 +611,69 @@ function choose(box,opts,correct,label,hint,shown,cls='opt',after){let tries=0,b
  const stage=box.querySelector('.stage'),bs=[...stage.querySelectorAll('.tgt')],actor=stage.querySelector('.actor');
  bs.forEach(b=>b.onclick=async()=>{if(busy||b.disabled)return;busy=true;const o=opts[+b.dataset.i];
   await moveActor(actor,b,G.move);if(!stage.isConnected)return;
-  if(o===correct){b.classList.add('ok');bs.forEach(x=>x.disabled=true);okFx(G,b,stage);after&&after(true);await wait(RM?150:700);if(!stage.isConnected)return;done(tries===0?'first':'second',shown)}
-  else{b.classList.add('no');b.disabled=true;tries++;noFx(G,b,stage,actor);await wait(RM?150:800);if(!stage.isConnected)return;resetActor(actor);
+  if(o===correct){b.classList.add('ok');bs.forEach(x=>x.disabled=true);okFx(G,b,stage);after&&after(true);await wait(rm()?150:700);if(!stage.isConnected)return;done(tries===0?'first':'second',shown)}
+  else{b.classList.add('no');b.disabled=true;tries++;noFx(G,b,stage,actor);await wait(rm()?150:800);if(!stage.isConnected)return;resetActor(actor);
    if(tries>=2){bs.forEach(x=>{x.disabled=true;if(opts[+x.dataset.i]===correct)x.classList.add('ok')});after&&after(false);done('fail',shown)}
-   else{fbEl().innerHTML='Bijna! Probeer het nog een keer.';hint&&hint()}busy=false}})}
+   else{fbEl().innerHTML=tx('Bijna! Probeer nog eens.','Almost! Try again.');hint&&hint()}busy=false}})}
 function build(ex,units,extra,onDone,shown){let pos=0,err=0;const G=GM();
  const tiles=shuffle(units.map((u,i)=>({u,k:'u'+i})).concat(extra.map((u,i)=>({u,k:'x'+i}))));
  ex.insertAdjacentHTML('beforeend',`<div class="slots">${units.map(()=>'<span class="slot"></span>').join('')}</div><div class="tiles">${tiles.map((t,i)=>`<button class="tile" data-i="${i}">${esc(t.u)}</button>`).join('')}</div>`);
  const slots=ex.querySelectorAll('.slot');
  ex.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const t=tiles[+b.dataset.i];
-  if(t.u===units[pos]){const s=slots[pos];s.textContent=t.u;s.classList.add('placed');b.disabled=true;b.classList.add('lit');const[x,y]=mid(s);burst(x,y,G.okFx,6);pos++;
-   if(pos===units.length){ex.querySelectorAll('.tile').forEach(x=>x.disabled=true);const[cx,cy,r]=mid(ex.querySelector('.slots'));burst(cx,cy,G.okFx,26);pop(cx,r.top,rnd(G.ok));setTimeout(()=>{if(ex.isConnected)onDone(err===0?'first':err<=2?'second':'fail')},RM?100:500)}}
-  else{err++;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');const[x,,r]=mid(b);pop(x,r.top,G.no,true);fbEl().innerHTML=err>=3?`Tip: het volgende stukje is <b>${esc(units[pos])}</b>`:'Nog niet. Luister nog eens.';say(snd(units[pos]),.8)}})}
+  if(t.u===units[pos]){const s=slots[pos];s.textContent=t.u;s.classList.add('placed');b.disabled=true;b.classList.add('lit');const[x,y]=mid(s);burst(x,y,G.okFx,6);sfx('tap');pos++;
+   if(pos===units.length){ex.querySelectorAll('.tile').forEach(x=>x.disabled=true);const[cx,cy,r]=mid(ex.querySelector('.slots'));burst(cx,cy,G.okFx,26);pop(cx,r.top,rnd(G.ok));sfx('ok',M.combo);flash('ok');setTimeout(()=>{if(ex.isConnected)onDone(err===0?'first':err<=2?'second':'fail')},rm()?100:500)}}
+  else{err++;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');sfx('no');shake();const[x,,r]=mid(b);pop(x,r.top,G.no,true);fbEl().innerHTML=err>=3?`${tx('Tip: het volgende stukje is','Tip: the next part is')} <b>${esc(units[pos])}</b>`:tx('Nog niet. Luister nog eens.','Not yet. Listen again.');playG(units[pos])}})}
 const R={
  fonics(it,ex){const g=graph(it.w),lit=new Set();
-  ex.innerHTML=`<p class="ins">Tik op elk blokje en zeg de klank hardop. Plak ze daarna samen.</p>
+  ex.innerHTML=`<p class="ins">${tx('Tik op elk blokje. Zeg de klank.','Tap each block. Say the sound.')}</p>
    <div class="tiles">${g.map((x,i)=>`<button class="tile" data-i="${i}">${esc(x)}</button>`).join('')}</div>
-   <button class="main" id="glue" disabled>Plak samen en hoor het woord</button><div id="ch"></div>`;
+   <button class="main" id="glue" disabled>${tx('Plak samen','Blend')} ▶</button><div id="ch"></div>`;
   const glue=ex.querySelector('#glue');
-  ex.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const x=g[+b.dataset.i];say(snd(x),.8);b.classList.add('lit');lit.add(b.dataset.i);if(lit.size===g.length)glue.disabled=false});
-  glue.onclick=()=>{say(it.w);glue.disabled=true;ex.querySelector('.ins').textContent='Welk plaatje hoort bij het woord?';
+  ex.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const x=g[+b.dataset.i];playG(x);b.classList.add('lit');lit.add(b.dataset.i);if(lit.size===g.length)glue.disabled=false});
+  glue.onclick=()=>{say(it.w);glue.disabled=true;ex.querySelector('.ins').textContent=tx('Welk plaatje hoort erbij?','Which picture matches?');
    const opts=shuffle([it,...others(it,2)]);choose(ex.querySelector('#ch'),opts,it,o=>o.e,()=>say(it.w),it.w,'opt pic')}},
  beeld(it,ex){const v=variant(it.w),o2=others(it,1)[0];const opts=shuffle([it.w,v,o2.w]);
-  ex.innerHTML=`<p class="ins">Kijk goed naar het woord. Het verdwijnt zo.</p><div class="flash" id="fl"></div>
-   <div class="row"><button class="ghost" id="ag">Laat nog eens zien</button></div><div id="ch" hidden></div>`;
+  ex.innerHTML=`<p class="ins">${tx('Kijk goed. Het woord verdwijnt zo.','Look carefully. The word will disappear.')}</p><div class="flash" id="fl"></div>
+   <div class="row"><button class="ghost" id="ag">${tx('Nog eens zien','Show again')}</button></div><div id="ch" hidden></div>`;
   const fl=ex.querySelector('#fl'),ch=ex.querySelector('#ch');
   const show=()=>{fl.textContent=it.w;setTimeout(()=>{fl.textContent='• • •';ch.hidden=false},S.settings.flash)};
   ex.querySelector('#ag').onclick=show;show();
   choose(ch,opts,it.w,o=>esc(o),()=>show(),it.w)},
- picto(it,ex){ex.innerHTML=`<div class="pic">${it.e}</div><p class="ins">Welk woord hoort bij het plaatje?</p><div id="ch"></div>`;
-  choose(ex.querySelector('#ch'),shuffle([it.w,...others(it,2).map(o=>o.w)]),it.w,o=>esc(o),()=>{say(it.w);fbEl().innerHTML='Luister: zo klinkt het woord. Welke is het?'},it.w)},
+ picto(it,ex){ex.innerHTML=`<div class="pic">${it.e}</div><p class="ins">${tx('Welk woord past bij het plaatje?','Which word matches the picture?')}</p><div id="ch"></div>`;
+  choose(ex.querySelector('#ch'),shuffle([it.w,...others(it,2).map(o=>o.w)]),it.w,o=>esc(o),()=>{say(it.w);fbEl().innerHTML=tx('Luister naar het woord. Welke is het?','Listen to the word. Which one is it?')},it.w)},
  rijm(it,ex){const[w,r,a,b]=it;
-  ex.innerHTML=`<p class="ins">Welk woord rijmt op dit woord?</p><div class="read">${esc(w)}</div><div class="row"><button class="ghost" id="hr">Hoor het woord</button></div><div id="ch"></div>`;
+  ex.innerHTML=`<p class="ins">${tx('Welk woord rijmt hierop?','Which word rhymes with this?')}</p><div class="read">${esc(w)}</div><div class="row"><button class="ghost" id="hr">${tx('Hoor het woord','Hear the word')}</button></div><div id="ch"></div>`;
   ex.querySelector('#hr').onclick=()=>say(w);
-  choose(ex.querySelector('#ch'),shuffle([r,a,b]),r,o=>esc(o),()=>{fbEl().innerHTML=`Tip: zoek het woord dat eindigt op <b>-${esc(rime(w))}</b>`},r)},
+  choose(ex.querySelector('#ch'),shuffle([r,a,b]),r,o=>esc(o),()=>{fbEl().innerHTML=`${tx('Tip: het eind is','Tip: the ending is')} <b>-${esc(rime(w))}</b>`},r)},
  bouw(it,ex){const big=M.level>=4,units=big?it.syl:graph(it.w);
   const pool=['a','e','i','o','u','m','s','t','k','p','r','oo','aa','ee','oe','ui','ij'].filter(x=>!units.includes(x));
-  ex.innerHTML=`<p class="ins">Luister naar het woord. Bouw het met de blokjes${big?' (lettergrepen)':''}.</p><div class="pic" style="font-size:64px">${it.e}</div><div class="row"><button class="ghost" id="hr">Hoor het woord</button></div>`;
+  ex.innerHTML=`<p class="ins">${tx('Luister. Bouw het woord.','Listen. Build the word.')}</p><div class="pic" style="font-size:64px">${it.e}</div><div class="row"><button class="ghost" id="hr">${tx('Hoor het woord','Hear the word')}</button></div>`;
   ex.querySelector('#hr').onclick=()=>say(it.w);say(it.w);
   build(ex,units,big?[]:pick(pool,2),res=>{say(it.w);done(res,it.w)},it.w)},
- greep(it,ex){ex.innerHTML=`<p class="ins">Zet de stukjes in de goede volgorde. Klap mee bij elk stukje!</p><div class="pic" style="font-size:64px">${it.e}</div>`;
+ greep(it,ex){ex.innerHTML=`<p class="ins">${tx('Zet de stukjes op volgorde. Klap mee!','Put the parts in order. Clap along!')}</p><div class="pic" style="font-size:64px">${it.e}</div>`;
   build(ex,it.syl,[],res=>{sayList(it.syl.concat(it.w),null,null,.7);fbEl().textContent='';done(res,it.syl.join(' - '))},it.syl.join(' - '))},
  duo(it,ex){const ws=it.t.split(/\s+/);
-  ex.innerHTML=`<div class="steps"><b data-s="1">1 Luister</b><b data-s="2">2 Lees mee</b><b data-s="3">3 Lees zelf</b><b data-s="4">4 Vraag</b></div>
+  ex.innerHTML=`<div class="steps"><b data-s="1">1 ${tx('Luister','Listen')}</b><b data-s="2">2 ${tx('Lees mee','Read along')}</b><b data-s="3">3 ${tx('Lees zelf','Read alone')}</b><b data-s="4">4 ${tx('Vraag','Question')}</b></div>
    <div class="text" id="tx">${ws.map((w,i)=>`<span data-i="${i}">${esc(w)}</span>`).join(' ')}</div><p class="ins" id="di"></p><div class="row" id="ctl"></div><div id="ch"></div>`;
   const sp=[...ex.querySelectorAll('#tx span')],di=ex.querySelector('#di'),ctl=ex.querySelector('#ctl');
   const hl=i=>sp.forEach((s,j)=>s.classList.toggle('hl',j===i));
   sp.forEach((s,i)=>s.onclick=()=>{hl(i);say(ws[i].replace(/[^\p{L}\p{N}-]/gu,''))});
   const step=n=>ex.querySelectorAll('.steps b').forEach(b=>b.classList.toggle('on',+b.dataset.s===n));
-  const s1=()=>{step(1);di.textContent='Luister en kijk mee met de lichtjes.';ctl.innerHTML='<button class="main" id="go">Start luisteren</button>';
+  const s1=()=>{step(1);di.textContent=tx('Luister en kijk mee.','Listen and follow along.');ctl.innerHTML=`<button class="main" id="go">${tx('Luister','Listen')} ▶</button>`;
    ctl.querySelector('#go').onclick=()=>{ctl.innerHTML='';sayList(ws,hl,()=>{hl(-1);s2()})}};
-  const s2=()=>{step(2);di.textContent='Lees nu hardop mee met de stem. Hij gaat langzamer.';ctl.innerHTML='<button class="main" id="go">Lees mee</button><button class="ghost" id="rp">Nog een keer luisteren</button>';
+  const s2=()=>{step(2);di.textContent=tx('Lees hardop mee. De stem gaat langzaam.','Read aloud along with the voice. It goes slowly.');ctl.innerHTML=`<button class="main" id="go">${tx('Lees mee','Read along')}</button><button class="ghost" id="rp">${tx('Nog eens luisteren','Listen again')}</button>`;
    ctl.querySelector('#rp').onclick=s1;ctl.querySelector('#go').onclick=()=>{ctl.innerHTML='';sayList(ws,hl,()=>{hl(-1);s3()},S.settings.rate*.75)}};
-  const s3=()=>{step(3);di.textContent='Lees de tekst nu helemaal zelf hardop. Weet je een woord niet? Tik erop.';ctl.innerHTML='<button class="main" id="go">Ik heb het gelezen</button>';
+  const s3=()=>{step(3);di.textContent=tx('Lees nu zelf hardop. Tik op een woord als het niet lukt.','Now read aloud by yourself. Tap a word if you get stuck.');ctl.innerHTML=`<button class="main" id="go">${tx('Klaar met lezen','Done reading')}</button>`;
    ctl.querySelector('#go').onclick=s4};
   const s4=()=>{step(4);ctl.innerHTML='';di.innerHTML=`<b>${esc(it.q)}</b>`;
-   choose(ex.querySelector('#ch'),shuffle(it.o),it.o[0],o=>esc(o),()=>{fbEl().innerHTML='Bijna! Lees de tekst nog eens. Je mag op woorden tikken.'},it.o[0])};
+   choose(ex.querySelector('#ch'),shuffle(it.o),it.o[0],o=>esc(o),()=>{fbEl().innerHTML=tx('Bijna! Lees nog eens. Tik op woorden.','Almost! Read again. Tap words.')},it.o[0])};
   s1()}
 };
 function variant(w){const v=['a','e','i','o','u'],c=[...w],ix=c.findIndex(x=>v.includes(x));
  if(ix<0)return w+'s';const alt=v.filter(x=>x!==c[ix]);c[ix]=alt[Math.floor(Math.random()*alt.length)];const r=c.join('');return r===w?w+'s':r}
 
 /* ---------- NIEUWE METHODES ---------- */
-const DICT=Object.fromEntries(Object.values(WORDS).flat().map(([r,e])=>[r.replace(/-/g,''),{syl:r.split('-'),e}]));
+const dict=()=>Object.fromEntries(Object.values(WORDS).flat().map(([r,e])=>[r.replace(/-/g,''),{syl:r.split('-'),e}]));
 function drawPad(c,guide,onInk){const ctx=c.getContext('2d'),dpr=window.devicePixelRatio||1,W=c.clientWidth||300,H=c.clientHeight||180;c.width=W*dpr;c.height=H*dpr;ctx.scale(dpr,dpr);
  const cs=getComputedStyle(document.documentElement),ink=cs.getPropertyValue('--ink').trim()||'#fff',acc=cs.getPropertyValue('--acc2').trim()||'#29e0e6';
  const bg=()=>{ctx.clearRect(0,0,W,H);if(guide){ctx.save();ctx.fillStyle=ink;ctx.globalAlpha=.2;const fs=Math.min(H*.62,W/(guide.length*.62));ctx.font=`600 ${fs}px Lexend, sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(guide,W/2,H/2+fs*.04);ctx.restore()}};
@@ -601,83 +684,50 @@ function drawPad(c,guide,onInk){const ctx=c.getContext('2d'),dpr=window.devicePi
  return{clear(){bg();len=0;onInk&&onInk(0)}}}
 Object.assign(R,{
  morfo(it,ex){const[a,b,e,why]=it,opts=shuffle([b,...pick(MORF.filter(x=>x[1]!==b).map(x=>x[1]),2)]);
-  ex.innerHTML=`<p class="ins">Welk stukje hoort erbij? Bouw het woord.</p><div class="pic" style="font-size:72px">${e}</div>
+  ex.innerHTML=`<p class="ins">${tx('Welk stukje hoort erbij?','Which part goes with it?')}</p><div class="pic" style="font-size:72px">${e}</div>
    <div class="morf"><span class="mp">${esc(a)}</span><span class="plus">+</span><span class="mp q">?</span></div><div id="ch"></div><div id="mx"></div>`;
-  choose(ex.querySelector('#ch'),opts,b,o=>esc(o),()=>{fbEl().innerHTML=`Tip: kijk naar het plaatje. Wat is het: een ${esc(a)}…?`;say(a)},a+b,'opt',()=>{
+  choose(ex.querySelector('#ch'),opts,b,o=>esc(o),()=>{fbEl().innerHTML=`${tx('Tip: kijk naar het plaatje.','Tip: look at the picture.')} ${esc(a)}…?`;say(a)},a+b,'opt',()=>{
    ex.querySelector('.q').textContent=b;ex.querySelector('#mx').innerHTML=`<p class="read" style="margin:12px 0 4px">${esc(a)}<span style="color:var(--acc2)">${esc(b)}</span></p><p style="margin:0">${esc(why)}</p>`;say(a+b)})},
  mnemo(it,ex){const[g,kw,ke,w2,e2]=it,oth=pick(MNEMO.filter(x=>x[0]!==g),2).map(x=>x[4]),opts=shuffle([e2,...oth]);
-  ex.innerHTML=`<p class="ins">Onthoud de klank met het plaatje.</p><div class="mcard" aria-hidden="true"><span class="me">${ke}</span><span class="mg">${esc(g)}</span></div>
-   <p class="read" style="font-size:34px;margin:4px 0">${esc(g)} – ${esc(kw)}</p><div class="row"><button class="ghost" id="hk">Hoor de klank</button></div>
-   <p class="ins" style="margin-top:14px">Welk plaatje begint óók met <b>${esc(g)}</b>?</p><div id="ch"></div>`;
-  const hear=()=>sayList([snd(g),kw],null,null,.8);ex.querySelector('#hk').onclick=hear;hear();
-  choose(ex.querySelector('#ch'),opts,e2,o=>o,()=>{say(snd(g),.8);fbEl().innerHTML='Luister nog eens naar de klank. Zeg de woorden zachtjes hardop.'},`${w2} ${e2}`,'opt pic',()=>say(w2))},
+  ex.innerHTML=`<p class="ins">${tx('Onthoud de klank met het plaatje.','Remember the sound with the picture.')}</p><div class="mcard" aria-hidden="true"><span class="me">${ke}</span><span class="mg">${esc(g)}</span></div>
+   <p class="read" style="font-size:34px;margin:4px 0">${esc(g)} – ${esc(kw)}</p><div class="row"><button class="ghost" id="hk">${tx('Hoor de klank','Hear the sound')}</button></div>
+   <p class="ins" style="margin-top:14px">${tx('Wat begint óók met','What also starts with')} <b>${esc(g)}</b>?</p><div id="ch"></div>`;
+  const hear=()=>{playG(g);setTimeout(()=>say(kw),900)};ex.querySelector('#hk').onclick=hear;hear();
+  choose(ex.querySelector('#ch'),opts,e2,o=>o,()=>{playG(g);fbEl().innerHTML=tx('Luister nog eens. Zeg de woorden zachtjes.','Listen again. Say the words quietly.')},`${w2} ${e2}`,'opt pic',()=>say(w2))},
  schrijf(it,ex){const opts=shuffle([it.w,variant(it.w),others(it,1)[0].w]);
-  ex.innerHTML=`<div class="steps"><b data-s="1">1 Overtrekken</b><b data-s="2">2 Uit je hoofd</b><b data-s="3">3 Vergelijken</b><b data-s="4">4 Lezen</b></div>
+  ex.innerHTML=`<div class="steps"><b data-s="1">1 ${tx('Overtrekken','Trace')}</b><b data-s="2">2 ${tx('Uit je hoofd','From memory')}</b><b data-s="3">3 ${tx('Vergelijken','Compare')}</b><b data-s="4">4 ${tx('Lezen','Read')}</b></div>
    <div class="pic" style="font-size:56px">${it.e}</div><p class="ins" id="si"></p><div id="model" class="read" style="min-height:0"></div>
    <canvas class="pad" id="pad" aria-label="Schrijfvlak"></canvas><div class="row" id="ctl" style="margin-top:10px"></div><div id="ch"></div>`;
   const si=ex.querySelector('#si'),ctl=ex.querySelector('#ctl'),c=ex.querySelector('#pad'),model=ex.querySelector('#model');
   const step=n=>ex.querySelectorAll('.steps b').forEach(b=>b.classList.toggle('on',+b.dataset.s===n));
-  const s1=()=>{step(1);si.textContent='Trek het woord over met je vinger of muis. Zeg de klanken zachtjes mee.';say(it.w);
-   ctl.innerHTML='<button class="ghost" id="cl">Opnieuw</button><button class="main" id="go" disabled>Klaar met overtrekken</button>';
+  const s1=()=>{step(1);si.textContent=tx('Trek het woord over. Zeg de klanken zachtjes.','Trace the word. Say the sounds quietly.');say(it.w);
+   ctl.innerHTML=`<button class="ghost" id="cl">${tx('Opnieuw','Again')}</button><button class="main" id="go" disabled>${tx('Klaar','Done')}</button>`;
    const go=ctl.querySelector('#go'),p=drawPad(c,it.w,l=>{go.disabled=l<60*it.w.length/3});ctl.querySelector('#cl').onclick=()=>p.clear();go.onclick=s2};
-  const s2=()=>{step(2);si.textContent='Schrijf het woord nu uit je hoofd. Het voorbeeld is weg.';
-   ctl.innerHTML='<button class="ghost" id="cl">Opnieuw</button><button class="ghost" id="pk">Even spieken</button><button class="main" id="go" disabled>Klaar</button>';
+  const s2=()=>{step(2);si.textContent=tx('Schrijf het nu uit je hoofd.','Now write it from memory.');
+   ctl.innerHTML=`<button class="ghost" id="cl">${tx('Opnieuw','Again')}</button><button class="ghost" id="pk">${tx('Even spieken','Peek')}</button><button class="main" id="go" disabled>${tx('Klaar','Done')}</button>`;
    const go=ctl.querySelector('#go'),p=drawPad(c,'',l=>{go.disabled=l<40*it.w.length/3});ctl.querySelector('#cl').onclick=()=>p.clear();
    ctl.querySelector('#pk').onclick=()=>{model.textContent=it.w;setTimeout(()=>{model.textContent=''},1500)};go.onclick=s3};
-  const s3=()=>{step(3);model.textContent=it.w;si.textContent='Vergelijk: lijkt jouw woord op het voorbeeld? Kijk naar elke letter.';
-   ctl.innerHTML='<button class="main" id="go">Verder</button>';ctl.querySelector('#go').onclick=s4};
-  const s4=()=>{step(4);model.textContent='';c.style.display='none';ctl.innerHTML='';si.innerHTML='<b>Welk woord heb je geschreven?</b>';
-   choose(ex.querySelector('#ch'),opts,it.w,o=>esc(o),()=>{fbEl().innerHTML='Kijk goed naar elke letter.'},it.w,'opt',()=>say(it.w))};
+  const s3=()=>{step(3);model.textContent=it.w;si.textContent=tx('Lijkt het op het voorbeeld? Kijk naar elke letter.','Does it look like the example? Check each letter.');
+   ctl.innerHTML=`<button class="main" id="go">${tx('Verder','Next')}</button>`;ctl.querySelector('#go').onclick=s4};
+  const s4=()=>{step(4);model.textContent='';c.style.display='none';ctl.innerHTML='';si.innerHTML=`<b>${tx('Welk woord schreef je?','Which word did you write?')}</b>`;
+   choose(ex.querySelector('#ch'),opts,it.w,o=>esc(o),()=>{fbEl().innerHTML=tx('Kijk goed naar elke letter.','Look closely at each letter.')},it.w,'opt',()=>say(it.w))};
   s1()},
  furi(it,ex){const ws=it.t.split(/\s+/);
-  const help=w=>{const k=w.toLowerCase().replace(/[^\p{L}]/gu,''),d=DICT[k];if(d)return(d.syl.length>1?d.syl.join('·'):graph(k).join('·'))+' '+d.e;return k.length>=4?graph(k).join('·'):''};
-  ex.innerHTML=`<div class="steps"><b data-s="1">1 Met hulp</b><b data-s="2">2 Zonder hulp</b><b data-s="3">3 Vraag</b></div>
+  const help=w=>{const k=w.toLowerCase().replace(/[^\p{L}]/gu,''),d=dict()[k];if(d)return(d.syl.length>1?d.syl.join('·'):graph(k).join('·'))+' '+d.e;return k.length>=4?graph(k).join('·'):''};
+  ex.innerHTML=`<div class="steps"><b data-s="1">1 ${tx('Met hulp','With help')}</b><b data-s="2">2 ${tx('Zonder hulp','No help')}</b><b data-s="3">3 ${tx('Vraag','Question')}</b></div>
    <div class="text furi" id="tx">${ws.map((w,i)=>{const h=help(w);return h?`<ruby data-i="${i}">${esc(w)}<rt>${esc(h)}</rt></ruby>`:`<span data-i="${i}">${esc(w)}</span>`}).join(' ')}</div>
    <p class="ins" id="di"></p><div class="row" id="ctl"></div><div id="ch"></div>`;
-  const tx=ex.querySelector('#tx'),di=ex.querySelector('#di'),ctl=ex.querySelector('#ctl');
-  tx.querySelectorAll('[data-i]').forEach(s=>s.onclick=()=>say(ws[+s.dataset.i].replace(/[^\p{L}\p{N}-]/gu,'')));
+  const txEl=ex.querySelector('#tx'),di=ex.querySelector('#di'),ctl=ex.querySelector('#ctl');
+  txEl.querySelectorAll('[data-i]').forEach(s=>s.onclick=()=>say(ws[+s.dataset.i].replace(/[^\p{L}\p{N}-]/gu,'')));
   const step=n=>ex.querySelectorAll('.steps b').forEach(b=>b.classList.toggle('on',+b.dataset.s===n));
-  step(1);di.textContent='Lees de zin hardop. Boven moeilijke woorden staat een hulpje met de klanken en een plaatje.';
-  ctl.innerHTML='<button class="main" id="go">Nu zonder hulp</button>';
-  ctl.querySelector('#go').onclick=()=>{step(2);tx.classList.add('nohelp');di.textContent='Lees dezelfde zin nog een keer, nu zonder hulp. Lukt een woord niet? Tik erop.';
-   ctl.innerHTML='<button class="main" id="go2">Klaar met lezen</button>';
+  step(1);di.textContent=tx('Lees hardop. Boven moeilijke woorden staat hulp.','Read aloud. Hard words have help above them.');
+  ctl.innerHTML=`<button class="main" id="go">${tx('Nu zonder hulp','Now without help')}</button>`;
+  ctl.querySelector('#go').onclick=()=>{step(2);txEl.classList.add('nohelp');di.textContent=tx('Lees het nog eens, zonder hulp. Tik op een woord als het niet lukt.','Read it again without help. Tap a word if you get stuck.');
+   ctl.innerHTML=`<button class="main" id="go2">${tx('Klaar','Done')}</button>`;
    ctl.querySelector('#go2').onclick=()=>{step(3);ctl.innerHTML='';di.innerHTML=`<b>${esc(it.q)}</b>`;
-    choose(ex.querySelector('#ch'),shuffle(it.o),it.o[0],o=>esc(o),()=>{fbEl().innerHTML='Lees de zin nog eens. Je mag op woorden tikken.'},it.o[0])}}}
+    choose(ex.querySelector('#ch'),shuffle(it.o),it.o[0],o=>esc(o),()=>{fbEl().innerHTML=tx('Lees de zin nog eens. Tik op woorden.','Read the sentence again. Tap words.')},it.o[0])}}}
 });
-function result(){const n=M.items.length,first=M.res.filter(r=>r==='first').length,nb=[];
- const t=today(),y=dstr(new Date(Date.now()-864e5));
- if(S.streak.last!==t){S.streak.count=S.streak.last===y?S.streak.count+1:1;S.streak.last=t}
- S.sessions.unshift({d:t,m:M.m.id,l:M.level,first,n,xp:M.xp});S.sessions=S.sessions.slice(0,200);
- if(award('eerste'))nb.push('eerste');if(first===n&&award('perfect'))nb.push('perfect');
- if(METHODS.every(m=>S.stats[m.id]||m.from>S.level)&&award('alles'))nb.push('alles');
- if(S.streak.count>=3&&award('streak3'))nb.push('streak3');if(S.xp>=500&&award('xp500'))nb.push('xp500');
- const ls=S.levelStats[S.level]||{first:0,recent:[]};let up=false;
- if(S.level<4&&ls.first>=25&&ls.recent.length>=10&&ls.recent.reduce((a,b)=>a+b,0)/ls.recent.length>=.75){S.level++;up=true;if(award('niveau'))nb.push('niveau')}
- save();const L=LV();
- app.innerHTML=`<section class="hero"><div class="scene">${scene(T(),'r')}</div><div class="heroTxt"><h1>${esc(GM().win)}${first===n?' – perfect!':''}</h1>
-  <p style="font-size:22px;margin:0">${first} van de ${n} in één keer goed</p><p class="lvl">+${M.xp} ${esc(T().xpName)}</p>
-  <p class="muted">Methode: ${M.m.method} · Niveau ${M.level} (${LEVELS[M.level-1].avi})</p>
-  ${up?`<p style="font-size:20px"><b>Niveau omhoog!</b> Je leest nu op ${L.avi} (${L.age}).</p>`:''}
-  ${nb.map(b=>`<p class="chip" style="display:inline-block">★ Nieuwe badge: ${BADGES[b]}</p>`).join(' ')}
-  <div class="row" style="justify-content:flex-start;margin-top:12px"><button class="main" id="again">Nog een keer</button><button class="ghost" id="hm">Terug naar het overzicht</button></div></div></section>`;
- banner(GM().win);const id=M.m.id;document.getElementById('again').onclick=()=>start(id);document.getElementById('hm').onclick=home}
-
 /* ---------- THEMAPANEEL ---------- */
-function themePanel(){const all=THEMES.filter(t=>['sint','kerst'].includes(t.id)).concat(THEMES.filter(t=>!['sint','kerst'].includes(t.id)),S.custom);
- modal.innerHTML=`<div class="modal" role="dialog" aria-label="Thema kiezen"><div><h2 style="margin-top:0">Kies een thema</h2>
-  <div class="set">${all.map(t=>`<button class="tcard ${t.id===S.theme?'sel':''}" data-t="${esc(t.id)}"><span class="mini">${scene(t,'m')}</span><span><b>${esc(t.name)}</b><br><span class="muted" style="font-size:14px">${esc(t.tag||'Eigen thema')}</span></span></button>`).join('')}</div>
-  <h2>Eigen thema laden</h2><p class="muted" style="font-size:15px">Plak themacode (JSON) of kies een .json-bestand. Kleuren als #hex. Lettertypes: Lexend, Anton, Special Elite, Fredoka, Lilita One, Bungee, Orbitron, VT323. Minigame ("game"): race, obby, mine, match, storm, crew, raven of calm.</p>
-  <textarea id="tj" spellcheck="false" placeholder='{"name":"Mijn Thema", ...}'></textarea>
-  <div class="row" style="justify-content:flex-start;margin-top:8px"><button class="main" id="ld">Thema laden</button><label class="ghost" style="padding:10px 14px;border-radius:14px;border:2px solid var(--muted);cursor:pointer">Bestand kiezen<input type="file" id="tf" accept=".json,application/json" hidden></label><button class="ghost" id="ex">Voorbeeld invullen</button>${S.custom.some(t=>t.id===S.theme)?'<button class="ghost" id="dl">Dit eigen thema verwijderen</button>':''}</div>
-  <p id="te" class="err"></p><div class="row" style="justify-content:flex-end"><button class="ghost" id="cl">Sluiten</button></div></div></div>`;
- const q=s=>modal.querySelector(s);
- modal.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{S.theme=b.dataset.t;save();modal.innerHTML='';home()});
- q('#cl').onclick=()=>modal.innerHTML='';
- q('#ex').onclick=()=>{q('#tj').value=JSON.stringify(EXAMPLE,null,2)};
- const load=txt=>{try{const t=cleanTheme(JSON.parse(txt));S.custom=S.custom.filter(x=>x.id!==t.id).concat(t);S.theme=t.id;save();modal.innerHTML='';home()}catch(e){q('#te').textContent='Kon het thema niet laden: '+e.message}};
- q('#ld').onclick=()=>load(q('#tj').value);
- q('#tf').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(load)};
- const dl=q('#dl');if(dl)dl.onclick=()=>{S.custom=S.custom.filter(x=>x.id!==S.theme);S.theme='neon';save();modal.innerHTML='';home()}}
 function cleanTheme(o){if(!o||typeof o!=='object')throw new Error('geen geldige code');
  const hex=/^#[0-9a-f]{3,8}$/i,c=o.colors||{},out={};
  for(const k of['bg','panel','ink','acc','acc2']){if(!hex.test(c[k]||''))throw new Error(`kleur "${k}" ontbreekt of is geen #hex`);out[k]=c[k]}
@@ -691,65 +741,6 @@ function cleanTheme(o){if(!o||typeof o!=='object')throw new Error('geen geldige 
   ranks:Array.isArray(o.ranks)?o.ranks.slice(0,6).map(r=>s(r,'Rang',24)):THEMES[2].ranks,places,custom:true}}
 
 /* ---------- OUDERS ---------- */
-function pinScreen(){const first=!S.settings.pin;
- app.innerHTML=`<section class="panel" style="max-width:460px;margin:40px auto"><h1>Ouders</h1>
-  <p>${first?'Kies een pincode van 4 cijfers voor het ouderdeel.':'Voer de pincode in.'}</p>
-  <form id="pf" class="row" style="justify-content:flex-start"><input type="password" id="pin" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Pincode" style="width:9ch;letter-spacing:.4em"><button class="main">OK</button></form>
-  <p class="err" id="pe"></p><button class="ghost" id="bk">← Terug</button></section>`;
- const pin=document.getElementById('pin');pin.focus();
- document.getElementById('bk').onclick=home;
- document.getElementById('pf').onsubmit=e=>{e.preventDefault();const v=pin.value;
-  if(!/^\d{4}$/.test(v)){document.getElementById('pe').textContent='Gebruik precies 4 cijfers.';return}
-  if(first){S.settings.pin=v;save();parent()}else if(v===S.settings.pin)parent();else document.getElementById('pe').textContent='Onjuiste pincode.'}}
-function parent(){const st=S.settings;
- app.innerHTML=`<header class="top"><button class="ghost" id="bk">← Terug naar het spel</button><span class="logo">Ouderdashboard</span>${ONLINE?'<button class="main" id="op">Ouderportaal (online)</button>':''}</header>
- <h1>Rapport van ${esc(S.profile.name)}</h1>${KID?'<p class="muted">Dit kind speelt met een online account. Ouders zien hetzelfde rapport in het ouderportaal.</p>':''}
- ${reportHTML(S,S.profile.name)}
- <h2>Instellingen</h2><div class="panel set">
-  <label>Niveau handmatig instellen<select id="sl">${LEVELS.map(l=>`<option value="${l.n}" ${l.n===S.level?'selected':''}>Niveau ${l.n} · ${l.avi} (${l.age})</option>`).join('')}</select></label>
-  <label>Spreeksnelheid: <span id="rv">${st.rate}</span><input type="range" id="sr" min=".5" max="1.2" step=".05" value="${st.rate}"></label>
-  <label>Lettergrootte<select id="ss">${[[.85,'Kleiner'],[1,'Normaal'],[1.2,'Groot'],[1.4,'Extra groot']].map(([v,n])=>`<option value="${v}" ${+st.size===v?'selected':''}>${n}</option>`).join('')}</select></label>
-  <label>Flitstijd bij Woordflits<select id="sf">${[[1000,'1 seconde'],[1500,'1,5 seconde'],[2500,'2,5 seconden'],[4000,'4 seconden']].map(([v,n])=>`<option value="${v}" ${+st.flash===v?'selected':''}>${n}</option>`).join('')}</select></label>
-  <label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="sp" ${st.spacing?'checked':''} style="width:24px;height:24px"> Extra ruimte tussen letters</label>
-  <fieldset style="border:0;padding:0"><legend><b>Methoden aan/uit</b></legend>${METHODS.map(m=>`<label style="display:flex;gap:10px;align-items:center;margin:6px 0"><input type="checkbox" data-o="${m.id}" ${st.off.includes(m.id)?'':'checked'} style="width:24px;height:24px"> ${m.method} (${m.name})</label>`).join('')}</fieldset>
-  <fieldset style="border:0;padding:0" class="set"><legend><b>Stem</b></legend>
-   <p class="lvl" id="va" style="margin:0">Nu actief: ${esc(voiceLabel())}</p>
-   <label>Soort stem<select id="se"><option value="auto" ${!['claude','device'].includes(st.engine)?'selected':''}>Automatisch: beste Nederlandse stem</option><option value="device" ${st.engine==='device'?'selected':''}>Altijd de stem van dit apparaat</option><option value="claude" ${st.engine==='claude'?'selected':''}>Altijd de Claude-stem${CT?'':' (niet beschikbaar hier)'}</option></select></label>
-   <label>Claude-stem<select id="sc">${[['rounded','Warm'],['buttery','Zacht'],['airy','Licht'],['glassy','Helder']].map(([v,n])=>`<option value="${v}" ${(st.cvoice||'rounded')===v?'selected':''}>${n}</option>`).join('')}</select></label>
-   <label>Apparaatstem (Nederlands)<select id="sv">${nlVoices.length?nlVoices.map(v=>`<option value="${esc(v.name)}" ${voice&&voice.name===v.name?'selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join(''):'<option>Geen Nederlandse stem gevonden</option>'}</select></label>
-   <div class="row" style="justify-content:flex-start"><button class="main" id="tv">Test de stem</button></div>
-   <p style="font-size:15px;margin:0"><b>Mooiste stem:</b> open de app in <b>Microsoft Edge</b> (gratis, ook op Mac en Android) en kies hier "Microsoft Fenna Online (Natural)" of "Maarten Online (Natural)". Die klinken echt Nederlands en bijna menselijk.</p>
-   <p class="muted" style="font-size:14px;margin:0">Klinkt de apparaatstem Engels? Installeer dan een Nederlandse stem: Windows: Instellingen › Tijd en taal › Spraak › Stemmen toevoegen › Nederlands. iPhone/Mac: Instellingen › Toegankelijkheid › Gesproken materiaal › Stemmen › Nederlands (kies een "Verbeterde" stem, bijv. Xander of Claire). Android: Instellingen › Spraakuitvoer › Google › Nederlands. Losse klanken zoals "mmm" blijven een benadering: spreek ze bij voorkeur zelf voor.</p></fieldset>
-  <details><summary><b>Klankenkaart: hoe de stem elke klank zegt</b></summary>
-   <p class="muted" style="font-size:14px">Klinkt een klank verkeerd? Pas de tekst aan en druk op Test. Tip: gebruik altijd een klinker, bijv. "suh" of "muh". Alleen medeklinkers ("sss") leest de stem als losse letters.</p>
-   <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:8px">${Object.keys(SND).map(k=>`<label style="display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:6px;align-items:center"><b style="font-size:20px">${esc(k)}</b><input type="text" data-k="${esc(k)}" value="${esc(snd(k))}" style="min-height:44px;font-size:16px;width:100%"><button type="button" class="ghost" data-tk="${esc(k)}">Test</button></label>`).join('')}</div>
-   <div class="row" style="justify-content:flex-start;margin-top:8px"><button class="ghost" id="sr0">Standaardklanken terugzetten</button></div></details>
-  <div class="row" style="justify-content:flex-start"><button class="ghost" id="np">Pincode wijzigen</button><button class="ghost" id="cp">Voortgang kopiëren (JSON)</button><button class="ghost" id="rs">Alles wissen</button></div><p id="msg"></p></div>
-
- ${researchHTML()}
- <h2>Niveaus (AVI)</h2><div class="panel"><table class="stack"><thead><tr><th>Niveau</th><th>AVI</th><th>Leesleeftijd</th><th>Focus</th></tr></thead><tbody>${LEVELS.map(l=>`<tr><td>${l.n}</td><td>${l.avi}</td><td>${l.age} (${l.grp})</td><td>${l.focus}</td></tr>`).join('')}</tbody></table>
- <p class="muted" style="font-size:14px">${KID||ONLINE?'Met een account wordt de voortgang online bewaard en kunnen ouders meekijken in het ouderportaal.':'Zonder account staat de voortgang alleen op dit apparaat.'}</p></div>`;
- const g=id=>document.getElementById(id),msg=t=>g('msg').textContent=t;
- g('bk').onclick=home;
- g('sl').onchange=e=>{S.level=+e.target.value;save();msg('Niveau aangepast.')};
- g('sr').oninput=e=>{st.rate=+e.target.value;g('rv').textContent=st.rate;save()};g('sr').onchange=()=>say('Zo klinkt de stem.');
- app.querySelectorAll('[data-k]').forEach(i=>i.onchange=()=>{const v=i.value.trim().slice(0,20);st.snd=st.snd||{};if(v&&v!==SND[i.dataset.k])st.snd[i.dataset.k]=v;else delete st.snd[i.dataset.k];save()});
- app.querySelectorAll('[data-tk]').forEach(b=>b.onclick=()=>{const i=app.querySelector(`[data-k="${b.dataset.tk}"]`);say(i.value.trim()||snd(b.dataset.tk),.8)});
- g('sr0').onclick=()=>{st.snd={};save();app.querySelectorAll('[data-k]').forEach(i=>i.value=SND[i.dataset.k])};
- const va=()=>{g('va').textContent='Nu actief: '+voiceLabel()};
- g('se').onchange=e=>{st.engine=e.target.value;ctOff=false;save();va()};
- g('sc').onchange=e=>{st.cvoice=e.target.value;save()};
- g('sv').onchange=e=>{st.voiceName=e.target.value;save();pickVoice();va()};
- g('tv').onclick=()=>{va();say('Hoi! Zo klinkt de stem. De kat zit op het dak.')};
- g('ss').onchange=e=>{st.size=+e.target.value;save();applyTheme()};
- g('sf').onchange=e=>{st.flash=+e.target.value;save()};
- g('sp').onchange=e=>{st.spacing=e.target.checked;save();applyTheme()};
- app.querySelectorAll('[data-o]').forEach(c=>c.onchange=()=>{st.off=c.checked?st.off.filter(x=>x!==c.dataset.o):st.off.concat(c.dataset.o);save()});
- g('np').onclick=()=>{st.pin=null;save();pinScreen()};
- g('cp').onclick=()=>{navigator.clipboard.writeText(JSON.stringify(S,null,1)).then(()=>msg('Gekopieerd.'),()=>msg('Kopiëren lukte niet in deze browser.'))};
- g('rs').onclick=()=>{const b=g('rs');if(b.dataset.c){S=def();save();setup()}else{b.dataset.c=1;b.textContent='Zeker weten? Klik nog een keer';}}
- if(ONLINE&&g('op'))g('op').onclick=()=>portal();}
-
 /* ---------- ONDERZOEK & RAPPORT ---------- */
 const SRC={
  nrp:['Ehri e.a. (2001) – meta-analyse van het National Reading Panel over systematische fonics','https://journals.sagepub.com/doi/10.3102/00346543071003393'],
@@ -785,35 +776,49 @@ const EV={
  schrijf:{lvl:'Matig',sc:2,txt:'In China schrijven kinderen een nieuw teken 4 tot 6 keer achter elkaar. Hun schrijfvaardigheid hing sterk samen met hun leesvaardigheid. Kleuters die letters met de hand schreven, herkenden ze beter dan kleuters die typten. Een Duitse studie vond geen voordeel van typen boven handschrift.',src:['tan','lon','kie']},
  furi:{lvl:'Gemengd',sc:1,txt:'Een Japanse studie vond dat kanji leren mét furigana hielp bij zowel lezen als schrijven. Een grote studie onder 31.000 leerlingen vond geen beter tekstbegrip. Gebruik de hulp daarom tijdelijk en bouw hem af.',src:['fur1','fur2']}
 };
+EV.klank={lvl:'Sterk',sc:3,txt:'Letter-klankkoppelingen kennen is de kern van systematisch fonicsonderwijs, de methode met het sterkste bewijs.',src:['nrp','crn']};
+const EV_EN={fonics:['Strong','The largest meta-analysis (66 comparisons from 38 experiments) found systematic phonics works better than unsystematic or no phonics. A 2018 review calls phonics necessary but not enough on its own: combine it with vocabulary and comprehension.'],
+ beeld:['Limited as main method','Learning whole-word shapes works less well than phonics as a foundation. Useful as an extra to make common words automatic.'],
+ picto:['Supportive','Little direct research on pictures for learning to read. Children with DLD often struggle with comprehension; language and comprehension training helps there. Use pictures for meaning, not instead of decoding.'],
+ rijm:['Moderate','A randomised study of a rhyme-and-sound game (GraphoGame Rime) showed extra gains for weak readers. Research on such games worldwide is mixed.'],
+ bouw:['Mixed','A 2021 meta-analysis found no significant benefit of Orton-Gillingham over control groups (studies of varying quality). The explicit, step-by-step part seems to matter more than the "multisensory" part.'],
+ greep:['Moderate','Splitting words into syllables is part of systematic phonics for longer words. Few separate studies.'],
+ duo:['Strong','A meta-analysis found repeated reading improved fluency and comprehension of children with learning difficulties (effects about 0.75 and 0.73). A later synthesis confirms this.'],
+ morfo:['Moderate to strong (for DLD)','Meta-analyses find word-part teaching especially helps children with reading, learning, or speech and language difficulties, best combined with other reading instruction. In China, good readers know more radicals (meaning parts of characters) than weak readers.'],
+ mnemo:['Moderate','Children learned letter sounds faster when the picture was drawn inside the letter (like s as a snake) than with no picture or a separate picture.'],
+ schrijf:['Moderate','In China children write a new character 4–6 times in a row; writing skill was strongly linked to reading skill. Preschoolers who wrote letters by hand recognised them better than those who typed; a German study found no advantage of typing over handwriting.'],
+ furi:['Mixed','A Japanese study found learning kanji with furigana helped both reading and writing; a large study of 31,000 pupils found no better text understanding. Use the help for a while and then fade it out.'],
+ klank:['Strong','Knowing letter-sound links is the core of systematic phonics, the method with the strongest evidence.']};
+const evO=id=>{const e=EV[id];if(!e)return{lvl:'–',sc:1,txt:'',src:[]};const en=EV_EN[id];return LANG()==='en'&&en?Object.assign({},e,{lvl:en[0],txt:en[1]}):e};
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 function childEval(st){if(!st||st.tries<5)return{k:'nodata'};const p=pct(st.first,st.tries),h=st.hist||[];let tr=0;
  if(h.length>=10){const m=Math.floor(h.length/2);tr=Math.round((avg(h.slice(m))-avg(h.slice(0,m)))*100)}
  return{k:p>=75?'goed':tr>=15?'groeit':p<50?'lastig':'midden',p,tr}}
-const EVLAB={goed:'Werkt goed',groeit:'Groeit',lastig:'Nog lastig',midden:'Gemiddeld',nodata:'Te weinig gegevens'};
-function advice(e,ev){if(e.k==='nodata')return'Speel minstens 5 opdrachten met deze methode om iets te kunnen zeggen.';
- if(e.k==='goed')return ev.sc>=2?'Werkt goed én is goed onderbouwd: maak dit de kern van het oefenen.':'Werkt goed en motiveert. Prima als afwisseling, maar combineer het met een goed onderbouwde methode, zoals Klankbouwer, Luister & lees of Woordbouwer.';
- if(e.k==='groeit')return'Gaat duidelijk vooruit: blijf dit regelmatig doen.';
- if(e.k==='lastig')return ev.sc>=2?'Nog lastig, maar wel bewezen effectief. Oefen kort (één missie per dag), eventueel een niveau lager.':'Lastig en weinig bewijs. Deze kun je gerust minder vaak doen.';
- return'Houd dit aan en kijk over twee weken opnieuw.'}
+const evLab=k=>({goed:tx('Werkt goed','Works well'),groeit:tx('Groeit','Growing'),lastig:tx('Nog lastig','Still hard'),midden:tx('Gemiddeld','Average'),nodata:tx('Te weinig gegevens','Not enough data')})[k];
+function advice(e,ev){if(e.k==='nodata')return tx('Speel minstens 5 opdrachten met deze methode.','Play at least 5 tasks with this method.');
+ if(e.k==='goed')return ev.sc>=2?tx('Werkt goed én goed onderbouwd: maak dit de kern.','Works well and is well supported: make this the core.'):tx('Werkt goed en is leuk. Goed als afwisseling; combineer met een sterk onderbouwde methode.','Works well and is fun. Good for variety; combine with a well-supported method.');
+ if(e.k==='groeit')return tx('Gaat vooruit: blijf dit doen.','Improving: keep going.');
+ if(e.k==='lastig')return ev.sc>=2?tx('Nog lastig maar bewezen effectief. Oefen kort, eventueel een niveau lager.','Still hard but proven to work. Practise briefly, maybe one level lower.'):tx('Lastig en weinig bewijs. Mag minder vaak.','Hard and little evidence. Can be done less often.');
+ return tx('Houd aan en kijk over twee weken opnieuw.','Keep going and check again in two weeks.')}
 function reportHTML(D,name){const L=LEVELS[(D.level||1)-1],ss=D.sessions||[],stats=D.stats||{};
- const rows=METHODS.map(m=>{const s=stats[m.id]||{tries:0,first:0},e=childEval(s);return{m,s,e,ev:EV[m.id]||{lvl:'–',sc:1,txt:'',src:[]}}});
+ const rows=METHODS.map(m=>{const s=stats[m.id]||{tries:0,first:0},e=childEval(s);return{m,s,e,ev:evO(m.id)}});
  const best=rows.filter(r=>r.e.k==='goed'||r.e.k==='groeit').sort((a,b)=>(b.ev.sc*100+b.e.p)-(a.ev.sc*100+a.e.p)).slice(0,3);
  const hard=rows.filter(r=>r.e.k==='lastig');
- const sum=best.length?`Voor ${esc(name)} werken nu het best: ${best.map(r=>`<b>${r.m.name}</b> (${r.e.p}%)`).join(', ')}.${hard.length?` Nog lastig: ${hard.map(r=>`<b>${r.m.name}</b>`).join(', ')}.`:''} Advies: begin elke sessie met een methode die goed gaat (zelfvertrouwen) en doe daarna één korte missie met <b>Klankbouwer</b> of <b>Luister & lees</b>, want die zijn het sterkst onderbouwd.`
-  :`Er zijn nog te weinig gegevens. Laat ${esc(name)} de komende week elke dag 2 à 3 missies spelen met verschillende methodes. Daarna ziet u hier wat voor uw kind werkt.`;
- return `<div class="kpis"><div class="kpi">Huidig niveau<b>${L.avi}</b><span class="muted">${L.age}, ${L.grp}</span></div><div class="kpi">Missies gespeeld<b>${ss.length}</b></div><div class="kpi">Totaal XP<b>${D.xp||0}</b></div><div class="kpi">Dagen op rij<b>${(D.streak||{}).count||0}</b></div></div>
- <div class="panel"><b>Samenvatting:</b> ${sum}</div>
- <h2>Wat werkt voor ${esc(name)}?</h2><p class="muted" style="margin:0">De resultaten van uw kind naast wat wetenschappelijk onderzoek zegt. "Werkt goed" = minstens 75% in één keer goed. "Groeit" = de laatste oefeningen gaan minstens 15 procentpunten beter dan de eerste.</p>
- <div class="panel"><table class="stack"><thead><tr><th>Methode</th><th>Pogingen</th><th>In één keer goed</th><th>Bij uw kind</th><th>Bewijs</th><th>Advies</th></tr></thead><tbody>
- ${rows.map(r=>`<tr><td><b>${r.m.name}</b><br><span class="muted" style="font-size:13px">${r.m.method}</span></td><td class="n">${r.s.tries}</td><td><div class="bar" style="min-width:70px"><i style="width:${pct(r.s.first,r.s.tries)}%"></i></div>${r.s.tries?pct(r.s.first,r.s.tries)+'%':'–'}${r.e.tr?` <span class="muted">(${r.e.tr>0?'+':''}${r.e.tr})</span>`:''}</td><td><span class="ev ev-${r.e.k}">${EVLAB[r.e.k]}</span></td><td><span class="ev sc${r.ev.sc}">${r.ev.lvl}</span></td><td style="font-size:14px">${advice(r.e,r.ev)}</td></tr>`).join('')}</tbody></table></div>
- <h2>Per niveau</h2><div class="panel"><table class="stack"><thead><tr><th>Niveau</th><th>Leesleeftijd</th><th>Geoefend</th><th>In één keer goed</th></tr></thead><tbody>
-  ${LEVELS.map(l=>{const s=(D.levelStats||{})[l.n]||{tries:0,first:0};return `<tr><td><b>${l.n} · ${l.avi}</b>${l.n===D.level?' (nu)':''}</td><td>${l.age}</td><td class="n">${s.tries}</td><td class="n">${s.first} (${pct(s.first,s.tries)}%)</td></tr>`}).join('')}</tbody></table>
-  <p class="muted" style="font-size:14px">Het niveau gaat automatisch omhoog na 25 woorden in één keer goed én minstens 75% goed in de laatste 20 oefeningen.</p></div>
- <h2>Laatste missies</h2><div class="panel">${ss.length?`<table class="stack"><thead><tr><th>Datum</th><th>Methode</th><th>Niveau</th><th>Score</th></tr></thead><tbody>${ss.slice(0,12).map(s=>`<tr><td>${esc(s.d)}</td><td>${MID[s.m]?MID[s.m].method:esc(s.m)}</td><td>${(LEVELS[s.l-1]||LEVELS[0]).avi}</td><td class="n">${+s.first}/${+s.n}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">Nog geen missies gespeeld.</p>'}</div>`}
-function researchHTML(){return `<h2>Wat zegt onderzoek? Leesmethodes van over de hele wereld</h2>
- <div class="panel"><p style="margin-top:0"><b>Kort samengevat.</b> Het sterkste bewijs is er voor <b>systematisch klanken leren</b> (fonics) en <b>herhaald lezen met een voorbeeld</b>. Voor kinderen met TOS komt daar <b>woorddelen-onderwijs</b> (morfologie) bij. Beeld-ezelsbruggetjes en met de hand schrijven hebben matig bewijs. Voor Orton-Gillingham, alleen woordbeelden en leeshulp à la furigana is het bewijs gemengd of beperkt. Kinderen met TOS hebben vaak moeite met zowel decoderen als begrijpen, dus oefen beide.</p>
- <p class="muted" style="font-size:14px;margin-bottom:0">Dit overzicht is gemaakt met gepubliceerde meta-analyses en studies. Het vervangt geen advies van een logopedist, remedial teacher of behandelaar.</p></div>
- <div class="grid">${METHODS.map(m=>{const e=EV[m.id];return e?`<div class="card"><div><span class="ev sc${e.sc}">${e.lvl}</span></div><b>${m.name}</b><span class="muted" style="font-size:14px">${m.method}</span><p style="margin:0;font-size:15px">${e.txt}</p><ul style="margin:0;padding-left:18px;font-size:13px">${e.src.map(k=>`<li><a href="${SRC[k][1]}" target="_blank" rel="noopener">${esc(SRC[k][0])}</a></li>`).join('')}</ul></div>`:''}).join('')}</div>`}
+ const sum=best.length?`${tx('Werkt het best','Works best')}: ${best.map(r=>`<b>${r.m.name}</b> (${r.e.p}%)`).join(', ')}.${hard.length?` ${tx('Nog lastig','Still hard')}: ${hard.map(r=>`<b>${r.m.name}</b>`).join(', ')}.`:''} ${tx('Tip: begin met iets wat goed gaat, en doe daarna één korte missie Klankbouwer of Luister & lees.','Tip: start with something that goes well, then do one short Sound Builder or Listen & Read mission.')}`
+  :tx(`Nog te weinig gegevens. Laat ${esc(name)} een week lang elke dag 2 à 3 missies spelen.`,`Not enough data yet. Let ${esc(name)} play 2–3 missions a day for a week.`);
+ return `<div class="kpis"><div class="kpi">${tx('Niveau','Level')}<b>${L.avi}</b><span class="small">${L.age}</span></div><div class="kpi">${tx('Missies','Missions')}<b>${ss.length}</b></div><div class="kpi">XP<b>${D.xp||0}</b></div><div class="kpi">${tx('Dagen op rij','Days in a row')}<b>${(D.streak||{}).count||0}</b></div></div>
+ <div class="panel sayable"><b>${tx('Samenvatting','Summary')}:</b> ${sum}</div>
+ <h2>${tx('Wat werkt voor','What works for')} ${esc(name)}? ${help('rapport')}</h2>
+ <div class="panel"><table class="stack"><thead><tr><th>${tx('Methode','Method')}</th><th>${tx('Keer','Tries')}</th><th>${tx('Goed','Right')}</th><th>${tx('Bij uw kind','Your child')}</th><th>${tx('Bewijs','Evidence')}</th><th>${tx('Advies','Advice')}</th></tr></thead><tbody>
+ ${rows.map(r=>`<tr><td><b>${r.m.name}</b><br><span class="small">${r.m.method}</span></td><td class="n">${r.s.tries}</td><td><div class="bar" style="min-width:70px"><i style="width:${pct(r.s.first,r.s.tries)}%"></i></div>${r.s.tries?pct(r.s.first,r.s.tries)+'%':'–'}${r.e.tr?` <span class="small">(${r.e.tr>0?'+':''}${r.e.tr})</span>`:''}</td><td><span class="ev ev-${r.e.k}">${evLab(r.e.k)}</span></td><td><span class="ev sc${r.ev.sc}">${r.ev.lvl}</span></td><td style="font-size:14px">${advice(r.e,r.ev)}</td></tr>`).join('')}</tbody></table></div>
+ <h2>${tx('Per niveau','By level')}</h2><div class="panel"><table class="stack"><thead><tr><th>${tx('Niveau','Level')}</th><th>${tx('Leesleeftijd','Reading age')}</th><th>${tx('Geoefend','Practised')}</th><th>${tx('In één keer goed','Right first time')}</th></tr></thead><tbody>
+  ${LEVELS.map(l=>{const s=(D.levelStats||{})[l.n]||{tries:0,first:0};return `<tr><td><b>${l.n} · ${l.avi}</b>${l.n===D.level?' ('+tx('nu','now')+')':''}</td><td>${l.age}</td><td class="n">${s.tries}</td><td class="n">${s.first} (${pct(s.first,s.tries)}%)</td></tr>`}).join('')}</tbody></table></div>
+ <h2>${tx('Laatste missies','Recent missions')}</h2><div class="panel">${ss.length?`<table class="stack"><thead><tr><th>${tx('Datum','Date')}</th><th>${tx('Methode','Method')}</th><th>${tx('Niveau','Level')}</th><th>Score</th></tr></thead><tbody>${ss.slice(0,12).map(s=>`<tr><td>${esc(s.d)}</td><td>${MID[s.m]?MID[s.m].name:esc(s.m)}</td><td>${(LEVELS[s.l-1]||LEVELS[0]).avi}</td><td class="n">${+s.first}/${+s.n}</td></tr>`).join('')}</tbody></table>`:`<p class="small">${tx('Nog geen missies gespeeld.','No missions played yet.')}</p>`}</div>`}
+function researchHTML(){return `<h2>${tx('Wat zegt onderzoek?','What does research say?')} ${help('methode')}</h2>
+ <div class="panel sayable"><p style="margin-top:0">${tx('<b>Kort:</b> het sterkste bewijs is er voor <b>klanken leren</b> (fonics) en <b>herhaald lezen</b>. Voor kinderen met TOS helpt ook <b>woorddelen</b> leren. Plaatjes in letters en met de hand schrijven: matig bewijs. Orton-Gillingham, alleen woordbeelden en furigana: gemengd of beperkt.','<b>In short:</b> the strongest evidence is for <b>learning sounds</b> (phonics) and <b>repeated reading</b>. For children with DLD, <b>word parts</b> also help. Pictures in letters and handwriting: moderate evidence. Orton-Gillingham, whole words only and furigana: mixed or limited.')}</p>
+ <p class="small" style="margin-bottom:0">${tx('Gebaseerd op gepubliceerde studies. Geen vervanging voor advies van een logopedist of behandelaar.','Based on published studies. Not a replacement for advice from a speech therapist or specialist.')}</p></div>
+ <div class="grid">${METHODS.map(m=>{const e=evO(m.id);return e.txt?`<div class="card"><div><span class="ev sc${e.sc}">${e.lvl}</span></div><b>${m.name}</b><span class="small">${m.method}</span><p class="sayable" style="margin:0;font-size:15px">${e.txt}</p><ul style="margin:0;padding-left:18px;font-size:13px">${e.src.map(k=>`<li><a href="${SRC[k][1]}" target="_blank" rel="noopener">${esc(SRC[k][0])}</a></li>`).join('')}</ul></div>`:''}).join('')}</div>`}
+
 /* ---------- ACCOUNTS (Supabase) ---------- */
 const CFG=window.LQ_CONFIG||{};
 const ONLINE=!!(CFG.supabaseUrl&&CFG.supabaseAnonKey);
@@ -827,19 +832,19 @@ async function getSb(){if(sb)return sb;if(!ONLINE)throw new Error('Online accoun
 const errMsg=e=>{const m=(e&&(e.message||e.error_description))||String(e);return/Invalid login/i.test(m)?'Onjuist e-mailadres of wachtwoord.':/already registered/i.test(m)?'Dit e-mailadres heeft al een account. Log in.':/username|duplicate key|children_username/i.test(m)?'Deze gebruikersnaam is al bezet. Kies een andere.':m};
 function kidPush(){if(!KID)return;clearTimeout(kidTimer);kidTimer=setTimeout(async()=>{try{const c=await getSb();const{error}=await c.rpc('kid_save',{p_token:KID.token,p_state:S,p_level:S.level});if(error&&/sessie/i.test(error.message)){kidLogout(true)}}catch(e){}},1200)}
 function kidLogout(expired){if(KID){getSb().then(c=>c.rpc('kid_logout',{p_token:KID.token})).catch(()=>{})}KID=null;try{localStorage.removeItem('lq.kid')}catch(e){}S=def();save();welcome(expired?'Je sessie is verlopen. Log opnieuw in.':'')}
-function kidApply(child){const local=S.settings;S=Object.assign(def(),child.state||{});S.settings=Object.assign(def().settings,(child.state||{}).settings||{},{engine:local.engine,voiceName:local.voiceName,cvoice:local.cvoice,rate:local.rate});S.profile={name:child.display_name};S.level=child.level||S.level||1;save()}
+function kidApply(child){const local=S.settings;S=Object.assign(def(),child.state||{});S.settings=Object.assign(def().settings,(child.state||{}).settings||{},{lang:local.lang||'nl',engine:local.engine,voiceName:local.voiceName,cvoice:local.cvoice,rate:local.rate});S.profile={name:child.display_name};S.level=child.level||S.level||1;save()}
 
 function welcome(note=''){applyTheme();
- app.innerHTML=`<section class="hero"><div class="scene">${scene(T())}</div><div class="heroTxt"><h1>Welkom bij LeesQuest</h1>
-  <p>Lezen leren met missies, minigames en je eigen thema. Zonder tijdsdruk, met spraak en plaatjes.</p>${note?`<p class="err">${esc(note)}</p>`:''}
-  <div class="set"><button class="main" id="wk">Ik ben een kind: inloggen</button><button class="ghost" id="wp">Ik ben ouder: inloggen of registreren</button><button class="ghost" id="wl">Spelen zonder account (alleen op dit apparaat)</button></div></div></section>`;
- document.getElementById('wk').onclick=kidLogin;document.getElementById('wp').onclick=()=>portal();document.getElementById('wl').onclick=()=>{S.profile?home():setup()}}
+ app.innerHTML=`<section class="hero"><div class="scene">${scene(T())}</div><div class="heroTxt"><h1>LeesQuest</h1>${langPick()}
+  <p>${tx('Leer lezen met games. Geen haast. Met plaatjes en voorlezen.','Learn to read with games. No rush. With pictures and read-aloud.')}</p>${note?`<p class="err">${esc(note)}</p>`:''}
+  <div class="set"><button class="main" id="wk">${tx('Ik ben een kind: inloggen','I am a child: log in')}</button><button class="ghost" id="wp">${tx('Ik ben ouder: inloggen of registreren','I am a parent: log in or sign up')}</button><button class="ghost" id="wl">${tx('Spelen zonder account','Play without an account')}</button></div></div></section>`;
+ bindLang(()=>welcome(note));document.getElementById('wk').onclick=kidLogin;document.getElementById('wp').onclick=()=>portal();document.getElementById('wl').onclick=()=>{S.profile?home():setup()}}
 function kidLogin(){applyTheme();
- app.innerHTML=`<section class="panel" style="max-width:480px;margin:30px auto"><h1>Inloggen</h1><p class="muted">Je ouder heeft je gebruikersnaam en wachtwoord.</p>
-  <form id="kf" class="set"><label>Gebruikersnaam<input type="text" id="ku" autocomplete="username" autocapitalize="none" required></label><label>Wachtwoord<input type="password" id="kp" autocomplete="current-password" required></label>
-  <button class="main">Start</button></form><p class="err" id="ke"></p><button class="ghost" id="bk">← Terug</button></section>`;
+ app.innerHTML=`<section class="panel" style="max-width:480px;margin:30px auto"><h1>${tx('Inloggen','Log in')}</h1><p class="muted">${tx('Je ouder heeft je naam en wachtwoord.','Your parent has your username and password.')}</p>
+  <form id="kf" class="set"><label>${tx('Gebruikersnaam','Username')}<input type="text" id="ku" autocomplete="username" autocapitalize="none" required></label><label>${tx('Wachtwoord','Password')}<input type="password" id="kp" autocomplete="current-password" required></label>
+  <button class="main">Start</button></form><p class="err" id="ke"></p><button class="ghost" id="bk">← ${tx('Terug','Back')}</button></section>`;
  document.getElementById('bk').onclick=()=>welcome();
- document.getElementById('kf').onsubmit=async e=>{e.preventDefault();const er=document.getElementById('ke');er.textContent='Bezig…';
+ document.getElementById('kf').onsubmit=async e=>{e.preventDefault();const er=document.getElementById('ke');er.textContent='…';
   try{const c=await getSb();const{data,error}=await c.rpc('kid_login',{p_username:document.getElementById('ku').value.trim().toLowerCase(),p_password:document.getElementById('kp').value});if(error)throw error;
    KID={token:data.token,id:data.child.id,name:data.child.display_name};localStorage.setItem('lq.kid',JSON.stringify(KID));kidApply(data.child);home()}catch(x){er.textContent=errMsg(x)}}}
 
@@ -849,53 +854,53 @@ async function portal(msg=''){applyTheme();app.innerHTML='<p>Laden…</p>';
   const{data:prof}=await c.from('profiles').select('id,email,full_name,role').eq('id',session.user.id).maybeSingle();ME=prof||{id:session.user.id,email:session.user.email,role:'parent',full_name:''};portalHome(msg)}
  catch(e){app.innerHTML=`<section class="panel"><h1>Ouderportaal</h1><p class="err">${esc(errMsg(e))}</p><button class="ghost" id="bk">← Terug</button></section>`;document.getElementById('bk').onclick=()=>welcome()}}
 function authScreen(mode,msg=''){const reg=mode==='register';
- app.innerHTML=`<section class="panel" style="max-width:560px;margin:24px auto"><h1>${reg?'Account maken (ouder)':'Inloggen (ouder)'}</h1>
+ app.innerHTML=`<section class="panel" style="max-width:560px;margin:24px auto"><h1>${reg?tx('Account maken (ouder)','Create account (parent)'):tx('Inloggen (ouder)','Log in (parent)')}</h1>
   ${msg?`<p class="lvl" style="display:block">${esc(msg)}</p>`:''}
-  <div class="set">${[['google','Google'],['facebook','Facebook'],['azure','Microsoft'],['apple','Apple']].filter(([p])=>(CFG.providers||['google','facebook','azure']).includes(p)).map(([p,n])=>`<button class="ghost" data-p="${p}">Doorgaan met ${n}</button>`).join('')}</div>
-  ${(CFG.providers||['google','facebook','azure']).length?'<p class="muted" style="text-align:center">of met e-mail</p>':''}
-  <form id="af" class="set">${reg?'<label>Uw naam<input type="text" id="an" autocomplete="name" required maxlength="60"></label>':''}
-   <label>E-mailadres<input type="text" inputmode="email" id="ae" autocomplete="email" required></label>
-   <label>Wachtwoord${reg?' (minstens 8 tekens)':''}<input type="password" id="ap" autocomplete="${reg?'new-password':'current-password'}" required minlength="${reg?8:1}"></label>
-   ${reg?'<label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="ak" required style="width:24px;height:24px"> <span>Ik ben ouder/verzorger en geef toestemming om de leesvoortgang van mijn kind(eren) op te slaan.</span></label>':''}
-   <button class="main">${reg?'Account maken':'Inloggen'}</button></form><p class="err" id="ar"></p>
-  <div class="row" style="justify-content:space-between;margin-top:10px"><button class="ghost" id="sw">${reg?'Ik heb al een account':'Nieuw? Account maken'}</button>${reg?'':'<button class="ghost" id="fg">Wachtwoord vergeten</button>'}</div>
-  <button class="ghost" id="bk" style="margin-top:10px">← Terug</button></section>`;
+  <div class="set">${[['google','Google'],['facebook','Facebook'],['azure','Microsoft'],['apple','Apple']].filter(([p])=>(CFG.providers||['google','facebook','azure']).includes(p)).map(([p,n])=>`<button class="ghost" data-p="${p}">${tx('Doorgaan met','Continue with')} ${n}</button>`).join('')}</div>
+  ${(CFG.providers||['google','facebook','azure']).length?`<p class="muted" style="text-align:center">${tx('of met e-mail','or with email')}</p>`:''}
+  <form id="af" class="set">${reg?`<label>${tx('Uw naam','Your name')}<input type="text" id="an" autocomplete="name" required maxlength="60"></label>`:''}
+   <label>${tx('E-mailadres','Email')}<input type="text" inputmode="email" id="ae" autocomplete="email" required></label>
+   <label>${tx('Wachtwoord','Password')}${reg?tx(' (minstens 8 tekens)',' (at least 8 characters)'):''}<input type="password" id="ap" autocomplete="${reg?'new-password':'current-password'}" required minlength="${reg?8:1}"></label>
+   ${reg?`<label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="ak" required style="width:24px;height:24px"> <span>${tx('Ik ben ouder/verzorger en geef toestemming om de leesvoortgang van mijn kind(eren) op te slaan.','I am a parent/carer and agree that my child\'s reading progress may be saved.')}</span></label>`:''}
+   <button class="main">${reg?tx('Account maken','Create account'):tx('Inloggen','Log in')}</button></form><p class="err" id="ar"></p>
+  <div class="row" style="justify-content:space-between;margin-top:10px"><button class="ghost" id="sw">${reg?tx('Ik heb al een account','I already have an account'):tx('Nieuw? Account maken','New? Create account')}</button>${reg?'':`<button class="ghost" id="fg">${tx('Wachtwoord vergeten','Forgot password')}</button>`}</div>
+  <button class="ghost" id="bk" style="margin-top:10px">← ${tx('Terug','Back')}</button></section>`;
  const g=id=>document.getElementById(id),er=g('ar');
  g('bk').onclick=()=>welcome();g('sw').onclick=()=>authScreen(reg?'login':'register');
  app.querySelectorAll('[data-p]').forEach(b=>b.onclick=async()=>{try{const c=await getSb();localStorage.setItem('lq.portal','1');const{error}=await c.auth.signInWithOAuth({provider:b.dataset.p,options:{redirectTo:BASE}});if(error)throw error}catch(e){er.textContent=errMsg(e)}});
  if(g('fg'))g('fg').onclick=async()=>{const em=g('ae').value.trim();if(!em){er.textContent='Vul eerst je e-mailadres in.';return}try{const c=await getSb();localStorage.setItem('lq.portal','1');const{error}=await c.auth.resetPasswordForEmail(em,{redirectTo:BASE});if(error)throw error;er.textContent='Check je mail voor een link om een nieuw wachtwoord te kiezen.'}catch(e){er.textContent=errMsg(e)}};
  g('af').onsubmit=async e=>{e.preventDefault();er.textContent='Bezig…';try{const c=await getSb(),em=g('ae').value.trim(),pw=g('ap').value;
   if(reg){localStorage.setItem('lq.portal','1');const{data,error}=await c.auth.signUp({email:em,password:pw,options:{data:{full_name:g('an').value.trim()},emailRedirectTo:BASE}});if(error)throw error;
-   if(!data.session){er.textContent='';authScreen('login','Bijna klaar! Klik op de link in de e-mail die we je stuurden en log daarna in.');return}}
+   if(!data.session){er.textContent='';authScreen('login',tx('Bijna klaar! Klik op de link in de e-mail en log daarna in.','Almost done! Click the link in the email, then log in.'));return}}
   else{const{error}=await c.auth.signInWithPassword({email:em,password:pw});if(error)throw error}
   portal()}catch(x){er.textContent=errMsg(x)}}}
 function newPassScreen(){app.innerHTML=`<section class="panel" style="max-width:480px;margin:30px auto"><h1>Nieuw wachtwoord</h1><form id="nf" class="set"><label>Nieuw wachtwoord (minstens 8 tekens)<input type="password" id="np1" minlength="8" required autocomplete="new-password"></label><button class="main">Opslaan</button></form><p class="err" id="ne"></p></section>`;
  document.getElementById('nf').onsubmit=async e=>{e.preventDefault();try{const c=await getSb();const{error}=await c.auth.updateUser({password:document.getElementById('np1').value});if(error)throw error;portal('Je wachtwoord is gewijzigd.')}catch(x){document.getElementById('ne').textContent=errMsg(x)}}}
-const childForm=(id,parents)=>`<form id="${id}" class="set panel"><b>Kind aanmelden</b>
- <label>Naam van het kind<input type="text" name="dn" required maxlength="30"></label>
- <label>Gebruikersnaam (kleine letters, cijfers, punt of streepje)<input type="text" name="un" required pattern="[a-z0-9_.\\-]{3,30}" autocapitalize="none" autocomplete="off"></label>
- <label>Wachtwoord voor het kind (minstens 6 tekens)<input type="text" name="pw" required minlength="6" autocomplete="off"></label>
- <label>Geboortejaar<input type="text" name="by" inputmode="numeric" pattern="(19|20)[0-9]{2}" maxlength="4"></label>
- <label>Startniveau<select name="lv">${LEVELS.map(l=>`<option value="${l.n}">Niveau ${l.n} · ${l.avi} (${l.age})</option>`).join('')}</select></label>
+const childForm=(id,parents)=>`<form id="${id}" class="set panel"><b>${tx('Kind aanmelden','Add a child')}</b>
+ <label>${tx('Naam van het kind','Child\'s name')}<input type="text" name="dn" required maxlength="30"></label>
+ <label>${tx('Gebruikersnaam (kleine letters, cijfers, punt of streepje)','Username (lowercase letters, numbers, dot or dash)')}<input type="text" name="un" required pattern="[a-z0-9_.\\-]{3,30}" autocapitalize="none" autocomplete="off"></label>
+ <label>${tx('Wachtwoord voor het kind (minstens 6 tekens)','Password for the child (at least 6 characters)')}<input type="text" name="pw" required minlength="6" autocomplete="off"></label>
+ <label>${tx('Geboortejaar','Year of birth')}<input type="text" name="by" inputmode="numeric" pattern="(19|20)[0-9]{2}" maxlength="4"></label>
+ <label>${tx('Startniveau','Start level')}<select name="lv">${LEVELS.map(l=>`<option value="${l.n}">${tx('Niveau','Level')} ${l.n} · ${l.avi} (${l.age})</option>`).join('')}</select></label>
  ${parents?`<label>Koppelen aan ouder<select name="pa"><option value="">Nog niet koppelen</option>${parents.map(p=>`<option value="${esc(p.id)}">${esc(p.full_name||p.email)} (${esc(p.email)})</option>`).join('')}</select></label>`:''}
- <button class="main">Kind toevoegen</button><p class="err" data-e></p></form>`;
+ <button class="main">${tx('Kind toevoegen','Add child')}</button><p class="err" data-e></p></form>`;
 async function submitChild(f,parentId,link=true){const v=n=>f.elements[n]?f.elements[n].value.trim():'',c=await getSb();
  const{error}=await c.rpc('create_child',{p_username:v('un').toLowerCase(),p_password:f.elements.pw.value,p_display_name:v('dn'),p_birth_year:v('by')?+v('by'):null,p_level:+v('lv')||1,p_parent:parentId||null,p_link:link});if(error)throw error}
 async function portalHome(msg=''){const c=await getSb(),admin=ME.role==='admin';
  const{data:links,error}=await c.from('parent_children').select('child_id,children(id,username,display_name,birth_year,level,state,updated_at)').eq('parent_id',ME.id);if(error)throw error;
  const kids=(links||[]).map(l=>l.children).filter(Boolean);
- app.innerHTML=`<header class="top"><span class="logo">Ouderportaal</span><div class="row"><span class="chip">${esc(ME.full_name||ME.email)}${admin?' · beheerder':''}</span><button class="ghost" id="lo">Uitloggen</button></div></header>
+ app.innerHTML=`<header class="top"><span class="logo">${tx('Ouderportaal','Parent portal')}</span><div class="row"><span class="chip">${esc(ME.full_name||ME.email)}${admin?' · '+tx('beheerder','admin'):''}</span><button class="ghost" id="lo">${tx('Uitloggen','Log out')}</button></div></header>
   ${msg?`<p class="lvl" style="display:block">${esc(msg)}</p>`:''}
-  <h1>Mijn kinderen</h1>${kids.length?`<div class="grid">${kids.map(k=>{const st=k.state||{};return `<article class="card"><b style="font-size:22px">${esc(k.display_name)}</b><span class="muted">Gebruikersnaam: <b>${esc(k.username)}</b></span>
-   <span class="badge">Niveau ${k.level} · ${LEVELS[k.level-1].avi}</span><span class="muted" style="font-size:14px">${st.xp||0} XP · ${(st.sessions||[]).length} missies · laatst actief ${k.updated_at?esc(k.updated_at.slice(0,10)):'–'}</span>
-   <div class="row" style="justify-content:flex-start"><button class="main" data-r="${esc(k.id)}">Rapport</button><button class="ghost" data-pw="${esc(k.id)}">Nieuw wachtwoord</button></div></article>`}).join('')}</div>`:'<p class="panel">U heeft nog geen kinderen aangemeld. Vul het formulier hieronder in. Daarna kan uw kind inloggen met de gebruikersnaam en het wachtwoord die u kiest.</p>'}
+  <h1>${tx('Mijn kinderen','My children')}</h1>${kids.length?`<div class="grid">${kids.map(k=>{const st=k.state||{};return `<article class="card"><b style="font-size:22px">${esc(k.display_name)}</b><span class="muted">${tx('Gebruikersnaam','Username')}: <b>${esc(k.username)}</b></span>
+   <span class="badge">${tx('Niveau','Level')} ${k.level} · ${LEVELS[k.level-1].avi}</span><span class="muted" style="font-size:14px">${st.xp||0} XP · ${(st.sessions||[]).length} ${tx('missies','missions')} · ${tx('laatst actief','last active')} ${k.updated_at?esc(k.updated_at.slice(0,10)):'–'}</span>
+   <div class="row" style="justify-content:flex-start"><button class="main" data-r="${esc(k.id)}">${tx('Rapport','Report')}</button><button class="ghost" data-pw="${esc(k.id)}">${tx('Nieuw wachtwoord','New password')}</button></div></article>`}).join('')}</div>`:`<p class="panel">${tx('Nog geen kinderen. Vul het formulier hieronder in. Daarna kan uw kind inloggen.','No children yet. Fill in the form below. Then your child can log in.')}</p>`}
   ${childForm('cf')}
   <div id="rep"></div>${admin?'<div id="adm"><p>Beheer laden…</p></div>':''}
-  <h2>Kind laten spelen</h2><p>Open LeesQuest op het apparaat van uw kind en kies <b>Ik ben een kind: inloggen</b>.</p><button class="ghost" id="tg">Naar het spel</button>`;
+  <h2>${tx('Kind laten spelen','Let your child play')}</h2><p>${tx('Open LeesQuest op het apparaat van uw kind en kies <b>Ik ben een kind: inloggen</b>.','Open LeesQuest on your child\'s device and choose <b>I am a child: log in</b>.')}</p><button class="ghost" id="tg">${tx('Naar het spel','To the game')}</button>`;
  const g=id=>document.getElementById(id);
  g('lo').onclick=async()=>{await c.auth.signOut();ME=null;welcome()};g('tg').onclick=()=>welcome();
- g('cf').onsubmit=async e=>{e.preventDefault();const p=e.target.querySelector('[data-e]');p.textContent='Bezig…';try{await submitChild(e.target);portalHome('Kind toegevoegd. Uw kind kan nu inloggen.')}catch(x){p.textContent=errMsg(x)}};
- const showRep=(k)=>{g('rep').innerHTML=`<h1 style="margin-top:28px">Rapport van ${esc(k.display_name)}</h1>${reportHTML(Object.assign({level:k.level},k.state||{}),k.display_name)}${researchHTML()}`;g('rep').scrollIntoView({behavior:'smooth'})};
+ g('cf').onsubmit=async e=>{e.preventDefault();const p=e.target.querySelector('[data-e]');p.textContent='Bezig…';try{await submitChild(e.target);portalHome(tx('Kind toegevoegd. Uw kind kan nu inloggen.','Child added. Your child can now log in.'))}catch(x){p.textContent=errMsg(x)}};
+ const showRep=(k)=>{g('rep').innerHTML=`<h1 style="margin-top:28px">${tx('Rapport van','Report for')} ${esc(k.display_name)}</h1>${reportHTML(Object.assign({level:k.level},k.state||{}),k.display_name)}${researchHTML()}`;g('rep').scrollIntoView({behavior:'smooth'})};
  app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>showRep(kids.find(k=>k.id===b.dataset.r)));
  app.querySelectorAll('[data-pw]').forEach(b=>b.onclick=()=>pwDialog(b.dataset.pw));
  if(admin)adminPanel(g('adm'),showRep)}
@@ -906,7 +911,7 @@ async function adminPanel(box,showRep){const c=await getSb();
  const[pr,ch,ln,iv]=await Promise.all([c.from('profiles').select('id,email,full_name,role,created_at').order('created_at'),c.from('children').select('id,username,display_name,birth_year,level,state,updated_at').order('display_name'),c.from('parent_children').select('parent_id,child_id'),c.from('invites').select('id,email,child_id,created_at')]);
  const err=[pr,ch,ln,iv].find(r=>r.error);if(err){box.innerHTML=`<p class="err">${esc(errMsg(err.error))}</p>`;return}
  const P=pr.data,C=ch.data,Lk=ln.data,I=iv.data,pn=id=>{const p=P.find(x=>x.id===id);return p?(p.full_name||p.email):'?'},cn=id=>{const k=C.find(x=>x.id===id);return k?k.display_name:'?'};
- box.innerHTML=`<h1 style="margin-top:32px">Beheer</h1><div class="kpis"><div class="kpi">Ouders<b>${P.filter(p=>p.role==='parent').length}</b></div><div class="kpi">Beheerders<b>${P.filter(p=>p.role==='admin').length}</b></div><div class="kpi">Kinderen<b>${C.length}</b></div><div class="kpi">Openstaande uitnodigingen<b>${I.length}</b></div></div>
+ box.innerHTML=`<h1 style="margin-top:32px">${tx('Beheer','Admin')}</h1><div class="kpis"><div class="kpi">Ouders<b>${P.filter(p=>p.role==='parent').length}</b></div><div class="kpi">Beheerders<b>${P.filter(p=>p.role==='admin').length}</b></div><div class="kpi">Kinderen<b>${C.length}</b></div><div class="kpi">Openstaande uitnodigingen<b>${I.length}</b></div></div>
   <h2>Ouders en beheerders</h2><div class="panel"><table class="stack"><thead><tr><th>Naam</th><th>E-mail</th><th>Kinderen</th><th>Rol</th></tr></thead><tbody>
   ${P.map(p=>`<tr><td>${esc(p.full_name||'–')}</td><td>${esc(p.email)}</td><td>${Lk.filter(l=>l.parent_id===p.id).map(l=>esc(cn(l.child_id))).join(', ')||'–'}</td><td><select data-role="${esc(p.id)}" ${p.id===ME.id?'disabled':''}><option value="parent" ${p.role==='parent'?'selected':''}>Ouder</option><option value="admin" ${p.role==='admin'?'selected':''}>Beheerder</option></select></td></tr>`).join('')}</tbody></table></div>
   <h2>Kinderen</h2><div class="panel"><table class="stack"><thead><tr><th>Naam</th><th>Gebruikersnaam</th><th>Niveau</th><th>Ouders</th><th>Acties</th></tr></thead><tbody>
@@ -925,8 +930,357 @@ async function adminPanel(box,showRep){const c=await getSb();
  box.querySelector('#lk').onsubmit=e=>{e.preventDefault();const f=e.target;run('admin_link',{p_parent:f.elements.p.value,p_child:f.elements.k.value},'Gekoppeld.',f)};
  box.querySelector('#acf').onsubmit=async e=>{e.preventDefault();const f=e.target,p=f.querySelector('[data-e]');p.textContent='Bezig…';try{await submitChild(f,f.elements.pa.value,!!f.elements.pa.value);portalHome('Kind aangemaakt.')}catch(x){p.textContent=errMsg(x)}};
  box.querySelector('#inv').onsubmit=e=>{e.preventDefault();const f=e.target;run('admin_invite',{p_email:f.elements.em.value.trim(),p_child:f.elements.k.value||null},'Uitnodiging opgeslagen.',f)}}
+/* ---------- TAAL / LANGUAGE ---------- */
+const LANG=()=>(S&&S.settings&&S.settings.lang)||'nl';
+const tx=(nl,en)=>LANG()==='en'?en:nl;
+const C_NL={LEVELS,WORDS,SYL,RHYME,TEXTS,MORF,MNEMO,GR,SND};
+const C_EN={
+ LEVELS:[
+  {n:1,avi:'Phase 2',age:'± 4½–5 yrs',grp:'Reception',focus:'Single sounds (s a t p i n …) and short CVC words like cat and sun.'},
+  {n:2,avi:'Phase 3',age:'± 5 yrs',grp:'end of Reception',focus:'Two-letter sounds: sh ch th ng ai ee oa oo. Short sentences.'},
+  {n:3,avi:'Phase 4',age:'± 5½ yrs',grp:'start of Year 1',focus:'Words with clusters (frog, stop, hand). First longer words.'},
+  {n:4,avi:'Phase 5',age:'± 6 yrs',grp:'Year 1',focus:'Longer words of 2–4 syllables and short exciting stories.'}],
+ WORDS:{
+  1:[['cat','🐱'],['dog','🐶'],['sun','☀️'],['bus','🚌'],['pig','🐷'],['hat','🎩'],['bed','🛏️'],['map','🗺️'],['net','🥅'],['fox','🦊'],['box','📦'],['pen','🖊️'],['bat','🦇'],['van','🚐'],['web','🕸️'],['mug','☕'],['log','🪵'],['ten','🔟']],
+  2:[['ship','🚢'],['fish','🐟'],['chip','🍟'],['moon','🌙'],['rain','🌧️'],['boat','⛵'],['sheep','🐑'],['book','📖'],['coin','🪙'],['cow','🐄'],['car','🚗'],['shell','🐚'],['chick','🐥'],['feet','🦶'],['goat','🐐'],['light','💡']],
+  3:[['frog','🐸'],['flag','🚩'],['drum','🥁'],['crab','🦀'],['tent','⛺'],['lamp','💡'],['hand','✋'],['nest','🪺'],['plant','🪴'],['clock','🕐'],['train','🚆'],['snail','🐌'],['spoon','🥄'],['star','⭐'],['truck','🚚']],
+  4:[['ro-bot','🤖'],['rock-et','🚀'],['din-o-saur','🦕'],['com-pu-ter','💻'],['mon-ster','👾'],['ba-na-na','🍌'],['el-e-phant','🐘'],['but-ter-fly','🦋'],['pen-guin','🐧'],['pi-rate','🏴‍☠️'],['gui-tar','🎸'],['vol-ca-no','🌋'],['ti-ger','🐯'],['pump-kin','🎃'],['rab-bit','🐇']]},
+ SYL:{3:[['rab-bit','🐇'],['rock-et','🚀'],['pic-nic','🧺'],['sun-set','🌅'],['lap-top','💻'],['pump-kin','🎃']],4:null},
+ RHYME:{
+  1:[['cat','hat','cot','dog'],['sun','run','sit','bed'],['pig','wig','peg','cup'],['bed','red','bad','fox'],['dog','log','dig','hat'],['pen','ten','pin','mug'],['box','fox','bag','sun']],
+  2:[['ship','chip','shop','moon'],['rain','train','ran','boat'],['moon','spoon','man','fish'],['boat','coat','bat','sheep'],['book','cook','back','feet'],['light','night','lit','car']],
+  3:[['frog','log','flag','tent'],['clock','sock','click','lamp'],['snail','tail','snake','drum'],['hand','sand','hen','star'],['star','car','stop','plant'],['nest','best','net','crab']],
+  4:[['rocket','pocket','racket','tiger'],['rabbit','habit','ribbon','pirate'],['monster','lobster','master','banana'],['jelly','belly','jolly','robot']]},
+ TEXTS:{
+  1:[{t:'the cat sat on a mat. the cat is fat.',q:'Where did the cat sit?',o:['on a mat','in a box','on a bus']},
+     {t:'a dog ran to the bus. the bus is red.',q:'What colour is the bus?',o:['red','big','hot']},
+     {t:'tom has a big net. he gets a fish.',q:'What does Tom get?',o:['a fish','a hat','a cup']}],
+  2:[{t:'the ship is on the sea. it is a big ship. a fish jumps up.',q:'What jumps up?',o:['a fish','a ship','a goat']},
+     {t:'it is night. the moon is out. i can see the light.',q:'What is out?',o:['the moon','the sun','the rain']},
+     {t:'a goat is in the rain. it gets wet. it runs to the shed.',q:'Where does the goat run?',o:['to the shed','to the ship','to the moon']}],
+  3:[{t:'Sam jumps on his bike. He rides fast past the pond. A frog jumps in. Splash!',q:'What jumps in the pond?',o:['a frog','a bike','a snail']},
+     {t:'The clock strikes ten. It is dark. A snail slides up the wall.',q:'What slides up the wall?',o:['a snail','a clock','a crab']}],
+  4:[{t:'The torch flickers. Noor grabs the walkie-talkie. "Can you hear that?" she whispers. A strange sound comes from the cellar. They go and look together.',q:'What does Noor grab?',o:['the walkie-talkie','the phone','the guitar']},
+     {t:'The robot drives through the city. It is looking for a secret code. By the bridge stands an old computer. The screen says: 4 7 1.',q:'What is the robot looking for?',o:['a secret code','a banana','a motorbike']},
+     {t:'Jay jumps on his motorbike. The streets are wet from the rain. Neon lights glow everywhere. He has to deliver a parcel before dark.',q:'What does Jay have to do?',o:['deliver a parcel','play the guitar','find a volcano']}]},
+ MORF:[['foot','ball','⚽','A ball you kick with your foot.'],['sun','flower','🌻','A flower that looks like the sun.'],['rain','bow','🌈','A bow in the sky after the rain.'],['snow','man','⛄','A man made of snow.'],['tooth','brush','🪥','A brush for your teeth.'],['fire','fighter','🚒','Someone who fights fires.'],['space','ship','🚀','A ship that flies through space.'],['back','pack','🎒','A bag you carry on your back.'],['pan','cake','🥞','A cake made in a pan.'],['cup','cake','🧁','A small cake the size of a cup.'],['rain','coat','🧥','A coat for when it rains.'],['tree','house','🛖','A house up in a tree.']],
+ MNEMO:[['s','snake','🐍','sock','🧦'],['a','apple','🍎','ant','🐜'],['t','tent','⛺','tiger','🐯'],['p','pig','🐷','pen','🖊️'],['n','net','🥅','nose','👃'],['c','cat','🐱','cup','🥤'],['e','egg','🥚','elephant','🐘'],['h','hat','🎩','house','🏠'],['r','rat','🐀','robot','🤖'],['m','moon','🌙','mouse','🐭'],['d','dog','🐶','duck','🦆'],['g','goat','🐐','guitar','🎸'],['o','octopus','🐙','otter','🦦'],['l','lion','🦁','leg','🦵'],['f','fish','🐟','fox','🦊'],['b','bus','🚌','bat','🦇'],['sh','ship','🚢','sheep','🐑'],['ch','chick','🐥','cheese','🧀']],
+ GR:['igh','sh','ch','th','ng','qu','ck','ll','ss','ff','ai','ee','oa','oo','ou','ow','oi','ue','er','ar','or','ie'],
+ SND:{a:'a',e:'e',i:'i',o:'o',u:'u',ai:'ay',ee:'ee',oa:'oh',oo:'oo',ou:'ow',ow:'ow',oi:'oy',ue:'you',er:'er',ar:'ar',or:'or',ie:'eye',igh:'eye',y:'y'}
+};
+C_EN.SYL[4]=C_EN.WORDS[4];
+const METHODS_EN={
+ fonics:['Sound Builder','Synthetic phonics','Tap each sound, then blend them into a word.','Strongest research evidence for learning to read.'],
+ beeld:['Word Flash','Whole-word / sight words','See the word for a moment and recognise it.','Helps common words become automatic. Best as an extra, not the main method.'],
+ picto:['Picture Match','Visual support (pictures)','Match the picture to the right word.','Pictures give meaning. Useful for children with DLD.'],
+ rijm:['Rhyme Radar','Analogy / word families','Find the word that rhymes: cat, hat, mat.','You read a known chunk instead of every letter.'],
+ bouw:['Build Lab','Multisensory (Orton-Gillingham)','Hear a word and build it with blocks.','Hearing, seeing and touching at the same time.'],
+ greep:['Clap Code','Syllables','Put the parts of a long word in order.','Long words are easier in small chunks.'],
+ duo:['Listen & Read','Repeated reading','Listen, read along, then read alone.','Strong evidence for fluency and understanding.'],
+ morfo:['Word Builder','Morphology / word parts (Chinese radicals approach)','foot + ball = football. Find the missing part.','Chinese children learn characters through meaning parts. Word-part teaching especially helps children with language difficulties.'],
+ mnemo:['Letter Picture','Picture mnemonics (embedded pictures)','The letter hides in a picture: s is a snake.','Letters with a picture inside are learned faster.'],
+ schrijf:['Writing Studio','Tracing and writing (Chinese/Japanese approach)','Trace the word, then write it from memory.','Writing by hand helps you recognise letters and words.'],
+ furi:['Helper Reading','Supported reading (Japanese furigana idea)','Small help above hard words, then read without help.','Japanese books put reading help above hard characters and fade it out.'],
+ klank:['Sound Trainer','Letter sounds (pure sounds, school order)','Hear a sound and find the letter.','Knowing letter sounds is the base of all reading.']
+};
+const THEMES_EN={
+ neon:{name:'Neon Coast',tag:'Sunset, palm trees and fast cars. Open-world missions in a coastal city.',xpName:'Reputation',coinName:'Cash',missionWord:'mission',ranks:['Newcomer','Courier','Street Smart','Boss','Coast Legend','City Icon'],places:{fonics:'The Garage',beeld:'Speed Camera',picto:'Billboard Boulevard',rijm:'Radio Neon',bouw:'Build Site',greep:'The Harbour',duo:'Penthouse',morfo:'Tuning Shop',mnemo:'Graffiti Wall',schrijf:'Tattoo Studio',furi:'Film Set',klank:'Sound Studio'}},
+ blok:{name:'Block Race',tag:'Jump from platform to platform in a world of blocks.',xpName:'Points',coinName:'Blocks',missionWord:'obby',ranks:['Guest','Jumper','Parkour Pro','Obby Boss','Top Builder','Legend'],places:{fonics:'Obby 1',beeld:'Speed Track',picto:'Picture Tower',rijm:'Rhyme Trampoline',bouw:'Build Studio',greep:'Lava Run',duo:'Story Server',morfo:'Build Kit',mnemo:'Skin Shop',schrijf:'Drawing Server',furi:'Tutorial Island',klank:'Sound Room'}},
+ mijn:{name:'Block Miner',tag:'Dig blocks, find diamonds and build your own world.',xpName:'XP',coinName:'Diamonds',missionWord:'expedition',ranks:['Newbie','Woodcutter','Stonecutter','Iron Smith','Diamond Hunter','Master Builder'],places:{fonics:'Mine Shaft',beeld:'Cave Flash',picto:'Map Table',rijm:'Echo Cave',bouw:'Workbench',greep:'Deep Mine',duo:'Campfire',morfo:'Furnace',mnemo:'Rune Wall',schrijf:'Bookshelf',furi:'Library',klank:'Note Block'}},
+ snoep:{name:'Candy Storm',tag:'Match the right sweet and make the sweetest combos.',xpName:'Points',coinName:'Sweets',missionWord:'level',ranks:['Sweet Tooth','Matcher','Combo Maker','Sugar King','Candy Star','Sweetest Player'],places:{fonics:'Lolly Woods',beeld:'Bubblegum Flash',picto:'Chocolate Factory',rijm:'Liquorice Valley',bouw:'Cake Bakery',greep:'Candy Cane River',duo:'Candy Castle',morfo:'Mixing Factory',mnemo:'Lolly Shop',schrijf:'Cream Piper',furi:'Candy Book',klank:'Jelly Drum'}},
+ storm:{name:'Storm Island',tag:'Glide to the island, build your fort and beat the storm.',xpName:'XP',coinName:'Coins',missionWord:'round',ranks:['Landing','Scout','Builder','Sharpshooter','Champion','#1 Survivor'],places:{fonics:'Loot Village',beeld:'Fast Town',picto:'Lookout Tower',rijm:'Echo Lake',bouw:'Fort Build',greep:'Storm Path',duo:'Final Circle',morfo:'Weapon Smith',mnemo:'Graffiti Bunker',schrijf:'Map Room',furi:'Briefing Tent',klank:'Radio Tower'}},
+ crew:{name:'Spaceship Saboteur',tag:'Do your tasks on board and unmask the saboteur.',xpName:'XP',coinName:'Credits',missionWord:'task',ranks:['Recruit','Mechanic','Navigator','Officer','Captain','Admiral'],places:{fonics:'Engine Room',beeld:'Scanner',picto:'Navigation',rijm:'Comms',bouw:'Wiring',greep:'Reactor',duo:'Cafeteria',morfo:'Laboratory',mnemo:'Hologram Room',schrijf:'Logbook',furi:'Bridge',klank:'Signal Room'}},
+ raven:{name:'Ravenhook Mystery',tag:'The 80s, bikes, walkie-talkies and a secret lab in the woods.',xpName:'Evidence',coinName:'Coins',missionWord:'case',ranks:['Biker','Searcher','Signal Master','Code Breaker','Gatekeeper','Hero of Ravenhook'],places:{fonics:'The Cellar',beeld:'Blinking Lights',picto:'The Pinboard',rijm:'Walkie-Talkie',bouw:'The Shed',greep:'The Lab',duo:'The Treehouse',morfo:'The Workshop',mnemo:'The Codebook',schrijf:'The Diary',furi:'The Library',klank:'The Radio'}},
+ sint:{name:'Gift Night (Sinterklaas)',tag:'Sinterklaas: gifts over the rooftops, down the right chimney.',xpName:'Ginger Nuts',coinName:'Chocolate Letters',missionWord:'gift',ranks:['Shoe Setter','Nut Catcher','Rhyme Maker','Gift Courier','Roof Surfer','Helper of the Sint'],places:{fonics:'The Warehouse',beeld:'The Steamboat',picto:'The Big Book',rijm:'Surprise Rhymes',bouw:'Surprise Workshop',greep:'Over the Roofs',duo:'By the Fire',morfo:'Chocolate Letter Factory',mnemo:'Letter Treats',schrijf:'The Wish List',furi:'Story Chair',klank:'The Bell Tower'}},
+ kerst:{name:'Christmas Night',tag:'Snowballs, lights and presents under the tree.',xpName:'Stars',coinName:'Presents',missionWord:'job',ranks:['Snowflake','Snowman Builder','Light Hanger','Sleigh Helper','Reindeer Rider','Christmas Hero'],places:{fonics:'The Workshop',beeld:'Light Street',picto:'Under the Tree',rijm:'Christmas Rhymes',bouw:'Build a Snowman',greep:'The Sledge Run',duo:'By the Fire',morfo:'Cookie Bakery',mnemo:'Bauble Box',schrijf:'Christmas Card',furi:'Christmas Story',klank:'Jingle Bells'}},
+ rustig:{name:'Calm',tag:'Few distractions and soft colours, for when it is all a bit much.',xpName:'XP',coinName:'Coins',missionWord:'mission',ranks:['Starter','Reader','Keeper','Expert','Champion','Master'],places:{}}
+};
+const GAMES_EN={race:[['Mission passed!','+$250','Smooth driving!','Delivered on time!'],'Wrong turn!','MISSION PASSED'],obby:[['Checkpoint!','Perfect jump!','Level up!'],'Oops, respawn!','OBBY COMPLETE'],mine:[['Diamond found!','Nice mining!','Rare block!'],'Just stone…','EXPEDITION DONE'],match:[['Sweet!','Delicious!','Combo!','Sugar rush!'],'No match','SUGAR SWEET!'],storm:[['Loot!','Safe landing!','Epic loot!'],'The storm is closing in!','#1 SURVIVOR'],crew:[['Task complete!','Good vote!','System fixed!'],'That was not the saboteur…','SHIP SAVED'],raven:[['Evidence found!','Good clue!'],'No clue…','CASE CLOSED'],calm:[['Well done!','Nice!','Great!'],'Almost!','Well done!'],chimney:[['Gift delivered!','Lovely evening!','Right in!'],'Missed! Wrong chimney','GIFT NIGHT SAVED'],snow:[['Hit!','Snowball strike!','Ho ho ho!'],'Missed!','MERRY CHRISTMAS!']};
+const BADGES_EN={eerste:'First mission',perfect:'Perfect mission',alles:'Tried every method',niveau:'Level up',streak3:'3 days in a row',xp500:'500 XP'};
+const SNAP={};
+function setLang(l){S.settings.lang=l;const C=l==='en'?C_EN:C_NL;
+ LEVELS=C.LEVELS;WORDS=C.WORDS;SYL=C.SYL;RHYME=C.RHYME;TEXTS=C.TEXTS;MORF=C.MORF;MNEMO=C.MNEMO;GR=C.GR;SND=C.SND;
+ if(!SNAP.done){SNAP.done=1;SNAP.m={};METHODS.forEach(m=>SNAP.m[m.id]={name:m.name,method:m.method,what:m.what,why:m.why});SNAP.t={};THEMES.forEach(t=>SNAP.t[t.id]={name:t.name,tag:t.tag,xpName:t.xpName,coinName:t.coinName,missionWord:t.missionWord,ranks:t.ranks,places:t.places});SNAP.g={};for(const k in GAMES)SNAP.g[k]={ok:GAMES[k].ok,no:GAMES[k].no,win:GAMES[k].win};SNAP.b=Object.assign({},BADGES)}
+ METHODS.forEach(m=>{const e=METHODS_EN[m.id];Object.assign(m,l==='en'&&e?{name:e[0],method:e[1],what:e[2],why:e[3]}:SNAP.m[m.id])});
+ THEMES.forEach(t=>{const e=THEMES_EN[t.id];Object.assign(t,SNAP.t[t.id]);if(l==='en'&&e)Object.assign(t,e,{places:Object.assign({},SNAP.t[t.id].places,e.places)})});
+ for(const k in GAMES){Object.assign(GAMES[k],SNAP.g[k]);const e=GAMES_EN[k];if(l==='en'&&e)Object.assign(GAMES[k],{ok:e[0],no:e[1],win:e[2]})}
+ Object.assign(BADGES,l==='en'?BADGES_EN:SNAP.b);
+ document.documentElement.lang=l;try{pickVoice()}catch(e){}}
+/* ---------- ZUIVERE KLANKEN / PURE SOUNDS ---------- */
+// 1) eigen opname  2) klanksynthese (zonder "uh")  3) computerstem
+const IDB={db:null,open(){return new Promise(ok=>{if(this.db)return ok(this.db);try{const r=indexedDB.open('lq-audio',1);r.onupgradeneeded=()=>r.result.createObjectStore('a');r.onsuccess=()=>{this.db=r.result;ok(this.db)};r.onerror=()=>ok(null)}catch(e){ok(null)}})},
+ async get(k){const d=await this.open();if(!d)return null;return new Promise(ok=>{try{const q=d.transaction('a').objectStore('a').get(k);q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)}catch(e){ok(null)}})},
+ async put(k,v){const d=await this.open();if(!d)return false;return new Promise(ok=>{try{const t=d.transaction('a','readwrite');t.objectStore('a').put(v,k);t.oncomplete=()=>ok(true);t.onerror=()=>ok(false)}catch(e){ok(false)}})},
+ async del(k){const d=await this.open();if(!d)return;return new Promise(ok=>{try{const t=d.transaction('a','readwrite');t.objectStore('a').delete(k);t.oncomplete=()=>ok()}catch(e){ok()}})},
+ async keys(){const d=await this.open();if(!d)return[];return new Promise(ok=>{try{const q=d.transaction('a').objectStore('a').getAllKeys();q.onsuccess=()=>ok(q.result||[])}catch(e){ok([])}})}};
+const recKey=(g,kind)=>`${LANG()}|${g}|${kind}`;
+let RECS=new Set();IDB.keys().then(k=>{RECS=new Set(k)});
+let curAudio=null;
+async function playBlob(b){try{if(curAudio){curAudio.pause()}const u=URL.createObjectURL(b);curAudio=new Audio(u);await curAudio.play();curAudio.onended=()=>URL.revokeObjectURL(u);return true}catch(e){return false}}
+// --- synthese ---
+let NB=null;const noiseBuf=a=>{if(NB&&NB.sampleRate===a.sampleRate)return NB;const n=a.createBuffer(1,a.sampleRate*1.5,a.sampleRate),c=n.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1;return NB=n};
+const envG=(a,t,peak,att,dur,rel=.06)=>{const g=a.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(peak,t+att);g.gain.setValueAtTime(peak,t+Math.max(att,dur-rel));g.gain.linearRampToValueAtTime(0.0001,t+dur);return g};
+function fric(a,t,{hp,lp,bp,q=1,g=.3,d=.55,am=0}){const s=a.createBufferSource();s.buffer=noiseBuf(a);let n=s;
+ const add=(type,f,Q)=>{const x=a.createBiquadFilter();x.type=type;x.frequency.value=f;if(Q)x.Q.value=Q;n.connect(x);n=x};
+ if(hp)add('highpass',hp);if(lp)add('lowpass',lp);if(bp)add('bandpass',bp,q);
+ const G=envG(a,t,g,.03,d);n.connect(G);G.connect(a.destination);
+ if(am){const o=a.createOscillator(),og=a.createGain();o.frequency.value=am;og.gain.value=g*.45;o.connect(og);og.connect(G.gain);o.start(t);o.stop(t+d)}
+ s.start(t,Math.random()*.5);s.stop(t+d+.05);return d}
+function voiced(a,t,{f0=118,form=[[300,4,1]],g=.5,d=.55,trill=0,glide=null,att=.04}){const o=a.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(f0,t);o.frequency.linearRampToValueAtTime(f0*.94,t+d);
+ const G=envG(a,t,g,att,d);form.forEach(([f,Q,gg],i)=>{const b=a.createBiquadFilter();b.type='bandpass';b.frequency.setValueAtTime(glide&&glide[i]?glide[i][0]:f,t);if(glide&&glide[i])b.frequency.linearRampToValueAtTime(glide[i][1],t+d*.8);b.Q.value=Q;const bg=a.createGain();bg.gain.value=gg*Q*.6;o.connect(b);b.connect(bg);bg.connect(G)});
+ if(trill){const l=a.createOscillator(),lg=a.createGain();l.frequency.value=trill;lg.gain.value=g*.6;l.connect(lg);lg.connect(G.gain);l.start(t);l.stop(t+d)}
+ G.connect(a.destination);o.start(t);o.stop(t+d+.05);return d}
+function sburst(a,t,{bp=1500,q=1,g=.6,d=.035,asp=0,vbar=0,vg=.25}){let off=0;
+ if(vbar){voiced(a,t,{f0:115,form:[[200,2,1]],g:vg,d:vbar,att:.01});off=vbar*.8}
+ fric(a,t+off,{bp,q,g,d,});if(asp)fric(a,t+off+d,{bp:1600,q:.4,g:.12,d:asp});return off+d+asp}
+const V=(f1,f2,f3=2600)=>({form:[[f1,7,1],[f2,9,.55],[f3,11,.25]],g:.55,d:.42});
+const SYN={
+ nl:{m:a=>voiced(a,a.currentTime,{form:[[250,3,1]],g:.75,d:.6}),n:a=>voiced(a,a.currentTime,{form:[[300,3,1],[1700,8,.12]],g:.7,d:.6}),ng:a=>voiced(a,a.currentTime,{form:[[280,3,1],[1100,8,.1]],g:.7,d:.55}),
+  l:a=>voiced(a,a.currentTime,{form:[[360,5,1],[1150,8,.35],[2600,10,.12]],g:.6,d:.55}),r:a=>voiced(a,a.currentTime,{form:[[480,5,1],[1300,8,.3]],g:.6,d:.5,trill:26}),
+  w:a=>{const t=a.currentTime;voiced(a,t,{form:[[340,5,1],[1000,8,.35]],g:.55,d:.45});return fric(a,t,{bp:2500,q:.5,g:.05,d:.45})},j:a=>voiced(a,a.currentTime,{form:[[280,5,1],[2300,10,.4]],glide:[null,[2300,1900]],g:.55,d:.35}),
+  s:a=>fric(a,a.currentTime,{hp:4200,bp:7000,q:1,g:.5,d:.6}),f:a=>fric(a,a.currentTime,{bp:3200,q:.35,g:.22,d:.55}),
+  v:a=>{const t=a.currentTime;voiced(a,t,{form:[[220,3,1]],g:.3,d:.5});return fric(a,t,{bp:3200,q:.35,g:.12,d:.5})},
+  z:a=>{const t=a.currentTime;voiced(a,t,{form:[[220,3,1]],g:.3,d:.55});return fric(a,t,{hp:4200,bp:6500,q:1,g:.3,d:.55})},
+  g:a=>fric(a,a.currentTime,{bp:1300,q:2.2,g:.45,d:.55,am:32}),ch:a=>fric(a,a.currentTime,{bp:1300,q:2.2,g:.45,d:.55,am:32}),
+  h:a=>fric(a,a.currentTime,{bp:1500,q:.3,g:.16,d:.35}),sch:a=>{const t=a.currentTime;fric(a,t,{hp:4200,bp:7000,g:.45,d:.22});return .22+fric(a,t+.2,{bp:1300,q:2.2,g:.45,d:.45,am:32})},
+  p:a=>sburst(a,a.currentTime,{bp:900,q:.7,g:.9}),t:a=>sburst(a,a.currentTime,{bp:4000,q:.8,g:.8,d:.03}),k:a=>sburst(a,a.currentTime,{bp:1800,q:1.2,g:.9,d:.04}),c:a=>sburst(a,a.currentTime,{bp:1800,q:1.2,g:.9,d:.04}),
+  b:a=>sburst(a,a.currentTime,{bp:900,q:.7,g:.5,vbar:.08}),d:a=>sburst(a,a.currentTime,{bp:3600,q:.8,g:.45,vbar:.08}),
+  a:a=>voiced(a,a.currentTime,V(750,1200)),e:a=>voiced(a,a.currentTime,V(600,1900)),i:a=>voiced(a,a.currentTime,V(400,2100)),o:a=>voiced(a,a.currentTime,V(550,950)),u:a=>voiced(a,a.currentTime,V(450,1600,2300))},
+ en:{}};
+Object.assign(SYN.en,SYN.nl,{
+ r:a=>voiced(a,a.currentTime,{form:[[450,5,1],[1250,8,.5],[1600,10,.35]],g:.6,d:.5}),
+ w:a=>voiced(a,a.currentTime,{form:[[300,5,1],[600,8,.5]],glide:[null,[600,950]],g:.6,d:.32}),y:a=>voiced(a,a.currentTime,{form:[[280,5,1],[2300,10,.4]],glide:[null,[2300,1800]],g:.55,d:.32}),
+ j:a=>{const t=a.currentTime;sburst(a,t,{bp:3000,q:1,g:.4,vbar:.05});return fric(a,t+.07,{bp:2600,q:1.5,g:.35,d:.16})+.07},
+ g:a=>sburst(a,a.currentTime,{bp:1600,q:1.2,g:.5,vbar:.08}),h:a=>fric(a,a.currentTime,{bp:1500,q:.3,g:.16,d:.3}),
+ p:a=>sburst(a,a.currentTime,{bp:900,q:.7,g:.9,asp:.08}),t:a=>sburst(a,a.currentTime,{bp:4000,q:.8,g:.8,d:.03,asp:.08}),k:a=>sburst(a,a.currentTime,{bp:1800,q:1.2,g:.9,asp:.08}),c:a=>sburst(a,a.currentTime,{bp:1800,q:1.2,g:.9,asp:.08}),ck:a=>sburst(a,a.currentTime,{bp:1800,q:1.2,g:.9,asp:.08}),
+ sh:a=>fric(a,a.currentTime,{bp:2600,q:1.5,g:.5,d:.55}),th:a=>fric(a,a.currentTime,{bp:5500,q:.4,g:.18,d:.5}),
+ ch:a=>{const t=a.currentTime;sburst(a,t,{bp:3500,q:1,g:.5,d:.025});return fric(a,t+.03,{bp:2600,q:1.5,g:.5,d:.2})+.03},
+ x:a=>{const t=a.currentTime;sburst(a,t,{bp:1800,q:1.2,g:.8});return fric(a,t+.06,{hp:4200,bp:7000,g:.45,d:.35})+.06},
+ qu:a=>{const t=a.currentTime;sburst(a,t,{bp:1800,q:1.2,g:.8});return voiced(a,t+.06,{form:[[300,5,1],[600,8,.5]],glide:[null,[600,950]],g:.55,d:.3})+.06},
+ ll:a=>SYN.en.l(a),ss:a=>SYN.en.s(a),ff:a=>SYN.en.f(a),
+ a:a=>voiced(a,a.currentTime,V(750,1700)),e:a=>voiced(a,a.currentTime,V(580,1800)),i:a=>voiced(a,a.currentTime,V(400,2000)),o:a=>voiced(a,a.currentTime,V(600,950)),u:a=>voiced(a,a.currentTime,V(650,1200))});
+delete SYN.en.sch;
+const canSynth=g=>!!SYN[LANG()][g];
+function srcOf(g){const p=(S.settings.src||{})[LANG()+'|'+g];if(p)return p;if(RECS.has(recKey(g,'klank')))return'rec';return canSynth(g)?'syn':'tts'}
+async function playG(g,o={}){const s=o.src||srcOf(g);
+ if(s==='rec'){const b=await IDB.get(recKey(g,'klank'));if(b&&await playBlob(b))return}
+ if(s!=='tts'&&canSynth(g)){const a=ac();if(a){try{if(curAudio)curAudio.pause();try{speechSynthesis.cancel()}catch(e){}SYN[LANG()][g](a);return}catch(e){}}}
+ say(snd(g),.8)}
+async function playName(g){const b=await IDB.get(recKey(g,'naam'));if(b&&await playBlob(b))return;const row=letterRows().find(r=>r[0]===g);say(row?row[1]:g)}
+async function playSeq(list,gap=380){for(const g of list){await playG(g);await wait(gap+ (/^[mnlrsfvzwy]$|sh|th|ng|ch|g$/.test(g)?260:0))}}
+// --- letter-, naam- en klanktabel ---
+const LT_NL=[['a','aa','korte a / lange aa','man, maan'],['b','bee','b (p aan het eind)','bal, web'],['c','cee','s voor e/i, anders k','citroen, cavia'],['d','dee','d (t aan het eind)','deur, hond'],['e','ee','korte e / lange ee / zwakke "uh"','pen, been, de'],['f','ef','f','fiets'],['g','gee','keelklank','goed'],['h','haa','h','huis'],['i','ie','korte i / ie','ik'],['j','jee','als y in "yes"','ja'],['k','kaa','k','kaas'],['l','el','l','leuk'],['m','em','m','mooi'],['n','en','n','nee'],['o','oo','korte o / lange oo','op, boom'],['p','pee','p','pap'],['q','kuu','k (qu = kw)','quiz'],['r','er','r','raam'],['s','es','s','stil'],['t','tee','t','tafel'],['u','uu','korte u / lange uu','bus, uur'],['v','vee','zachte v, bijna f','vis'],['w','wee','tussen v en w','water'],['x','iks','ks','taxi'],['y','Griekse ij','ie of j','baby, yoghurt'],['z','zet','z','zon'],
+ ['aa','–','lange aa','maan'],['ee','–','lange ee','been'],['oo','–','lange oo','boom'],['uu','–','lange uu','vuur'],['oe','–','oe','voet'],['ie','–','ie','tien'],['eu','–','eu','deur'],['ui','–','ui','huis'],['ei','–','ei (= ij)','geit'],['ij','–','ij (= ei)','ijs'],['ou','–','ou (= au)','zout'],['au','–','au (= ou)','auto'],['sch','–','s + keelklank','schip'],['ch','–','keelklank','lach'],['ng','–','ng','slang']];
+const LT_EN=[['a','ay','a as in ant','ant'],['b','bee','b, short','bat'],['c','see','k','cat'],['d','dee','d, short','dog'],['e','ee','e as in egg','egg'],['f','ef','fff','fan'],['g','jee','g as in goat','goat'],['h','aitch','soft breath','hat'],['i','eye','i as in ink','ink'],['j','jay','j, short','jam'],['k','kay','k (same as c)','kit'],['l','el','lll','leg'],['m','em','mmm','man'],['n','en','nnn','net'],['o','oh','o as in on','on'],['p','pee','p, a puff of air','pan'],['qu','kyoo','kw','queen'],['r','ar','rrr, not rolled','rat'],['s','es','sss','sun'],['t','tee','t, short','tap'],['u','yoo','u as in up','up'],['v','vee','vvv','van'],['w','double-u','w','web'],['x','ex','ks','box'],['y','why','y as in yes','yes'],['z','zed','zzz','zip'],
+ ['sh','–','shh','ship'],['ch','–','ch','chip'],['th','–','th','thin'],['ng','–','ng','ring'],['ai','–','ai as in rain','rain'],['ee','–','ee','feet'],['oa','–','oa as in boat','boat'],['oo','–','oo','moon'],['ou','–','ou as in out','out'],['oi','–','oi as in coin','coin'],['er','–','er','her'],['ar','–','ar','car'],['or','–','or','fork'],['ie','–','ie as in pie','pie'],['ue','–','ue as in blue','blue']];
+const letterRows=()=>LANG()==='en'?LT_EN:LT_NL;
+// schoolvolgorde
+const ORDER_NL=[['a','e','i','o','u'],['m','s','r','v','n','k','p','t'],['b','d','l','h','z','f','w','j','g'],['aa','ee','oo','uu'],['oe','ie','eu','ui','ei','ij','ou','au','sch','ch','ng']];
+const ORDER_EN=[['s','a','t','i','p','n'],['c','e','h','r','m','d'],['g','o','u','l','f','b'],['ai','j','oa','ie','ee','or'],['z','w','ng','v','oo'],['y','x','ch','sh','th'],['qu','ou','oi','ue','er','ar']];
+const soundPool=l=>{const O=LANG()==='en'?ORDER_EN:ORDER_NL,n=LANG()==='en'?[3,5,6,7][l-1]:[3,3,4,5][l-1];return O.slice(0,n).flat()};
+const CVC_NL=['kat','vis','bus','zon','pet','kip','pen','sok','bal','net','mes','pan','rok','vos','dak','bed','rat','pop','bel','tak'];
+const CVC_EN=['cat','dog','sun','bus','pig','hat','bed','map','net','fox','pen','bat','van','web','mug','log','ten','sit','hop','red','big','cup','jam','fan'];
+/* ---------- KLANKENTRAINER ---------- */
+METHODS.push({id:'klank',name:'Klankentrainer',method:'Letterklanken (zuivere klanken, schoolvolgorde)',what:'Je hoort een klank. Welke letter is het?',why:'Klanken kennen is de basis van lezen. Eerst korte klanken, dan lange, dan tweetekenklanken, net als op school.',from:1,n:6});
+MID.klank=METHODS[METHODS.length-1];
+Object.assign(R,{klank(g,ex){const pool=soundPool(M.level).filter(x=>x!==g),opts=shuffle([g,...pick(pool,2)]);
+ ex.innerHTML=`<p class="ins">${tx('Luister. Welke letter hoor je?','Listen. Which letter do you hear?')}</p>
+  <button class="spk" id="pl" aria-label="${tx('Luister','Listen')}"><svg viewBox="0 0 24 24" width="56" height="56"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a8.5 8.5 0 0 1 0 13" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div id="ch"></div>`;
+ const pl=ex.querySelector('#pl');pl.onclick=()=>{pl.classList.remove('ping');void pl.offsetWidth;pl.classList.add('ping');playG(g)};setTimeout(()=>pl.click(),rm()?50:900);
+ choose(ex.querySelector('#ch'),opts,g,o=>esc(o),()=>playG(g),g,'opt',()=>playG(g))}});
+/* ---------- OUDERS: KLANKEN, OPNAMES, CVC ---------- */
+function soundsHTML(){const rows=letterRows();
+ return `<details class="panel" id="snds"><summary><b>${tx('Klanken: luisteren, opnemen en kiezen','Sounds: listen, record and choose')}</b> ${help('klanken')}</summary>
+ <p class="small">${tx('Bij lezen gebruik je de <b>klank</b> van een letter, niet de naam. Dus "b" is een korte b, niet "bee". Een computerstem kan losse klanken niet goed zeggen. Daarom maakt de app medeklinkers zelf na (klanksynthese, zonder "uh"). Het beste resultaat krijgt u met een <b>eigen opname</b>: druk op ● en zeg alleen de klank, kort en zuiver.','For reading we use the <b>sound</b> of a letter, not its name. So "b" is a short b, not "bee". A computer voice cannot say single sounds well, so the app makes consonants itself (sound synthesis, no "uh"). For the best result, make <b>your own recording</b>: press ● and say only the sound, short and clean.')}</p>
+ <table class="stack sndt"><thead><tr><th>${tx('Letter','Letter')}</th><th>${tx('Naam (spellen)','Name (spelling)')}</th><th>${tx('Klank (lezen)','Sound (reading)')}</th><th>${tx('Voorbeeld','Example')}</th><th>${tx('Luister','Listen')}</th><th>${tx('Bron','Source')}</th><th>${tx('Opnemen','Record')}</th></tr></thead><tbody>
+ ${rows.map(([g,nm,ds,exw])=>{const k=LANG()+'|'+g,src=(S.settings.src||{})[k]||'';return `<tr><td><b style="font-size:22px">${esc(g)}</b></td><td>${esc(nm)}</td><td>${esc(ds)}</td><td>${esc(exw)}</td>
+  <td><button class="ghost sm" data-pk="${esc(g)}">▶ ${tx('klank','sound')}</button> ${nm!=='–'?`<button class="ghost sm" data-pn="${esc(g)}">▶ ${tx('naam','name')}</button>`:''}</td>
+  <td><select class="sm" data-src="${esc(g)}"><option value="" ${!src?'selected':''}>${tx('Automatisch','Automatic')}</option><option value="rec" ${src==='rec'?'selected':''}>${tx('Eigen opname','My recording')}</option>${canSynth(g)?`<option value="syn" ${src==='syn'?'selected':''}>${tx('Klanksynthese','Synthesis')}</option>`:''}<option value="tts" ${src==='tts'?'selected':''}>${tx('Computerstem','Computer voice')}</option></select>
+   <span class="small" data-st="${esc(g)}">${RECS.has(recKey(g,'klank'))?'● '+tx('opname','recorded'):''}</span></td>
+  <td><button class="ghost sm" data-rk="${esc(g)}">● ${tx('klank','sound')}</button> ${nm!=='–'?`<button class="ghost sm" data-rn="${esc(g)}">● ${tx('naam','name')}</button>`:''} <button class="ghost sm" data-dl="${esc(g)}" title="${tx('Opnames wissen','Delete recordings')}">✕</button></td></tr>`}).join('')}</tbody></table>
+ <p class="small">${tx('Opnames blijven op dit apparaat. Opnemen werkt op de GitHub-website; kan de microfoon niet, dan kunt u een geluidsbestand kiezen.','Recordings stay on this device. Recording works on the GitHub website; if the microphone is not available you can choose an audio file.')}</p>
+ <h3>${tx('Oefenlijst: korte woorden om klanken samen te voegen','Practice list: short CVC words for blending')} ${help('cvc')}</h3>
+ <div class="chips">${(LANG()==='en'?CVC_EN:CVC_NL).map(w=>`<button class="ghost sm" data-cvc="${esc(w)}">${esc(graph(w).join('-'))} → <b>${esc(w)}</b></button>`).join('')}</div>
+ <input type="file" accept="audio/*" id="afile" hidden></details>`}
+function bindSounds(root){const st=S.settings;let pend=null;const fi=root.querySelector('#afile');
+ const saved=(g,kind,blob)=>{IDB.put(recKey(g,kind),blob).then(ok=>{if(!ok)return;RECS.add(recKey(g,kind));if(kind==='klank'){st.src=st.src||{};st.src[LANG()+'|'+g]='rec';save();const s=root.querySelector(`[data-src="${CSS.escape(g)}"]`);if(s)s.value='rec';const sp=root.querySelector(`[data-st="${CSS.escape(g)}"]`);if(sp)sp.textContent='● '+tx('opname','recorded')}playBlob(blob)})};
+ fi.onchange=()=>{const f=fi.files[0];if(f&&pend)saved(pend[0],pend[1],f);fi.value=''};
+ async function rec(g,kind,btn){if(btn.dataset.on){btn._mr&&btn._mr.stop();return}
+  try{const s=await navigator.mediaDevices.getUserMedia({audio:true}),mr=new MediaRecorder(s),ch=[];btn._mr=mr;btn.dataset.on=1;const old=btn.textContent;btn.textContent='■ '+tx('stop','stop');btn.classList.add('rec');
+   mr.ondataavailable=e=>ch.push(e.data);mr.onstop=()=>{s.getTracks().forEach(t=>t.stop());delete btn.dataset.on;btn.textContent=old;btn.classList.remove('rec');saved(g,kind,new Blob(ch,{type:mr.mimeType||'audio/webm'}))};mr.start();setTimeout(()=>{if(mr.state==='recording')mr.stop()},2500)}
+  catch(e){pend=[g,kind];fi.click()}}
+ root.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>playG(b.dataset.pk));
+ root.querySelectorAll('[data-pn]').forEach(b=>b.onclick=()=>playName(b.dataset.pn));
+ root.querySelectorAll('[data-rk]').forEach(b=>b.onclick=()=>rec(b.dataset.rk,'klank',b));
+ root.querySelectorAll('[data-rn]').forEach(b=>b.onclick=()=>rec(b.dataset.rn,'naam',b));
+ root.querySelectorAll('[data-dl]').forEach(b=>b.onclick=async()=>{const g=b.dataset.dl;await IDB.del(recKey(g,'klank'));await IDB.del(recKey(g,'naam'));RECS.delete(recKey(g,'klank'));RECS.delete(recKey(g,'naam'));if(st.src)delete st.src[LANG()+'|'+g];save();const sp=root.querySelector(`[data-st="${CSS.escape(g)}"]`);if(sp)sp.textContent='';const s=root.querySelector(`[data-src="${CSS.escape(g)}"]`);if(s)s.value=''});
+ root.querySelectorAll('[data-src]').forEach(s=>s.onchange=()=>{st.src=st.src||{};const k=LANG()+'|'+s.dataset.src;if(s.value)st.src[k]=s.value;else delete st.src[k];save();playG(s.dataset.src)});
+ root.querySelectorAll('[data-cvc]').forEach(b=>b.onclick=async()=>{const w=b.dataset.cvc;await playSeq(graph(w));await wait(250);say(w,.8)})}
+/* ---------- ?-UITLEG EN VOORLEZEN BIJ AANWIJZEN ---------- */
+const HELP={
+ methode:['Wat is een leesmethode?','Er zijn verschillende manieren om te leren lezen. Elke opdracht in LeesQuest gebruikt één methode. Zo ziet u in het rapport welke manier het beste werkt voor uw kind. Bij elke methode staat wat onderzoek erover zegt.','What is a reading method?','There are different ways to learn to read. Each activity in LeesQuest uses one method. The report shows which way works best for your child, and what research says about each method.'],
+ niveau:['Wat betekent het niveau?','Het niveau laat zien hoe moeilijk de woorden en zinnen zijn. In het Nederlands volgen we AVI (Start, M3, E3, M4); in het Engels de fonics-fases (Phase 2 t/m 5). De leeftijd is de leesleeftijd, niet de echte leeftijd. Het niveau gaat vanzelf omhoog na 25 woorden in één keer goed en minstens 75% goed in de laatste 20 oefeningen.','What does the level mean?','The level shows how hard the words and sentences are. In Dutch we follow AVI levels; in English the phonics phases (Phase 2 to 5). The age is a reading age, not a real age. The level goes up automatically after 25 words right first time and at least 75% right in the last 20 exercises.'],
+ klanken:['Klank of naam?','Bij lezen zegt u de klank van een letter, niet de naam: m (niet "em", niet "muh"). Klanken die je kunt rekken (m, s, f, l, n, r, v, z) mogen lang; korte klanken (p, t, k, b, d) heel kort. Lezen is klanken samenvoegen: m-aa-n wordt maan. Veel scholen gebruiken ook klankgebaren: een handgebaar per klank. Dat helpt kinderen met dyslexie en TOS.','Sound or name?','For reading, say the sound of a letter, not its name: m (not "em", not "muh"). Sounds you can stretch (m, s, f, l, n, r, v, z, sh, th) can be long; short sounds (p, t, k, b, d, g, j) must be very short. Reading is joining sounds: c-a-t becomes cat. Some schools also use hand gestures for each sound, which can help children with dyslexia and DLD.'],
+ cvc:['Wat zijn CVC-woorden?','Korte woorden van medeklinker-klinker-medeklinker, zoals kat, vis, bus (in het Engels: cat, dog, sun). Ze zijn ideaal om klanken samen te voegen. Klik op een woord: de app zegt de losse klanken en dan het woord.','What are CVC words?','Short consonant-vowel-consonant words like cat, dog, sun. They are ideal for practising blending. Click a word: the app says each sound, then the whole word.'],
+ rapport:['Hoe lees ik het rapport?','"Werkt goed" betekent: minstens 75% in één keer goed. "Groeit" betekent: de laatste oefeningen gaan duidelijk beter dan de eerste. "Bewijs" laat zien hoe sterk wetenschappelijk onderzoek de methode ondersteunt. Kies vooral methodes die bij uw kind goed werken én goed onderbouwd zijn.','How do I read the report?','"Works well" means at least 75% right first time. "Growing" means recent exercises are clearly better than earlier ones. "Evidence" shows how strongly research supports the method. Focus on methods that work well for your child and have good evidence.'],
+ stem:['Welke stem?','De app leest woorden voor. In Microsoft Edge zijn er natuurlijke stemmen (bijv. Fenna of Maarten voor Nederlands, Sonia of Ryan voor Engels). Losse klanken maakt de app zelf, of gebruik uw eigen opnames.','Which voice?','The app reads words aloud. Microsoft Edge has natural voices (e.g. Sonia or Ryan for English). Single sounds are made by the app itself, or use your own recordings.'],
+ anim:['Animaties','Staan animaties uit op uw computer (Windows: "Animatie-effecten"), dan kunt u ze hier toch aanzetten. Kies "Uit" als uw kind snel overprikkeld raakt.','Animations','If animations are turned off on your computer, you can still turn them on here. Choose "Off" if your child gets overwhelmed easily.']};
+function help(k){return `<button type="button" class="qh" data-help="${k}" aria-label="${tx('Uitleg','Explanation')}">?</button>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-help]');if(!b)return;e.preventDefault();e.stopPropagation();const h=HELP[b.dataset.help];if(!h)return;const en=LANG()==='en';
+ modal.innerHTML=`<div class="modal" role="dialog"><div><h2 style="margin-top:0">${esc(en?h[2]:h[0])}</h2><p class="sayable">${esc(en?h[3]:h[1])}</p><div class="row" style="justify-content:flex-end"><button class="main" id="hcl">${tx('Begrepen','Got it')}</button></div></div></div>`;
+ modal.querySelector('#hcl').onclick=()=>modal.innerHTML='';wrapWords(modal)},true);
+function wrapWords(root){root.querySelectorAll('.sayable').forEach(el=>{if(el.dataset.w)return;el.dataset.w=1;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3&&c.textContent.trim()){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(p=>{if(/\S/.test(p)){const s=document.createElement('span');s.className='w';s.textContent=p;f.appendChild(s)}else f.appendChild(document.createTextNode(p))});c.replaceWith(f)}else if(c.nodeType===1&&!/^(BUTTON|INPUT|SELECT|TEXTAREA)$/.test(c.tagName))walk(c)})};walk(el)})}
+let hovT=null,hovLast=null;
+document.addEventListener('mouseover',e=>{if(S.settings.hover===false)return;const w=e.target.closest&&e.target.closest('.w');if(!w||w===hovLast)return;hovLast=w;clearTimeout(hovT);hovT=setTimeout(()=>{const t=w.textContent.replace(/[^\p{L}\p{N}'-]/gu,'');if(t)say(t)},280)});
+document.addEventListener('mouseout',e=>{if(e.target.closest&&e.target.closest('.w')){clearTimeout(hovT);hovLast=null}});
+new MutationObserver(()=>wrapWords(document)).observe(document.getElementById('app'),{childList:true,subtree:true});
+/* ---------- SCHERMEN (NL/EN) ---------- */
+function home(){applyTheme();const t=T(),L=LV(),ri=rankIdx(),nxt=RANK_XP[ri+1];
+ const prog=nxt?pct(S.xp-RANK_XP[ri],nxt-RANK_XP[ri]):100,ls=S.levelStats[S.level]||{first:0},dly=dailyId(),dDone=S.dailyDone===today();
+ const holiday=[10,11].includes(new Date().getMonth())&&!['sint','kerst'].includes(S.theme);
+ app.innerHTML=`<header class="top hud"><span class="logo">LeesQuest</span>
+  <div class="chips"><span class="chip"><small>${esc(t.xpName)}</small>${S.xp}</span><span class="chip"><small>${esc(t.coinName)}</small>${S.coins}</span><span class="chip"><small>${tx('Reeks','Streak')}</small>${S.streak.count} ${tx(S.streak.count===1?'dag':'dagen',S.streak.count===1?'day':'days')}</span></div>
+  <div class="row"><button class="ghost" id="bL" title="${tx('Taal','Language')}">${LANG()==='en'?'NL':'EN'}</button><button class="ghost" id="bT">${tx('Thema','Theme')}</button><button class="ghost" id="bP">${tx('Ouders','Parents')}</button>${KID?`<button class="ghost" id="bO">${tx('Uitloggen','Log out')}</button>`:''}</div></header>
+ <section class="hero2 ${t.game==='race'?'race':''}"><div class="scene">${t.game==='race'?heroRace():scene(t)}</div><div class="shade"></div>
+  <div class="over"><span class="kick">${tx('Welkom terug','Welcome back')}</span><h1>${esc(S.profile.name)}</h1>
+   <div class="rankrow"><span class="lvlno">LVL ${ri+1}</span><b>${esc((t.ranks||[])[ri]||'Rang '+(ri+1))}</b></div>
+   <div class="bar big"><i style="width:${prog}%"></i></div><span class="small">${nxt?`${tx('Nog','Only')} ${nxt-S.xp} ${esc(t.xpName)} ${tx('tot','to')} ${esc((t.ranks||[])[ri+1]||'')}`:tx('Hoogste rang!','Top rank!')}</span>
+   <div class="lvl">${tx('Leesniveau','Reading level')} ${L.n} · ${L.avi} <span>(${L.age})</span> ${help('niveau')}</div></div></section>
+ ${holiday?`<div class="panel row" style="justify-content:flex-start"><b>${tx("Feestthema's:","Holiday themes:")}</b><button class="main" data-ft="sint">${tx('Pakjesavond (Sinterklaas)','Sinterklaas')}</button><button class="main" data-ft="kerst">${tx('Kerstnacht','Christmas')}</button></div>`:''}
+ ${dly?`<section class="daily ${dDone?'done':''}"><div><span class="kick">${tx('Uitdaging van vandaag','Daily challenge')}</span><h2 style="margin:2px 0">${esc(place(t,MID[dly]))}</h2><span class="small">${dDone?tx('Klaar! Morgen weer een nieuwe.','Done! New one tomorrow.'):tx('Dubbele','Double')+' '+esc(t.xpName)}</span></div>${dDone?'':`<button class="main" data-m="${dly}" data-daily="1">${tx('Speel','Play')} ▶</button>`}</section>`:''}
+ <h2>${esc((t.missionWord||'missie').replace(/^./,c=>c.toUpperCase()))}s ${help('methode')}</h2>
+ <div class="grid">${METHODS.filter(m=>!S.settings.off.includes(m.id)).map(m=>{const lock=S.level<m.from,st=S.stats[m.id],p=st?pct(st.first,st.tries):0;
+  return `<article class="card mcard2 ${lock?'lock':''}"><div class="place">${esc(place(t,m))}</div><b class="mname">${m.name}</b>
+   <p class="sayable mwhat">${m.what}</p>
+   <div class="bar"><i style="width:${p}%"></i></div><span class="small">${st?p+'% '+tx('goed','right'):tx('Nieuw','New')}${lock?' · '+tx('vanaf','from')+' '+LEVELS[m.from-1].avi:''}</span>
+   <details><summary>${tx('Voor ouders','For parents')}</summary><p class="sayable">${tx('Methode','Method')}: <b>${m.method}</b>. ${m.why}</p></details>
+   <button class="main go" data-m="${m.id}" ${lock?'disabled':''}>${lock?tx('Op slot','Locked'):tx('Speel','Play')+' ▶'}</button></article>`}).join('')}</div>
+ ${S.badges.length?`<h2>Badges</h2><div class="chips">${S.badges.map(b=>`<span class="chip">★ ${BADGES[b]}</span>`).join('')}</div>`:''}`;
+ app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{sfx('tap');start(b.dataset.m,!!b.dataset.daily)});
+ document.getElementById('bT').onclick=themePanel;startHeroSmoke(app.querySelector('.rhero'));app.querySelectorAll('[data-ft]').forEach(x=>x.onclick=()=>{S.theme=x.dataset.ft;save();home()});
+ document.getElementById('bL').onclick=()=>{setLang(LANG()==='en'?'nl':'en');save();home()};
+ if(KID)document.getElementById('bO').onclick=()=>kidLogout();document.getElementById('bP').onclick=pinScreen;}
+function intro(title,sub,n){const d=document.createElement('div');d.className='intro';d.innerHTML=`<div><span class="kick">${esc(T().missionWord||'missie')} start</span><b>${esc(title)}</b><small>${n} ${tx(n===1?'opdracht':'opdrachten',n===1?'task':'tasks')}</small></div>`;fxl().appendChild(d);sfx('go');setTimeout(()=>d.remove(),rm()?600:1500)}
+const langPick=()=>`<div class="row" style="justify-content:flex-start"><button type="button" class="${LANG()==='nl'?'main':'ghost'}" data-lang="nl">Nederlands</button><button type="button" class="${LANG()==='en'?'main':'ghost'}" data-lang="en">English</button></div>`;
+const bindLang=(fn)=>app.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{setLang(b.dataset.lang);save();fn()});
+function setup(){applyTheme();
+ app.innerHTML=`<section class="hero"><div class="scene">${scene(T())}</div><div class="heroTxt"><h1>LeesQuest</h1>
+  ${langPick()}
+  <p>${tx('Leer lezen met games. Geen haast. Met plaatjes en voorlezen.','Learn to read with games. No rush. With pictures and read-aloud.')}</p>
+  <form id="f" class="set"><label>${tx('Jouw naam','Your name')}<input type="text" id="nm" maxlength="20" required autocomplete="off"></label>
+  <label>${tx('Beginniveau','Start level')} ${help('niveau')}<select id="lv">${LEVELS.map(l=>`<option value="${l.n}">${tx('Niveau','Level')} ${l.n} · ${l.avi} (${l.age})</option>`).join('')}</select></label>
+  <span class="small">${tx('Twijfel? Kies niveau 1. Het gaat vanzelf omhoog.','Not sure? Choose level 1. It goes up by itself.')}</span>
+  <button class="main">Start</button></form></div></section>`;
+ bindLang(setup);
+ document.getElementById('f').onsubmit=e=>{e.preventDefault();S.profile={name:document.getElementById('nm').value.trim()||tx('Speler','Player')};S.level=+document.getElementById('lv').value;save();home()}}
+function item(){const t=T(),m=M.m,L=LEVELS[M.level-1];
+ app.innerHTML=`<header class="top hud"><button class="ghost" id="stop">← ${tx('Stoppen','Stop')}</button><div class="chips"><span class="chip"><small>${esc(t.xpName)}${M.daily?' ×2':''}</small>+${M.xp}</span>${M.combo>=2?`<span class="chip"><small>Combo</small>x${M.combo}</span>`:''}</div>
+  <div class="dots">${M.items.map((_,i)=>`<i class="${M.res[i]?{first:'d1',second:'d2',fail:'d3'}[M.res[i]]:''} ${i===M.i?'now':''}"></i>`).join('')}</div></header>
+ <div class="ttl" style="font-size:28px;color:var(--acc)">${esc(place(t,m))}</div>
+ <div><span class="badge m">${tx('Methode','Method')}: ${m.method}</span><span class="badge">${tx('Niveau','Level')} ${L.n} · ${L.avi} (${L.age})</span> ${help('methode')}</div>
+ <section class="ex"><div id="ex"></div><div class="fb" id="fb" aria-live="polite"></div></section>`;
+ document.getElementById('stop').onclick=()=>{say('');home()};
+ R[m.id](M.items[M.i],document.getElementById('ex'));}
+function done(res,shown){M.res[M.i]=res;const gain=(res==='first'?10:res==='second'?5:2)*(M.daily?2:1);M.xp+=gain;if(res==='first'){M.combo++;if(M.combo>=2){const c=document.createElement('div');c.className='combo';c.textContent='COMBO x'+M.combo;fxl().appendChild(c);setTimeout(()=>c.remove(),1100)}}else M.combo=0;
+ const st=S.stats[M.m.id]||(S.stats[M.m.id]={tries:0,first:0,second:0,fail:0,last:null});st.tries++;st[res]++;st.last=today();st.hist=(st.hist||[]).concat(res==='first'?1:0).slice(-30);
+ const ls=S.levelStats[M.level]||(S.levelStats[M.level]={tries:0,first:0,recent:[]});ls.tries++;if(res==='first')ls.first++;ls.recent=ls.recent.concat(res==='first'?1:0).slice(-20);
+ S.xp+=gain;S.coins+=res==='first'?3:1;save();
+ const msg=res==='fail'?`${tx('Het was','It was')}: <b>${esc(shown)}</b>. ${tx('Volgende keer lukt het!','You will get it next time!')}`:`${esc(rnd(GM().ok))} +${gain} ${esc(T().xpName)}`;
+ fbEl().innerHTML=`<p style="margin:0 0 10px">${msg}</p><button class="main" id="nx">${M.i<M.items.length-1?tx('Verder','Next')+' →':tx('Klaar!','Done!')}</button>`;
+ const nx=document.getElementById('nx');nx.focus();nx.onclick=()=>{M.i++;M.i<M.items.length?item():result()}}
+function result(){if(M.daily)S.dailyDone=today();const n=M.items.length,first=M.res.filter(r=>r==='first').length,nb=[];
+ const t=today(),y=dstr(new Date(Date.now()-864e5));
+ if(S.streak.last!==t){S.streak.count=S.streak.last===y?S.streak.count+1:1;S.streak.last=t}
+ S.sessions.unshift({d:t,m:M.m.id,l:M.level,first,n,xp:M.xp});S.sessions=S.sessions.slice(0,200);
+ if(award('eerste'))nb.push('eerste');if(first===n&&award('perfect'))nb.push('perfect');
+ if(METHODS.every(m=>S.stats[m.id]||m.from>S.level)&&award('alles'))nb.push('alles');
+ if(S.streak.count>=3&&award('streak3'))nb.push('streak3');if(S.xp>=500&&award('xp500'))nb.push('xp500');
+ const ls=S.levelStats[S.level]||{first:0,recent:[]};let up=false;
+ if(S.level<4&&ls.first>=25&&ls.recent.length>=10&&ls.recent.reduce((a,b)=>a+b,0)/ls.recent.length>=.75){S.level++;up=true;if(award('niveau'))nb.push('niveau')}
+ save();const L=LV(),race=T().game==='race';
+ app.innerHTML=`<section class="hero2 ${race?'race':''}"><div class="scene">${race?heroRace():scene(T(),'r')}</div><div class="shade"></div><div class="over">
+  <span class="kick">${esc(place(T(),M.m))}</span><h1>${esc(GM().win)}</h1>
+  <p style="font-size:22px;margin:0">${first} / ${n} ${tx('in één keer goed','right first time')}${first===n?' – perfect!':''}</p><p style="margin:0"><span class="xpc" id="xpc">+0</span> <b>${esc(T().xpName)}</b>${M.daily?' ×2':''}</p>
+  ${up?`<p style="font-size:20px;margin:0"><b>${tx('Niveau omhoog!','Level up!')}</b> ${L.avi} (${L.age})</p>`:''}
+  ${nb.map(b=>`<span class="chip" style="justify-self:start">★ ${BADGES[b]}</span>`).join(' ')}
+  <div class="row" style="justify-content:flex-start;margin-top:8px"><button class="main" id="again">${tx('Nog een keer','Play again')}</button><button class="ghost" id="hm" style="color:#fff">${tx('Terug','Back')}</button></div></div></section>`;
+ startHeroSmoke(app.querySelector('.rhero'));
+ banner(GM().win);sfx(up?'lvl':'win');{const el=document.getElementById('xpc'),tgt=M.xp,t0=performance.now();const tick=n=>{const k=Math.min(1,(n-t0)/900);el.textContent='+'+Math.round(tgt*k);if(k<1)requestAnimationFrame(tick)};if(rm())el.textContent='+'+tgt;else requestAnimationFrame(tick);const[cx,cy]=[innerWidth/2,innerHeight/2];burst(cx,cy,GM().okFx,40);if(race)fxSmoke().puff(cx,cy+60,{c:'mix',n:60,v:4,r:26,g:1.5,life:90,a:.45,jx:300,jy:40})}
+ const id=M.m.id;document.getElementById('again').onclick=()=>start(id);document.getElementById('hm').onclick=home}
+function themePanel(){const all=THEMES.filter(t=>['sint','kerst'].includes(t.id)).concat(THEMES.filter(t=>!['sint','kerst'].includes(t.id)),S.custom);
+ modal.innerHTML=`<div class="modal" role="dialog" aria-label="${tx('Thema kiezen','Choose a theme')}"><div><h2 style="margin-top:0">${tx('Kies een thema','Choose a theme')}</h2>
+  <div class="set">${all.map(t=>`<button class="tcard ${t.id===S.theme?'sel':''}" data-t="${esc(t.id)}"><span class="mini">${scene(t,'m')}</span><span><b>${esc(t.name)}</b><br><span class="muted" style="font-size:14px">${esc(t.tag||tx('Eigen thema','Custom theme'))}</span></span></button>`).join('')}</div>
+  <details><summary><b>${tx('Eigen thema laden (voor ouders)','Load your own theme (for parents)')}</b></summary><p class="small">${tx('Plak themacode (JSON) of kies een .json-bestand. Kleuren als #hex. Lettertypes: Lexend, Anton, Special Elite, Fredoka, Lilita One, Bungee, Orbitron, VT323. Minigame ("game"): race, obby, mine, match, storm, crew, raven, chimney, snow of calm.','Paste theme code (JSON) or choose a .json file. Colours as #hex. Fonts: Lexend, Anton, Special Elite, Fredoka, Lilita One, Bungee, Orbitron, VT323. Minigame ("game"): race, obby, mine, match, storm, crew, raven, chimney, snow or calm.')}</p>
+  <textarea id="tj" spellcheck="false" placeholder='{"name":"${tx('Mijn Thema','My Theme')}", ...}'></textarea>
+  <div class="row" style="justify-content:flex-start;margin-top:8px"><button class="main" id="ld">${tx('Thema laden','Load theme')}</button><label class="ghost" style="padding:10px 14px;border-radius:14px;border:2px solid var(--muted);cursor:pointer">${tx('Bestand kiezen','Choose file')}<input type="file" id="tf" accept=".json,application/json" hidden></label><button class="ghost" id="ex">${tx('Voorbeeld','Example')}</button>${S.custom.some(t=>t.id===S.theme)?`<button class="ghost" id="dl">${tx('Verwijder dit thema','Delete this theme')}</button>`:''}</div></details>
+  <p id="te" class="err"></p><div class="row" style="justify-content:flex-end"><button class="ghost" id="cl">${tx('Sluiten','Close')}</button></div></div></div>`;
+ const q=s=>modal.querySelector(s);
+ modal.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{S.theme=b.dataset.t;save();modal.innerHTML='';home()});
+ q('#cl').onclick=()=>modal.innerHTML='';
+ q('#ex').onclick=()=>{q('#tj').value=JSON.stringify(EXAMPLE,null,2)};
+ const load=txt=>{try{const t=cleanTheme(JSON.parse(txt));S.custom=S.custom.filter(x=>x.id!==t.id).concat(t);S.theme=t.id;save();modal.innerHTML='';home()}catch(e){q('#te').textContent=tx('Kon het thema niet laden: ','Could not load the theme: ')+e.message}};
+ q('#ld').onclick=()=>load(q('#tj').value);
+ q('#tf').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(load)};
+ const dl=q('#dl');if(dl)dl.onclick=()=>{S.custom=S.custom.filter(x=>x.id!==S.theme);S.theme='neon';save();modal.innerHTML='';home()}}
+function pinScreen(){const first=!S.settings.pin;
+ app.innerHTML=`<section class="panel" style="max-width:460px;margin:40px auto"><h1>${tx('Ouders','Parents')}</h1>
+  <p>${first?tx('Kies een pincode van 4 cijfers. Je kind weet hem niet.','Choose a 4-digit PIN. Your child does not know it.'):tx('Voer de pincode in.','Enter the PIN.')}</p>
+  <form id="pf" class="row" style="justify-content:flex-start"><input type="password" id="pin" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="PIN" style="width:9ch;letter-spacing:.4em"><button class="main">OK</button></form>
+  <p class="err" id="pe"></p><button class="ghost" id="bk">← ${tx('Terug','Back')}</button></section>`;
+ const pin=document.getElementById('pin');pin.focus();
+ document.getElementById('bk').onclick=home;
+ document.getElementById('pf').onsubmit=e=>{e.preventDefault();const v=pin.value;
+  if(!/^\d{4}$/.test(v)){document.getElementById('pe').textContent=tx('Gebruik precies 4 cijfers.','Use exactly 4 digits.');return}
+  if(first){S.settings.pin=v;save();parent()}else if(v===S.settings.pin)parent();else document.getElementById('pe').textContent=tx('Onjuiste pincode.','Wrong PIN.')}}
+function parent(){const st=S.settings,ck=(id,on,txt)=>`<label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="${id}" ${on?'checked':''} style="width:24px;height:24px"> ${txt}</label>`;
+ app.innerHTML=`<header class="top"><button class="ghost" id="bk">← ${tx('Terug naar het spel','Back to the game')}</button><span class="logo">${tx('Ouders','Parents')}</span>${ONLINE?`<button class="main" id="op">${tx('Ouderportaal (online)','Parent portal (online)')}</button>`:''}</header>
+ <h1>${tx('Rapport van','Report for')} ${esc(S.profile.name)} ${help('rapport')}</h1>${KID?`<p class="small">${tx('Dit kind speelt met een account. U ziet hetzelfde rapport in het ouderportaal.','This child plays with an account. You see the same report in the parent portal.')}</p>`:''}
+ ${reportHTML(S,S.profile.name)}
+ <h2>${tx('Instellingen','Settings')}</h2><div class="panel set">
+  <div><b>${tx('Taal','Language')}</b>${langPick()}</div>
+  <label>${tx('Niveau','Level')} ${help('niveau')}<select id="sl">${LEVELS.map(l=>`<option value="${l.n}" ${l.n===S.level?'selected':''}>${tx('Niveau','Level')} ${l.n} · ${l.avi} (${l.age})</option>`).join('')}</select></label>
+  <label>${tx('Spreeksnelheid','Speech speed')}: <span id="rv">${st.rate}</span><input type="range" id="sr" min=".5" max="1.2" step=".05" value="${st.rate}"></label>
+  <label>${tx('Lettergrootte','Text size')}<select id="ss">${[[.85,tx('Kleiner','Smaller')],[1,tx('Normaal','Normal')],[1.2,tx('Groot','Large')],[1.4,tx('Extra groot','Extra large')]].map(([v,n])=>`<option value="${v}" ${+st.size===v?'selected':''}>${n}</option>`).join('')}</select></label>
+  <label>${tx('Flitstijd (Woordflits)','Flash time (Word Flash)')}<select id="sf">${[[1000,'1 s'],[1500,'1,5 s'],[2500,'2,5 s'],[4000,'4 s']].map(([v,n])=>`<option value="${v}" ${+st.flash===v?'selected':''}>${n}</option>`).join('')}</select></label>
+  <label>${tx('Animaties','Animations')} ${help('anim')}<select id="sa"><option value="on" ${(st.anim||'on')==='on'?'selected':''}>${tx('Altijd aan','Always on')}</option><option value="system" ${st.anim==='system'?'selected':''}>${tx('Zoals het apparaat','Like the device')}</option><option value="off" ${st.anim==='off'?'selected':''}>${tx('Uit (rustig)','Off (calm)')}</option></select></label>
+  ${ck('sx',st.sfx!==false,tx('Geluidseffecten','Sound effects'))}
+  ${ck('sp',st.spacing,tx('Extra ruimte tussen letters','Extra letter spacing'))}
+  ${ck('sh',st.hover!==false,tx('Woorden voorlezen als je de muis erop houdt','Read words aloud when the mouse is on them'))}
+  <fieldset style="border:0;padding:0"><legend><b>${tx('Methodes aan/uit','Methods on/off')}</b> ${help('methode')}</legend>${METHODS.map(m=>`<label style="display:flex;gap:10px;align-items:center;margin:6px 0"><input type="checkbox" data-o="${m.id}" ${st.off.includes(m.id)?'':'checked'} style="width:24px;height:24px"> ${m.name} <span class="small">(${m.method})</span></label>`).join('')}</fieldset>
+  <fieldset style="border:0;padding:0" class="set"><legend><b>${tx('Stem','Voice')}</b> ${help('stem')}</legend>
+   <p class="lvl" id="va" style="margin:0">${tx('Nu actief','Active now')}: ${esc(voiceLabel())}</p>
+   <label>${tx('Soort stem','Voice type')}<select id="se"><option value="auto" ${!['claude','device'].includes(st.engine)?'selected':''}>${tx('Automatisch (beste stem)','Automatic (best voice)')}</option><option value="device" ${st.engine==='device'?'selected':''}>${tx('Stem van dit apparaat','This device\'s voice')}</option><option value="claude" ${st.engine==='claude'?'selected':''}>${tx('Claude-stem','Claude voice')}${CT?'':' ('+tx('niet beschikbaar','not available')+')'}</option></select></label>
+   <label>${tx('Claude-stem','Claude voice')}<select id="sc">${[['rounded',tx('Warm','Warm')],['buttery',tx('Zacht','Soft')],['airy',tx('Licht','Light')],['glassy',tx('Helder','Clear')]].map(([v,n])=>`<option value="${v}" ${(st.cvoice||'rounded')===v?'selected':''}>${n}</option>`).join('')}</select></label>
+   <label>${tx('Apparaatstem','Device voice')}<select id="sv">${nlVoices.length?nlVoices.map(v=>`<option value="${esc(v.name)}" ${voice&&voice.name===v.name?'selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join(''):`<option>${tx('Geen stem gevonden voor deze taal','No voice found for this language')}</option>`}</select></label>
+   <div class="row" style="justify-content:flex-start"><button class="main" id="tv">${tx('Test de stem','Test the voice')}</button></div>
+   <p class="small" style="margin:0">${tx('Tip: gebruik Microsoft Edge en kies een "Online (Natural)" stem, bijv. Fenna of Maarten.','Tip: use Microsoft Edge and choose an "Online (Natural)" voice, e.g. Sonia or Ryan (British English).')}</p></fieldset>
+  <div class="row" style="justify-content:flex-start"><button class="ghost" id="np">${tx('Pincode wijzigen','Change PIN')}</button><button class="ghost" id="cp">${tx('Voortgang kopiëren','Copy progress')}</button><button class="ghost" id="rs">${tx('Alles wissen','Delete everything')}</button></div><p id="msg"></p></div>
+ ${soundsHTML()}
+ ${researchHTML()}
+ <h2>${tx('Niveaus','Levels')} ${help('niveau')}</h2><div class="panel"><table class="stack"><thead><tr><th>${tx('Niveau','Level')}</th><th>${LANG()==='en'?'Phase':'AVI'}</th><th>${tx('Leesleeftijd','Reading age')}</th><th>Focus</th></tr></thead><tbody>${LEVELS.map(l=>`<tr><td>${l.n}</td><td>${l.avi}</td><td>${l.age} (${l.grp})</td><td>${l.focus}</td></tr>`).join('')}</tbody></table>
+ <p class="small">${KID||ONLINE?tx('Met een account wordt de voortgang online bewaard.','With an account, progress is saved online.'):tx('Zonder account staat de voortgang alleen op dit apparaat.','Without an account, progress stays on this device only.')}</p></div>`;
+ const g=id=>document.getElementById(id),msg=t=>g('msg').textContent=t;
+ bindLang(parent);bindSounds(app);
+ g('bk').onclick=home;
+ g('sl').onchange=e=>{S.level=+e.target.value;save();msg(tx('Niveau aangepast.','Level changed.'))};
+ g('sr').oninput=e=>{st.rate=+e.target.value;g('rv').textContent=st.rate;save()};g('sr').onchange=()=>say(tx('Zo klinkt de stem.','This is the voice.'));
+ const va=()=>{g('va').textContent=tx('Nu actief','Active now')+': '+voiceLabel()};
+ g('se').onchange=e=>{st.engine=e.target.value;ctOff=false;save();va()};
+ g('sc').onchange=e=>{st.cvoice=e.target.value;save()};
+ g('sv').onchange=e=>{st.voiceName=e.target.value;save();pickVoice();va()};
+ g('tv').onclick=()=>{va();say(tx('Hoi! Zo klinkt de stem. De kat zit op het dak.','Hi! This is the voice. The cat sat on the mat.'))};
+ g('ss').onchange=e=>{st.size=+e.target.value;save();applyTheme()};
+ g('sf').onchange=e=>{st.flash=+e.target.value;save()};
+ g('sa').onchange=e=>{st.anim=e.target.value;save();applyTheme()};g('sx').onchange=e=>{st.sfx=e.target.checked;save();sfx('ok')};
+ g('sp').onchange=e=>{st.spacing=e.target.checked;save();applyTheme()};g('sh').onchange=e=>{st.hover=e.target.checked;save()};
+ app.querySelectorAll('[data-o]').forEach(c=>c.onchange=()=>{st.off=c.checked?st.off.filter(x=>x!==c.dataset.o):st.off.concat(c.dataset.o);save()});
+ g('np').onclick=()=>{st.pin=null;save();pinScreen()};
+ g('cp').onclick=()=>{navigator.clipboard.writeText(JSON.stringify(S,null,1)).then(()=>msg(tx('Gekopieerd.','Copied.')),()=>msg(tx('Kopiëren lukte niet.','Copy failed.')))};
+ g('rs').onclick=()=>{const b=g('rs');if(b.dataset.c){const l=LANG();S=def();S.settings.lang=l;save();setup()}else{b.dataset.c=1;b.textContent=tx('Zeker weten? Klik nog een keer','Are you sure? Click again')}}
+ if(ONLINE&&g('op'))g('op').onclick=()=>portal();}
 /* ---------- START ---------- */
 (async()=>{
+ setLang(S.settings.lang||'nl');
  if(!ONLINE){S.profile?home():setup();return}
  const q=new URLSearchParams(location.search);
  if(q.get('code')||q.get('error_description')||localStorage.getItem('lq.portal')){localStorage.removeItem('lq.portal');
